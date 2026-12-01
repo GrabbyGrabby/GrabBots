@@ -866,7 +866,7 @@
   --color-composer: #ffffff;
   --color-composer-ring: #1c1c1c1f;
   --color-menu: #ffffff;
-  --color-menu-hover: #1c1c1c0f;
+  --color-menu-hover: color-mix(in srgb, var(--color-raised) 70%, transparent);
   --color-menu-active: #1c1c1c14;
   --color-bubble-user: #1c1c1c;
   --color-bubble-user-ink: #fcfcfc;
@@ -883,6 +883,7 @@
     "Segoe UI", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "SF Mono", SFMono-Regular, ui-monospace, Menlo,
     Consolas, "Liberation Mono", monospace;
+  --tracking-ui: 0.012em;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -918,7 +919,7 @@
   --color-composer-ring: #f5f5f51a;
   --color-card: #1f1f1f;
   --color-menu: #1f1f1f;
-  --color-menu-hover: #f5f5f50f;
+  --color-menu-hover: color-mix(in srgb, var(--color-raised) 70%, transparent);
   --color-menu-active: #f5f5f514;
   --color-inset: #1b1b1b;
   --color-control: #282828;
@@ -947,6 +948,7 @@
     "Segoe UI", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "SF Mono", SFMono-Regular, ui-monospace, Menlo,
     Consolas, "Liberation Mono", monospace;
+  --tracking-ui: 0.012em;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;

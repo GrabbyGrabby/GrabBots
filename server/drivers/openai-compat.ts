@@ -1,7 +1,7 @@
 // Transcript-replay driver for OpenRouter, Groq, Together, llama.cpp, and
 // other endpoints that speak the OpenAI chat-completions contract.
 import { titleCaseModelId, type ModelCatalog, type ProviderDriver } from "../contracts.ts";
-import { operatorEnvKey } from "../credential-env.ts";
+import { onWorkspaceServer, operatorEnvKey } from "../credential-env.ts";
 import { isLoopback } from "../provider-key-check.ts";
 import { lmStudioV1Catalog } from "./local-inject.ts";
 import { isContextName, isOllama, pickedName, serveWithWindow } from "./ollama-context.ts";
@@ -64,6 +64,15 @@ const OPENAI_MODELS: ModelCatalog = {
   options: [
     { id: "gpt-5", label: "gpt-5" },
     { id: "gpt-5-mini", label: "gpt-5-mini" },
+  ],
+};
+
+const GEMINI_MODELS: ModelCatalog = {
+  default: "gemini-flash-latest",
+  options: [
+    { id: "gemini-flash-latest", label: "Gemini Flash Latest (Free)" },
+    { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
+    { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro" },
   ],
 };
 
@@ -164,6 +173,7 @@ function decodeConfig(raw: unknown): OpenAICompatConfig {
   if (config.catalog !== undefined && !CATALOGS.includes(config.catalog as never)) throw new Error("catalog must be \"openai\", \"lmstudio\" or \"ollama\"");
   if (config.replyWaitMinutes !== undefined && !isReplyWait(config.replyWaitMinutes)) throw new Error(`replyWaitMinutes must be a whole number from 1 to ${MAX_REPLY_WAIT_MINUTES}`);
   const envUrl = ownKey ? undefined : process.env.OPENAI_COMPAT_URL;
+  const inherits = !ownKey && onWorkspaceServer(config.url, envUrl);
   return {
     ...(config.tools !== undefined ? { tools: config.tools as boolean } : {}),
     ...(config.managedModels ? { managedModels: config.managedModels as string[] } : {}),
@@ -178,11 +188,11 @@ function decodeConfig(raw: unknown): OpenAICompatConfig {
     key: typeof config.key === "string" && config.key ? config.key : undefined,
     model: typeof config.model === "string" && config.model
       ? config.model
-      : ownKey ? undefined : process.env.OPENAI_COMPAT_MODEL || undefined,
+      : inherits ? process.env.OPENAI_COMPAT_MODEL || undefined : undefined,
     // An explicit empty override disables inherited routing; absent still inherits the global pin.
     provider: typeof config.provider === "string"
       ? config.provider || undefined
-      : ownKey ? undefined : process.env.OPENAI_COMPAT_PROVIDER || undefined,
+      : inherits ? process.env.OPENAI_COMPAT_PROVIDER || undefined : undefined,
   };
 }
 
@@ -222,7 +232,13 @@ export const OpenAICompatDriver: ProviderDriver<OpenAICompatConfig> = {
     const missingKey = !ownKeyVariable || OWN_KEY_ENVS.has(config.apiKeyEnv)
       ? "No API key — open Settings → AI → Providers."
       : `no API key — set ${config.apiKeyEnv} or add it to the instance config`;
-    const seeded = config.catalog === "openai" ? OPENAI_MODELS : isOllamaServer(config) ? NO_MODELS : DEFAULT_MODELS;
+    const seeded = config.catalog === "openai"
+      ? OPENAI_MODELS
+      : isGeminiOrigin(config.url)
+        ? GEMINI_MODELS
+        : isOllamaServer(config)
+          ? NO_MODELS
+          : DEFAULT_MODELS;
     let catalog: ModelCatalog = config.managedModels
       ? { default: config.managedModels[0], options: config.managedModels.map(id => ({ id, label: id })) }
       : config.model

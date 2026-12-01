@@ -59,7 +59,8 @@ export async function loadDesktopCapabilities(): Promise<DesktopCapabilities> {
   const revisionAtStart = cacheRevision;
   let loaded: DesktopCapabilities;
   try {
-    loaded = await window.ogb.getCapabilities();
+    const raw = await window.ogb.getCapabilities();
+    loaded = raw && typeof raw === "object" && raw.host ? { ...browserCapabilities, ...raw } : browserCapabilities;
   } catch {
     loaded = browserCapabilities;
   }

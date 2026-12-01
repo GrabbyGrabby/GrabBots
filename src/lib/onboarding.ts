@@ -248,7 +248,7 @@ export function cloudSignInDue<Instance>(
   state: { connected: boolean; instances: readonly Instance[] },
   ready: (instance: Instance) => boolean,
 ): boolean {
-  return Boolean(viewer?.cloudHome && viewer.canSave) && state.connected && state.instances.length > 0 && !state.instances.some(ready);
+  return Boolean(viewer?.cloudHome && viewer.canSave) && state.connected && (state.instances?.length ?? 0) > 0 && !(state.instances ?? []).some(ready);
 }
 
 

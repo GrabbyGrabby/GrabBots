@@ -127,14 +127,12 @@ const workspacePayload: GrabBotsWorkspaceFilesPayload = {
 };
 
 describe("GrabBots overview & integrations", () => {
-  it("HeroSection renders all 4 GrabBots avatars, clean copy, and actions", () => {
-    const onOpenChat = vi.fn();
-    act(() => root.render(createElement(HeroSection, { onOpenChat })));
+  it("HeroSection renders GrabBots headline and download actions", () => {
+    act(() => root.render(createElement(HeroSection, { onJumpToDownloads: vi.fn() })));
     const text = host.textContent ?? "";
-    for (const name of ["Zeus", "Kraken", "Knull", "Xerxes"]) expect(text).toContain(name);
-    expect(text).toContain("open squad chat");
-    expect(text).toContain("download for windows");
-    expect(text).toContain("all downloads");
+    expect(text).toContain("GrabBots");
+    expect(text).toContain("Windows");
+    expect(text).toContain("Android APK");
     expect(text).not.toMatch(/OpenMausBot|MausBot|DuskBot|—/);
     expect(host.querySelectorAll("[data-open-avatar]")).toHaveLength(4);
   });

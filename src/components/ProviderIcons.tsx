@@ -223,7 +223,7 @@ export function ProviderMark({ driverKind, size, className }: IconProps & { driv
     default:
       return (
         <span className={cn("flex size-full items-center justify-center text-[10px] font-semibold tracking-tight text-ink-secondary", className)}>
-          {(driverKind.replace(/Agent$/i, "").slice(0, 1) || "?").toUpperCase()}
+          {((driverKind ?? "").replace(/Agent$/i, "").slice(0, 1) || "?").toUpperCase()}
         </span>
       );
   }

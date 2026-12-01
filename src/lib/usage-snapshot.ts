@@ -203,7 +203,7 @@ export function snapshotReady(
   loadsWebhooks: boolean,
 ): boolean {
   return state.connected && state.hydrated === true && state.config !== null && state.routinesLoadState !== "loading"
-    && state.instances.length > 0 && (!loadsWebhooks || state.webhookIngress !== null);
+    && (state.instances?.length ?? 0) > 0 && (!loadsWebhooks || state.webhookIngress !== null);
 }
 
 export interface UsageSources {

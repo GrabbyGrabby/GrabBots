@@ -9,6 +9,7 @@ import type { Bot } from "@/state/store";
 import { BOT_PROFILE_LIMITS } from "../../../shared/bot-profile";
 import { BotAvatar } from "../Avatar";
 import type { BotPatch } from "../bot-settings/useBotSettingsDerived";
+import { BotComputerLocationChip } from "../devices/BotComputerChip";
 
 const inlineInputCls =
   "rounded-lg border border-accent-border bg-inset px-2 py-[3px] text-center text-ink outline-none placeholder:text-ink-tertiary";
@@ -158,6 +159,10 @@ export function PanelHero({ bot, activeState, patch, editorOpen, onToggleEditor 
           {title}
         </button>
       )}
+
+      <div className="mt-2 flex justify-center">
+        <BotComputerLocationChip botId={bot.id} />
+      </div>
     </div>
   );
 }

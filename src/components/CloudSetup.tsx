@@ -117,8 +117,8 @@ export function CloudSetup({ viewer, welcomeShown = false }: { viewer: WelcomeVi
   const onboarding = withEarlyHints(record, early);
   const routine = jobRoutine(state.routines, intent.sent);
   const facts = {
-    viewer, connected: state.connected, enginesKnown: state.instances.length > 0,
-    engineReady: state.instances.some(engineReady), onboarding, planned: Boolean(routine), welcomeShown,
+    viewer, connected: state.connected, enginesKnown: (state.instances?.length ?? 0) > 0,
+    engineReady: state.instances?.some(engineReady) ?? false, onboarding, planned: Boolean(routine), welcomeShown,
   };
   const welcomeStage = cloudWelcomeStage(facts);
   const welcoming = welcomeStage === "pending";

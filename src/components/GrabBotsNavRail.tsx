@@ -69,7 +69,7 @@ export function GrabBotsNavRail() {
     <nav
       data-grabbots-nav-rail=""
       aria-label="Workspace navigation"
-      className="hidden w-[52px] shrink-0 flex-col items-center justify-between bg-[#060608] py-3 text-white/75 select-none md:flex"
+      className="hidden w-[52px] shrink-0 flex-col items-center justify-between border-e border-edge bg-panel py-3 text-ink-secondary select-none md:flex"
     >
       <div className="flex flex-col items-center gap-2.5">
         <button
@@ -77,9 +77,9 @@ export function GrabBotsNavRail() {
           onClick={() => dispatch({ type: "showOverview" })}
           title="GrabBots Overview"
           aria-label="GrabBots Overview"
-          className="mb-1 flex size-8 items-center justify-center rounded-[10px] transition-transform hover:scale-105"
+          className="mb-1 flex size-8 items-center justify-center rounded-xl transition-transform hover:scale-105 motion-reduce:transition-none"
         >
-          <img src="/app-icon.svg" alt="" width={28} height={28} className="size-7 rounded-[8px] object-contain" />
+          <img src="/app-icon.svg" alt="" width={28} height={28} className="size-7 rounded-lg object-contain" />
         </button>
         {items.map((item) => {
           const Icon = item.icon;
@@ -92,13 +92,13 @@ export function GrabBotsNavRail() {
               aria-label={item.label}
               aria-current={item.active ? "page" : undefined}
               className={cn(
-                "flex size-9 items-center justify-center rounded-xl transition-colors",
+                "flex size-9 items-center justify-center rounded-xl transition-colors motion-reduce:transition-none",
                 item.active
-                  ? "bg-white text-[#060608] shadow-sm"
-                  : "text-white/60 hover:bg-white/10 hover:text-white",
+                  ? "bg-ink text-app shadow-sm"
+                  : "text-ink-secondary hover:bg-ink/[0.06] hover:text-ink",
               )}
             >
-              <Icon size={17} strokeWidth={1.85} aria-hidden="true" />
+              <Icon size={16} aria-hidden="true" />
             </button>
           );
         })}
@@ -112,11 +112,11 @@ export function GrabBotsNavRail() {
           aria-label="Settings"
           aria-pressed={state.appSettingsOpen}
           className={cn(
-            "flex size-9 items-center justify-center rounded-xl transition-colors",
-            state.appSettingsOpen ? "bg-white/15 text-white" : "text-white/60 hover:bg-white/10 hover:text-white",
+            "flex size-9 items-center justify-center rounded-xl transition-colors motion-reduce:transition-none",
+            state.appSettingsOpen ? "bg-raised text-ink" : "text-ink-secondary hover:bg-ink/[0.06] hover:text-ink",
           )}
         >
-          <Settings size={17} strokeWidth={1.85} aria-hidden="true" />
+          <Settings size={16} aria-hidden="true" />
         </button>
         {activeBot && (
           <button
@@ -124,7 +124,7 @@ export function GrabBotsNavRail() {
             onClick={() => dispatch({ type: "select", id: activeBot.id })}
             title={activeBot.name}
             aria-label={activeBot.name}
-            className="flex size-9 items-center justify-center rounded-full bg-white/10 p-0.5 ring-1 ring-white/15 transition-transform hover:scale-105"
+            className="flex size-9 items-center justify-center rounded-full bg-card p-0.5 ring-1 ring-hairline transition-transform hover:scale-105 motion-reduce:transition-none"
           >
             <BotAvatar bot={activeBot} size={26} state={activeBot.busy ? "working" : "idle"} motion="none" motionKey={0} />
           </button>

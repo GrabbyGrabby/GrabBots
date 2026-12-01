@@ -15,6 +15,7 @@ import { appendDraftAttachments } from "@/lib/drafts";
 import { useCanWriteIn } from "@/lib/cloud-guest";
 import { closePage, onPageOpened, openPage, openPageFor } from "@/lib/open-page";
 import { PAGE_HEIGHT, PAGE_PREVIEW_HEIGHT, PageFullScreen, PageNotes, PagePaneContext, PageToolbar, usePagePin, usePagePoint, usePageSave, usePageShare, usePageVersion } from "./PageTools";
+import { SaveAsApp } from "./SaveAsApp";
 
 const WIDTH = "max-w-[760px]";
 const CARD_WIDTH = "max-w-[560px]";
@@ -371,7 +372,12 @@ function AppRow({ botId, botName, threadId, message, payload, pool, room }: {
             reloading={fetching && Boolean(current)}
             bordered={bordered}
           />
-          {page && <PageToolbar {...tools} className={bordered ? "px-4 pb-3" : "pb-2"} />}
+          {page && (
+            <div className={cn("flex items-center gap-2", bordered ? "px-4 pb-2" : "pb-2")}>
+              <PageToolbar {...tools} className="flex-1" />
+              <SaveAsApp botId={botId} threadId={threadId} messageId={message.id} title={payload.title} />
+            </div>
+          )}
           {page && <PageNotes version={version} point={point} share={share} save={save} room={room} className={bordered ? "px-4 pb-3" : "pb-2"} />}
           {info}
           {reopen}

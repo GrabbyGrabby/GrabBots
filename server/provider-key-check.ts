@@ -1,14 +1,14 @@
 // OpenRouter's catalog is public, so /key proves the key there; elsewhere /models proves only catalog access. Keys go only over TLS (or loopback).
 import { isIP } from "node:net";
 
-export type ProviderKeyKind = "anthropic" | "openai" | "openrouter" | "openaiCompat" | "xai" | "mistral" | "cerebras" | "groq" | "greenference" | "modelgo" | "meta";
+export type ProviderKeyKind = "anthropic" | "openai" | "openrouter" | "openaiCompat" | "xai" | "mistral" | "cerebras" | "groq" | "greenference" | "modelgo" | "meta" | "gemini";
 
 export type ProviderKeyVerdict =
   /** `freeTier`: OpenRouter's /key says the account never bought credit, so paid models refuse it. */
   | { ok: true; check: "authentication" | "models"; models: string[]; freeTier?: boolean }
   | { ok: false; reason: "rejected" | "unreachable" | "unexpected"; status?: number };
 
-export const PROVIDER_KEY_KINDS: readonly ProviderKeyKind[] = ["anthropic", "openai", "openrouter", "openaiCompat", "xai", "mistral", "cerebras", "groq", "greenference", "modelgo", "meta"];
+export const PROVIDER_KEY_KINDS: readonly ProviderKeyKind[] = ["anthropic", "openai", "openrouter", "openaiCompat", "xai", "mistral", "cerebras", "groq", "greenference", "modelgo", "meta", "gemini"];
 
 const DEFAULT_URLS: Record<ProviderKeyKind, string> = {
   anthropic: "https://api.anthropic.com",
@@ -22,6 +22,7 @@ const DEFAULT_URLS: Record<ProviderKeyKind, string> = {
   greenference: "https://llm.eu.greenference.com/v1",
   modelgo: "https://api.modelgo.ai/v1",
   meta: "https://api.meta.ai/v1",
+  gemini: "https://generativelanguage.googleapis.com/v1beta",
 };
 
 const MAX_MODELS = 5;
@@ -90,7 +91,9 @@ export async function checkProviderKey(
   const headers: Record<string, string> =
     input.provider === "anthropic"
       ? { "x-api-key": input.key, "anthropic-version": "2023-06-01" }
-      : { authorization: `Bearer ${input.key}` };
+      : input.provider === "gemini"
+        ? { "x-goog-api-key": input.key }
+        : { authorization: `Bearer ${input.key}` };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {

@@ -86,6 +86,7 @@ export function connectorSetupNotice(state: {
   setup: ConnectorSetup | undefined;
   remoteClient: boolean;
 }): { key: LocaleKey; tone: "info" | "warning" } | null {
+  if (!window.ogb) return null;
   if (state.configured || state.stale) return null;
   if (state.setup === "needs-setup") {
     return { key: state.remoteClient ? "connectors.setupNeededRemote" : "connectors.setupNeeded", tone: "info" };

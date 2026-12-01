@@ -572,6 +572,7 @@ export function createConfigRoutes(deps: ConfigRouteDeps): RouteHandler {
           if (persisted.openai?.key !== undefined) persisted.openai.key = "";
           if (persisted.anthropic?.key !== undefined) persisted.anthropic.key = "";
           if (persisted.openrouter?.key !== undefined) persisted.openrouter.key = "";
+          if (persisted.gemini?.key !== undefined) persisted.gemini.key = "";
           if (persisted.mistral?.key !== undefined) persisted.mistral.key = "";
           if (persisted.cerebras?.key !== undefined) persisted.cerebras.key = "";
           if (persisted.groq?.key !== undefined) persisted.groq.key = "";

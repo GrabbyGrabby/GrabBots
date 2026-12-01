@@ -196,17 +196,17 @@ function Shell({ viewer }: { viewer: WelcomeViewer | null }) {
 
   const noEngines =
     state.connected &&
-    state.instances.length > 0 &&
-    !state.instances.some((i) => i.snapshot.state === "available");
+    (state.instances?.length ?? 0) > 0 &&
+    !(state.instances ?? []).some((i) => i.snapshot.state === "available");
   const cloudSignIn = cloudSignInDue(viewer, state, engineReady);
   const cloudIntent = useCloudIntent();
   const cloudAsk = cloudIntentShown(cloudIntentDue({
-    viewer, connected: state.connected, enginesKnown: state.instances.length > 0,
+    viewer, connected: state.connected, enginesKnown: (state.instances?.length ?? 0) > 0,
     onboarding: state.config?.onboarding, reopened: false,
   }), cloudIntent);
   const cloudJobWaiting = Boolean(viewer?.cloudHome && viewer.canSave && cloudIntent.pending);
   const welcome = useCloudWelcome();
-  const welcomeOnScreen = cloudWelcomeVisible({ viewer, connected: state.connected, enginesKnown: state.instances.length > 0, onboarding: state.config?.onboarding }, welcome)
+  const welcomeOnScreen = cloudWelcomeVisible({ viewer, connected: state.connected, enginesKnown: (state.instances?.length ?? 0) > 0, onboarding: state.config?.onboarding }, welcome)
     && state.activeView === "chat" && !(!remoteClient && localVmWorkspaceBotId);
   const firstRun = cloudFirstRun({ welcome: welcomeOnScreen, intent: cloudAsk, signIn: cloudSignIn || cloudJobWaiting });
   const team = state.config?.team ?? null;
@@ -403,7 +403,13 @@ function Shell({ viewer }: { viewer: WelcomeViewer | null }) {
         onClose={closeDrawer}
       />}
       {state.activeView === "overview" ? (
-        <GrabBotsOverviewPage />
+        <GrabBotsOverviewPage
+          onOpenChat={(botId) => {
+            if (botId) dispatch({ type: "select", id: botId });
+            else dispatch({ type: "showChat" });
+          }}
+          onOpenFiles={() => dispatch({ type: "showFiles" })}
+        />
       ) : state.activeView === "team-map" ? (
         <TeamMapPage />
       ) : state.activeView === "files" ? (
@@ -522,7 +528,7 @@ function AppLoadSignal() {
 
 function WorkspaceOnboardingOverlays({ viewer }: { viewer: WelcomeViewer | null }) {
   const { state } = useStore();
-  if (state.activeView !== "chat" && !state.welcomeOpen) return null;
+  if (state.activeView === "overview" || (state.activeView !== "chat" && !state.welcomeOpen)) return null;
   return (
     <>
       <WelcomeGate viewer={viewer} />

@@ -127,9 +127,38 @@ export const MinimaxDriver: ProviderDriver<MinimaxConfig> = {
       process.env[API_KEY_ENV]?.trim() ||
       local.apiKey;
     const apiUrl = input.config.url ?? local.url;
-    const models = local.defaultModel && MODELS.options.some((model) => model.id === local.defaultModel)
+    let catalog = local.defaultModel && MODELS.options.some((model) => model.id === local.defaultModel)
       ? { ...MODELS, default: local.defaultModel }
       : MODELS;
+
+    const refreshModels = async () => {
+      if (!apiKey) return;
+      try {
+        const response = await fetch(`${apiUrl}/models`, {
+          headers: { authorization: `Bearer ${apiKey}` },
+          redirect: "error",
+          signal: AbortSignal.timeout(8_000),
+        });
+        if (!response.ok) return;
+        const json: unknown = await response.json();
+        const rows = Array.isArray(json) ? json : z.object({ data: z.array(z.unknown()) }).parse(json).data;
+        const options: ModelCatalog["options"] = [];
+        const seen = new Set<string>();
+        for (const row of rows) {
+          const parsed = z.object({ id: z.string() }).passthrough().safeParse(row);
+          if (!parsed.success || !parsed.data.id.trim() || seen.has(parsed.data.id)) continue;
+          const id = parsed.data.id;
+          seen.add(id);
+          options.push(MODELS.options.find((m) => m.id === id) ?? { id, label: id, custom: true });
+        }
+        if (options.length) {
+          catalog = {
+            default: options.some((o) => o.id === catalog.default) ? catalog.default : options[0]!.id,
+            options,
+          };
+        }
+      } catch {}
+    };
 
     return createOpenAIChatRuntime({
       input,
@@ -137,7 +166,8 @@ export const MinimaxDriver: ProviderDriver<MinimaxConfig> = {
       apiKey,
       apiUrl,
       tools: input.config.tools,
-      models: () => models,
+      models: () => catalog,
+      refreshModels,
       modelVariants: true,
       requestBody: (model, messages, stream, variant) => ({
         model,

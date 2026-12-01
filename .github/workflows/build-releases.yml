@@ -1,0 +1,178 @@
+name: Release Windows, Linux & Android APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.177 — defaults to v<package.json version>)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  meta:
+    name: Resolve release metadata
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      tag: ${{ steps.info.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: info
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            tag="$REF_NAME"
+          else
+            tag="v$version"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  windows:
+    name: Build Windows (.exe)
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Clean build outputs
+        shell: bash
+        run: rm -rf dist dist-server release
+      - name: Build Windows installer
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: pnpm package:win
+      - name: Stage stable Windows download asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe=$(ls release/GrabBots-*-setup.exe | head -n 1)
+          cp "$exe" release/GrabBots-setup.exe
+          ls -lh release/*.exe release/*.yml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b54c443599c52d4b5d1954050 # v4.6.2
+        with:
+          name: windows-release
+          path: |
+            release/GrabBots-*-setup.exe
+            release/GrabBots-setup.exe
+            release/latest.yml
+
+  linux:
+    name: Build Linux (AppImage, deb, rpm)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install Linux packaging tools
+        run: sudo apt-get update && sudo apt-get install -y at-spi2-core cpio desktop-file-utils libxi6 libxkbcommon0 rpm squashfs-tools
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm clean
+      - name: Build Linux packages
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: pnpm package:linux
+      - name: Stage stable Linux download assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          appimage=$(ls release/GrabBots-*-x86_64.AppImage release/GrabBots-*.AppImage 2>/dev/null | head -n 1)
+          deb=$(ls release/GrabBots-*.deb release/*_amd64.deb 2>/dev/null | head -n 1)
+          cp "$appimage" release/GrabBots.AppImage
+          cp "$deb" release/GrabBots-amd64.deb
+          chmod +x release/GrabBots.AppImage
+          ls -lh release/*.AppImage release/*.deb release/*.rpm release/latest-linux.yml 2>/dev/null || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b54c443599c52d4b5d1954050 # v4.6.2
+        with:
+          name: linux-release
+          path: |
+            release/*.AppImage
+            release/*.deb
+            release/*.rpm
+            release/latest-linux.yml
+
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@d668995a7e6401f755346c048682f3c414d9f1fb # v3.2.2
+      - run: pnpm install --frozen-lockfile
+      - name: Build web bundle
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: pnpm build
+      - name: Install Android Capacitor deps & build APK
+        run: |
+          cd apps/android
+          pnpm install --no-frozen-lockfile
+          node build-apk.mjs
+      - name: Stage APK artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          mkdir -p release
+          cp apps/android/android/app/build/outputs/apk/debug/app-debug.apk "release/GrabBots-${version}.apk"
+          cp apps/android/android/app/build/outputs/apk/debug/app-debug.apk "release/GrabBots.apk"
+          ls -lh release/*.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b54c443599c52d4b5d1954050 # v4.6.2
+        with:
+          name: android-release
+          path: |
+            release/*.apk
+
+  publish:
+    name: Publish GitHub Release
+    needs: [meta, windows, linux, android]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45797562f959c1a4f139c028f5 # v4.3.0
+        with:
+          path: artifacts
+      - name: Collect release files
+        shell: bash
+        run: |
+          mkdir -p release-files
+          find artifacts -type f -exec cp {} release-files/ \;
+          ls -lh release-files/
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@01570a1f39cb168c32528f7521f875e3c6b9b497 # v2.2.1
+        with:
+          tag_name: ${{ needs.meta.outputs.tag }}
+          name: GrabBots ${{ needs.meta.outputs.tag }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: release-files/*

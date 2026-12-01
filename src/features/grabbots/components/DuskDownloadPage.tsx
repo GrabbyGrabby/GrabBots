@@ -1,212 +1,313 @@
 import { useEffect, useState } from "react";
-import { InteractiveBotAvatar } from "@/components/InteractiveBotAvatar";
+import { Download, ExternalLink, Laptop, Monitor, Smartphone } from "lucide-react";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
-interface DownloadPlatform {
-  available: boolean;
-  artifacts?: Array<{ fileName: string; relativePath: string }>;
+import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
+
+// ── GitHub Releases ──────────────────────────────────────────────────────────
+const GH_RELEASES = "https://github.com/GrabbyGrabby/GrabBots/releases/latest";
+const GH_RELEASES_PAGE = "https://github.com/GrabbyGrabby/GrabBots/releases";
+
+// ── Types ────────────────────────────────────────────────────────────────────
+interface Artifact {
+  fileName: string;
+  relativePath: string;
+  downloadUrl?: string;
+  size?: number;
 }
-
-interface DownloadsPayload {
+interface Platform {
+  available: boolean;
+  artifacts?: Artifact[];
+}
+interface Payload {
   version: string;
   platforms?: {
-    windows?: DownloadPlatform;
-    linux?: DownloadPlatform;
-    android?: DownloadPlatform;
+    windows?: Platform;
+    linux?: Platform;
+    android?: Platform;
   };
 }
 
-const SQUAD_BOTS = [
-  { id: "zeus", name: "zeus", role: "chief of staff", type: "bunny" as const, color: "#377FE6" },
-  { id: "kraken", name: "kraken", role: "web & research", type: "egg" as const, color: "#0EA5C6" },
-  { id: "knull", name: "knull", role: "systems & code", type: "cat" as const, color: "#ff6a1a" },
-  { id: "xerxes", name: "xerxes", role: "operations", type: "controller" as const, color: "#14b3b0" },
-];
+// ── Download card data ───────────────────────────────────────────────────────
+interface PkgCard {
+  id: string;
+  label: string;
+  subtitle: string;
+  icon: React.ReactNode;
+  platform: Platform | undefined;
+  findArtifact: (p: Platform) => Artifact | undefined;
+  apiPath: (a: Artifact) => string;
+  ghFallback: string;
+}
 
+function localDownloadHref(platform: Platform | undefined, findArtifact: (p: Platform) => Artifact | undefined, apiPath: (a: Artifact) => string): string | null {
+  if (!platform?.available) return null;
+  const a = findArtifact(platform);
+  if (!a) return null;
+  return a.downloadUrl ?? apiPath(a);
+}
+
+function formatFileSize(bytes?: number): string | null {
+  if (!bytes || bytes <= 0) return null;
+  const mb = bytes / (1024 * 1024);
+  return `${mb.toFixed(mb >= 10 ? 0 : 1)} MB`;
+}
+
+// ── Package card UI ──────────────────────────────────────────────────────────
+function PackageCard({ card }: { card: PkgCard }) {
+  const artifact = card.platform?.available ? card.findArtifact(card.platform) : undefined;
+  const href = localDownloadHref(card.platform, card.findArtifact, card.apiPath) ?? card.ghFallback;
+  const isDirectAsset = !!artifact;
+  const isExternal = href.startsWith("http");
+  const sizeLabel = formatFileSize(artifact?.size);
+  const secondaryDeb = card.id === "linux"
+    ? card.platform?.artifacts?.find((a) => a.fileName.endsWith(".deb") && a.fileName !== artifact?.fileName)
+    : undefined;
+
+  return (
+    <article className="group flex flex-col gap-5 rounded-[28px] border border-[var(--color-hairline)]/40 bg-[var(--color-card)] p-6 shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.99]">
+      {/* Icon + badge */}
+      <div className="flex items-start justify-between gap-2">
+        <span className="flex size-12 items-center justify-center rounded-2xl border border-[var(--color-hairline)]/40 bg-[var(--color-raised)] text-[var(--color-ink)]">
+          {card.icon}
+        </span>
+        <span className="rounded-full bg-[var(--color-raised)] px-3 py-1 text-[11px] font-normal tracking-wide text-[var(--color-ink-secondary)]">
+          {sizeLabel ? `${sizeLabel} · Free` : "Free · Open Source"}
+        </span>
+      </div>
+
+      {/* Title + subtitle */}
+      <div className="flex flex-col gap-1">
+        <h3 className="text-[18px] font-normal tracking-tight text-[var(--color-ink)]">{card.label}</h3>
+        <p className="text-[13px] font-light text-[var(--color-ink-secondary)]">{card.subtitle}</p>
+      </div>
+
+      {/* CTA */}
+      <div className="mt-auto flex flex-col gap-2">
+        <a
+          href={href}
+          download={isDirectAsset ? artifact?.fileName : undefined}
+          target={isExternal && !isDirectAsset ? "_blank" : "_self"}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 py-3 text-[13px] font-normal text-[var(--color-app)] no-underline transition-opacity hover:opacity-90 active:scale-[0.98]"
+        >
+          <Download size={14} aria-hidden="true" />
+          {isDirectAsset ? `Download ${card.label}` : "View on GitHub Releases"}
+          {!isDirectAsset && <ExternalLink size={12} aria-hidden="true" className="ml-auto opacity-60" />}
+        </a>
+        {secondaryDeb && (
+          <a
+            href={secondaryDeb.downloadUrl ?? card.apiPath(secondaryDeb)}
+            download={secondaryDeb.fileName}
+            className="text-center text-[12px] text-[var(--color-ink-secondary)] underline underline-offset-2 hover:text-[var(--color-ink)]"
+          >
+            Also available: {secondaryDeb.fileName}
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+// ── Main page ────────────────────────────────────────────────────────────────
 export function DuskDownloadPage() {
-  const [data, setData] = useState<DownloadsPayload | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [data, setData] = useState<Payload | null>(null);
 
   useEffect(() => {
-    let active = true;
+    let alive = true;
     fetch("/api/grabbots/downloads")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((payload: DownloadsPayload | null) => {
-        if (active && payload) setData(payload);
-      })
+      .then((r) => (r.ok ? (r.json() as Promise<Payload>) : null))
+      .then((p) => { if (alive && p) setData(p); })
       .catch(() => {});
-    return () => {
-      active = false;
-    };
+    return () => { alive = false; };
   }, []);
 
   const version = data?.version ?? "0.1.177";
-  const winArtifact = data?.platforms?.windows?.artifacts?.find((a) => a.fileName.endsWith(".zip")) ?? data?.platforms?.windows?.artifacts?.[0];
+  const winArtifact = data?.platforms?.windows?.artifacts?.find((a) => a.fileName.endsWith(".exe")) ?? data?.platforms?.windows?.artifacts?.[0];
+
+  const cards: PkgCard[] = [
+    {
+      id: "windows",
+      label: "Windows",
+      subtitle: "Windows 10 & 11 · x64 installer (.exe)",
+      icon: <Monitor size={22} aria-hidden="true" />,
+      platform: data?.platforms?.windows,
+      findArtifact: (p) => p.artifacts?.find((a) => a.fileName.endsWith(".exe")) ?? p.artifacts?.[0],
+      apiPath: (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`,
+      ghFallback: GH_RELEASES,
+    },
+    {
+      id: "linux",
+      label: "Linux",
+      subtitle: "All distributions · .AppImage & .deb",
+      icon: <Laptop size={22} aria-hidden="true" />,
+      platform: data?.platforms?.linux,
+      findArtifact: (p) => p.artifacts?.[0],
+      apiPath: (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`,
+      ghFallback: GH_RELEASES,
+    },
+    {
+      id: "android",
+      label: "Android APK",
+      subtitle: "Phone & tablet · sideload .apk",
+      icon: <Smartphone size={22} aria-hidden="true" />,
+      platform: data?.platforms?.android,
+      findArtifact: (p) => p.artifacts?.[0],
+      apiPath: (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`,
+      ghFallback: GH_RELEASES,
+    },
+  ];
 
   return (
-    <div className="h-screen overflow-y-auto bg-white text-[#131316]" style={{ fontFamily: '"Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
-      <header className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-6 py-[18px]">
-        <a href="/" className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-[#131316] no-underline">
-          <img src="/app-icon.svg" alt="" width={28} height={28} className="size-7 rounded-[7px]" />
-          <span>GrabBots</span>
-        </a>
-        <nav className="flex items-center gap-1">
-          <a href="/download" aria-current="page" className="rounded-full bg-[#f5f5f3] px-3 py-2 text-[15px] font-medium text-[#131316] no-underline">
-            download
-          </a>
-          <a href="/" className="rounded-full px-3 py-2 text-[15px] font-medium text-[#131316] no-underline hover:bg-[#f5f5f3]">
-            workspace
-          </a>
-          <a href="/pair" className="ml-2 rounded-full bg-[#131316] px-4 py-2 text-[15px] font-medium text-white no-underline hover:bg-[#2a2a30]">
-            sign in
-          </a>
-        </nav>
-      </header>
+    <div className="h-full w-full overflow-y-auto overflow-x-hidden scroll-smooth bg-[var(--color-app)] text-[var(--color-ink)]">
 
-      <main className="mx-auto w-full max-w-[1208px] px-6 pb-20 pt-10">
-        <section className="max-w-2xl">
-          <h1 className="text-[clamp(44px,7vw,86px)] font-medium leading-[0.96] tracking-[-0.055em] text-[#131316]">
-            Download
-            <br />
+      {/* ── Floating pill navbar ───────────────────────────────────────────── */}
+      <div className="sticky top-0 z-30 flex justify-center px-3 pt-3 pb-2 pointer-events-none sm:px-4 sm:pt-4">
+        <header className="pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-1.5 rounded-full border border-[var(--color-hairline)]/40 bg-[var(--color-panel)]/90 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:gap-4 sm:px-5 sm:py-2">
+          <a
+            href="/"
+            className="flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-[13px] font-normal text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-raised)]"
+          >
+            <img src="/app-icon.svg" alt="GrabBots" width={20} height={20} className="size-5 rounded-md" />
+            <span className="hidden sm:inline">GrabBots</span>
+          </a>
+
+          <nav className="flex items-center gap-0.5 text-[12px] sm:gap-1 sm:text-[13px]">
+            <a href="#downloads" className="rounded-full px-2.5 py-1.5 font-normal text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-raised)] sm:px-3">
+              Downloads
+            </a>
+            <a href={GH_RELEASES_PAGE} target="_blank" rel="noopener noreferrer" className="hidden rounded-full px-3 py-1.5 font-normal text-[var(--color-ink-secondary)] no-underline transition-colors hover:bg-[var(--color-raised)] sm:block">
+              GitHub
+            </a>
+            <a href="/pair" className="hidden rounded-full px-3 py-1.5 font-normal text-[var(--color-ink-secondary)] no-underline transition-colors hover:bg-[var(--color-raised)] sm:block">
+              Pair device
+            </a>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 border-l border-[var(--color-hairline)]/40 pl-2">
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button type="button" className="cursor-pointer rounded-full px-2.5 py-1.5 text-[12px] font-normal text-[var(--color-ink)] transition-colors hover:bg-[var(--color-raised)] sm:px-3 sm:text-[13px]">
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button type="button" className="cursor-pointer rounded-full bg-[var(--color-ink)] px-2.5 py-1.5 text-[12px] font-normal text-[var(--color-app)] transition-opacity hover:opacity-90 sm:px-3 sm:text-[13px]">
+                  Get started
+                </button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <a
+                href="/app"
+                className="rounded-full bg-[var(--color-ink)] px-3 py-1.5 text-[12px] font-normal text-[var(--color-app)] no-underline transition-opacity hover:opacity-90 sm:text-[13px]"
+              >
+                Open App
+              </a>
+              <UserButton />
+            </Show>
+          </div>
+        </header>
+      </div>
+
+      {/* ── Hero ──────────────────────────────────────────────────────────── */}
+      <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
+        <section className="flex flex-col items-center text-center">
+          {/* Eyebrow badge */}
+          <span className="inline-flex items-center rounded-full border border-[var(--color-hairline)]/50 bg-[var(--color-raised)]/60 px-3.5 py-1.5 text-[10px] font-normal uppercase tracking-[0.18em] text-[var(--color-ink-secondary)] sm:px-4 sm:text-[11px]">
+            Windows · Linux · Android APK · Free
+          </span>
+
+          {/* Headline */}
+          <h1 className="mt-5 text-[clamp(44px,9vw,84px)] font-light leading-[0.96] tracking-[-0.04em] text-[var(--color-ink)]">
             GrabBots
           </h1>
-          <p className="mt-5 max-w-[34em] text-[clamp(17px,1.5vw,20px)] leading-[1.5] tracking-[-0.012em] text-[#4b4b55]">
-            Open it, sign in to the AI you already use or start on the free models, and your first bot is working a couple of minutes later. Free for personal use, no account needed.
+
+          {/* Tagline */}
+          <p className="mx-auto mt-4 max-w-xl text-[clamp(15px,2vw,19px)] font-light leading-[1.5] text-[var(--color-ink-secondary)]">
+            Your AI squad with its own PC, memory, and live chat pages.
+            Download the native app — always free and open source.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-2.5">
-            {data?.platforms?.windows?.available && winArtifact ? (
-              <a
-                href={`/api/grabbots/downloads/file/${encodeURIComponent(winArtifact.fileName)}`}
-                download={winArtifact.fileName}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#131316] px-6 text-[16px] font-medium text-white no-underline transition-[transform,background-color] duration-150 ease-out hover:bg-[#2a2a30] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-              >
-                Download for Windows
-              </a>
-            ) : (
-              <a
-                href="#all"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#131316] px-6 text-[16px] font-medium text-white no-underline transition-[transform,background-color] duration-150 ease-out hover:bg-[#2a2a30] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-              >
-                Download for Windows
-              </a>
-            )}
+
+          {/* Primary CTAs */}
+          <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-3">
             <a
-              href="#all"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#efefed] px-6 text-[16px] font-medium text-[#131316] no-underline transition-[transform,background-color] duration-150 ease-out hover:bg-[#e4e4e1] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+              href={localDownloadHref(data?.platforms?.windows, (p) => winArtifact ?? p.artifacts?.[0], (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`) ?? GH_RELEASES}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 text-[14px] font-normal text-[var(--color-app)] no-underline transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
+              <Monitor size={15} aria-hidden="true" />
+              Download for Windows
+            </a>
+            <a
+              href="/app"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[var(--color-hairline)]/60 bg-[var(--color-card)] px-6 text-[14px] font-normal text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-raised)] active:scale-[0.98]"
+            >
+              Open Web App
+            </a>
+          </div>
+
+          <p className="mt-4 text-[12px] font-light text-[var(--color-ink-tertiary)]">
+            Windows 10 &amp; 11 · Linux AppImage / .deb · Android APK · v{version}
+          </p>
+        </section>
+
+        {/* ── Platform cards ──────────────────────────────────────────────── */}
+        <section id="downloads" className="mt-12 scroll-mt-24 sm:mt-14">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-[clamp(24px,3.5vw,38px)] font-light tracking-[-0.03em] text-[var(--color-ink)]">
               All downloads
-            </a>
-          </div>
-          <p className="mt-3 text-[13px] font-medium text-[#55555f]">
-            Windows 10 and 11 · Linux · Android APK · Version {version}
-          </p>
-        </section>
-
-        <section className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="grabbots squad">
-          {SQUAD_BOTS.map((bot) => (
-            <a
-              key={bot.id}
-              href="/"
-              onMouseEnter={() => setHovered(bot.id)}
-              onMouseLeave={() => setHovered((prev) => (prev === bot.id ? null : prev))}
-              className="flex items-center gap-3.5 rounded-[20px] bg-[#f5f5f3] p-4 text-[#131316] no-underline transition-[transform,background-color] duration-150 ease-out hover:bg-[#ecece8] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-            >
-              <InteractiveBotAvatar
-                type={bot.type}
-                color={bot.color}
-                name={bot.name}
-                size={46}
-                hoverActive
-                state={hovered === bot.id ? "celebrate" : "idle"}
-              />
-              <div className="min-w-0">
-                <div className="text-[15px] font-semibold lowercase text-[#131316]">{bot.name}</div>
-                <div className="text-[13px] lowercase text-[#55555f]">{bot.role}</div>
-              </div>
-            </a>
-          ))}
-        </section>
-
-        <section id="all" className="mt-20">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="text-[clamp(28px,3.4vw,42px)] font-medium lowercase leading-[1.05] tracking-[-0.04em] text-[#131316]">
-              all downloads.
             </h2>
-            <p className="text-[14px] lowercase text-[#55555f]">version {version}</p>
+            <span className="text-[13px] text-[var(--color-ink-tertiary)]">v{version}</span>
           </div>
 
-          <ul className="mt-6 divide-y divide-[#e9e9e6] border-y border-[#e9e9e6] p-0">
-            <li className="flex flex-wrap items-center justify-between gap-4 py-4">
-              <div>
-                <b className="text-[16px] font-medium text-[#131316]">Windows</b>
-                <span className="ml-2 text-[14px] text-[#55555f]">x64 · Installer .exe</span>
-              </div>
-              {data?.platforms?.windows?.available && winArtifact ? (
-                <a
-                  href={`/api/grabbots/downloads/file/${encodeURIComponent(winArtifact.fileName)}`}
-                  download={winArtifact.fileName}
-                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#131316] px-5 text-[14px] font-medium text-white no-underline hover:bg-[#2a2a30]"
-                >
-                  Download
-                </a>
-              ) : (
-                <span className="inline-flex min-h-[40px] items-center rounded-full bg-[#efefed] px-5 text-[14px] font-medium text-[#55555f]">
-                  Not packaged yet
-                </span>
-              )}
-            </li>
-            <li className="flex flex-wrap items-center justify-between gap-4 py-4">
-              <div>
-                <b className="text-[16px] font-medium text-[#131316]">Linux</b>
-                <span className="ml-2 text-[14px] text-[#55555f]">x64 · .deb &amp; .AppImage</span>
-              </div>
-              {data?.platforms?.linux?.available && data.platforms.linux.artifacts?.[0] ? (
-                <a
-                  href={`/api/grabbots/downloads/file/${encodeURIComponent(data.platforms.linux.artifacts[0].fileName)}`}
-                  download={data.platforms.linux.artifacts[0].fileName}
-                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#131316] px-5 text-[14px] font-medium text-white no-underline hover:bg-[#2a2a30]"
-                >
-                  Download
-                </a>
-              ) : (
-                <span className="inline-flex min-h-[40px] items-center rounded-full bg-[#efefed] px-5 text-[14px] font-medium text-[#55555f]">
-                  Not packaged yet
-                </span>
-              )}
-            </li>
-            <li className="flex flex-wrap items-center justify-between gap-4 py-4">
-              <div>
-                <b className="text-[16px] font-medium text-[#131316]">Android</b>
-                <span className="ml-2 text-[14px] text-[#55555f]">Phone app · .apk</span>
-              </div>
-              {data?.platforms?.android?.available && data.platforms.android.artifacts?.[0] ? (
-                <a
-                  href={`/api/grabbots/downloads/file/${encodeURIComponent(data.platforms.android.artifacts[0].fileName)}`}
-                  download={data.platforms.android.artifacts[0].fileName}
-                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#131316] px-5 text-[14px] font-medium text-white no-underline hover:bg-[#2a2a30]"
-                >
-                  Download
-                </a>
-              ) : (
-                <span className="inline-flex min-h-[40px] items-center rounded-full bg-[#efefed] px-5 text-[14px] font-medium text-[#55555f]">
-                  Not packaged yet
-                </span>
-              )}
-            </li>
-          </ul>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {cards.map((card) => (
+              <PackageCard key={card.id} card={card} />
+            ))}
+          </div>
+
+          <p className="mt-6 text-center text-[12px] font-light text-[var(--color-ink-tertiary)]">
+            All packages are on{" "}
+            <a href={GH_RELEASES_PAGE} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-ink)]">
+              GitHub Releases
+            </a>
+            . Builds are automated and reproducible.
+          </p>
         </section>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-[#e9e9e6] px-6 py-8 text-[14px] lowercase text-[#55555f]">
-        <div className="flex items-center gap-2 font-medium text-[#131316]">
-          <img src="/app-icon.svg" alt="" width={20} height={20} className="size-5 rounded-[5px]" />
-          <span>grabbots</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-6">
-          <a href="/" className="text-[#44444d] no-underline hover:text-[#131316]">workspace</a>
-          <a href="/download" className="text-[#44444d] no-underline hover:text-[#131316]">downloads</a>
-          <a href="/pair" className="text-[#44444d] no-underline hover:text-[#131316]">sign in</a>
-        </div>
-      </footer>
+      {/* ── FuzzyCritterFooter ──────────────────────────────────────────────── */}
+      <FuzzyCritterFooter
+        wordmark="GrabBots"
+        name="GrabBots"
+        tagline="Your AI squad with its own PC, memory, and live chat pages."
+        copyright="© 2026 GrabBots Contributors"
+        columns={[
+          {
+            title: "Product",
+            links: [
+              { label: "Overview", href: "/" },
+              { label: "Downloads", href: "#downloads" },
+              { label: "Pair device", href: "/pair" },
+            ],
+          },
+          {
+            title: "Open Source",
+            links: [
+              { label: "GitHub", href: "https://github.com/GrabbyGrabby/GrabBots" },
+              { label: "Releases", href: GH_RELEASES_PAGE },
+              { label: "Apache 2.0", href: "https://github.com/GrabbyGrabby/GrabBots/blob/main/LICENSE" },
+            ],
+          },
+          {
+            title: "Support",
+            links: [
+              { label: "Docs", href: "#" },
+              { label: "Community", href: "#" },
+            ],
+          },
+        ]}
+      />
     </div>
   );
 }

@@ -1,0 +1,14 @@
+{
+  "name": "grabbots",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "grabots.fun/*", "zone_name": "grabots.fun" },
+    { "pattern": "www.grabots.fun/*", "zone_name": "grabots.fun" }
+  ]
+}
