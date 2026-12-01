@@ -408,7 +408,20 @@ export function createGrabBotsWorkspaceRoutes(deps: GrabBotsWorkspaceDeps = {}):
         return json(res, 400, { error: "Invalid file name" });
       }
       const releaseDir = join(repoRoot, "release");
-      const filePath = join(releaseDir, fileName);
+      let filePath = join(releaseDir, fileName);
+      if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+        const downloads = getGrabBotsDownloads({ repoRoot });
+        const allArtifacts = [
+          ...downloads.platforms.windows.artifacts,
+          ...downloads.platforms.linux.artifacts,
+          ...downloads.platforms.macos.artifacts,
+          ...downloads.platforms.android.artifacts,
+        ];
+        const artifact = allArtifacts.find((a) => a.fileName === fileName && existsSync(join(repoRoot, a.relativePath)));
+        if (artifact) {
+          filePath = join(repoRoot, artifact.relativePath);
+        }
+      }
       if (!existsSync(filePath) || !statSync(filePath).isFile()) {
         return json(res, 404, { error: "Release artifact not found" });
       }

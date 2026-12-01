@@ -63,7 +63,7 @@ export function unencryptedPublic(where: { protocol: string; hostname: string })
 /** A team's Cloud: the person's team page on MausBot Cloud, as their signed-in session told this browser (never before
  * sign-in), where they open it again. Only an https page (or a loopback fixture's). */
 export function teamPage(environment: EnvironmentDescriptor | null, remembered: string | null = rememberedTeamSignIn()): string | null {
-  if (!environment?.capabilities.cloudTeam || typeof remembered !== "string") return null;
+  if (!environment?.capabilities?.cloudTeam || typeof remembered !== "string") return null;
   try {
     const url = new URL(remembered);
     const loopback = url.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
@@ -72,8 +72,8 @@ export function teamPage(environment: EnvironmentDescriptor | null, remembered: 
 }
 
 export function pairTitle(environment: EnvironmentDescriptor | null, mode: "email" | "code" | null): string {
-  if (environment?.capabilities.cloudTeam) return environment.label;
-  if (environment?.capabilities.cloudHome) return t("pair.myCloud");
+  if (environment?.capabilities?.cloudTeam) return environment.label;
+  if (environment?.capabilities?.cloudHome) return t("pair.myCloud");
   return t(mode === "email" ? "pair.signInTo" : "pair.connectTo", { name: environment?.label ?? t("pair.thisOpenMausBot", { app: productName() }) });
 }
 
@@ -124,9 +124,9 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
   }, []);
 
   const connected = isConnected(session);
-  const emailOffered = environment?.capabilities.emailSignIn === true;
-  const cloudHome = environment?.capabilities.cloudHome === true;
-  const ownServer = !cloudHome && environment?.capabilities.cloudTeam !== true;
+  const emailOffered = environment?.capabilities?.emailSignIn === true;
+  const cloudHome = environment?.capabilities?.cloudHome === true;
+  const ownServer = !cloudHome && environment?.capabilities?.cloudTeam !== true;
   const problem = codeProblem(code);
   const where = typeof location !== "undefined" && typeof location.protocol === "string" ? location : null;
 

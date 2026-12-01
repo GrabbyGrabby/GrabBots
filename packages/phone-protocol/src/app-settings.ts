@@ -29,8 +29,6 @@ export interface SettingsCardData {
 }
 
 export const SKIN_IDS = [
-  "grok",
-  "grok-dark",
   "midnight",
   "atelier",
   "foundry",
@@ -44,6 +42,8 @@ export const SKIN_IDS = [
   "halloween",
   "diwali",
   "aurora",
+  "grok",
+  "grok-dark",
 ] as const;
 export const FONT_IDS = ["skin", "system", "inter", "poppins", "serif"] as const;
 export const CHAT_WIDTH_IDS = ["standard", "wide", "full"] as const;

@@ -5,6 +5,7 @@ import type { Bot, Group, Message } from "./store";
 const branches = new WeakMap<readonly Message[], { leafId: string; path: Message[] }>();
 
 export function visibleMessages(bot: Pick<Bot, "messages" | "activeLeafId">): Message[] {
+  if (!window.ogb) return [...bot.messages];
   const leafId = bot.activeLeafId;
   if (!leafId) return bot.messages;
   const cached = branches.get(bot.messages);

@@ -111,8 +111,8 @@ function BackupChooser({ bot, current, exclude, onPick, label, title, buttonRef,
 
   const menuFor = () => {
     const listed = configuredModelInstances(state.instances, current?.instanceId).flatMap((instance) => {
-      const options = instance.models.options.filter((option) => !exclude.has(modelKey(instance.instanceId, option.id)));
-      if (options.length === instance.models.options.length) return [instance];
+      const options = (instance.models?.options ?? []).filter((option) => !exclude.has(modelKey(instance.instanceId, option.id)));
+      if (options.length === (instance.models?.options?.length ?? 0)) return [instance];
       return options.length ? [{ ...instance, models: { ...instance.models, options } }] : [];
     });
     const built = simpleModelMenu({

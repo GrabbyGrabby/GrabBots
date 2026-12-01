@@ -132,8 +132,8 @@ export function ProvidersQuickHub({ instances, onOpenEngines }: ProvidersQuickHu
 
                 <div className="flex items-center justify-between gap-2 border-t border-hairline/35 pt-3">
                   <span className="truncate text-[12px] text-ink-tertiary">
-                    {instance.models.options.length > 0
-                      ? `${instance.models.options.length} model${instance.models.options.length === 1 ? "" : "s"}`
+                    {(instance.models?.options?.length ?? 0) > 0
+                      ? `${instance.models?.options?.length ?? 0} model${(instance.models?.options?.length ?? 0) === 1 ? "" : "s"}`
                       : instance.models.default || "Default model"}
                   </span>
 

@@ -85,6 +85,11 @@ function formatHostSize(bytes: number): string {
   return formatBytes(bytes);
 }
 
+function isAbortError(cause: unknown): boolean {
+  if (cause instanceof Error && cause.name === "AbortError") return true;
+  return typeof cause === "object" && cause !== null && "name" in cause && (cause as { name?: unknown }).name === "AbortError";
+}
+
 function HostWorkspaceFiles() {
   const { state } = useStore();
   const [payload, setPayload] = useState<GrabBotsWorkspaceFilesPayload | null>(null);
@@ -109,11 +114,12 @@ function HostWorkspaceFiles() {
       const response = await serverFetch(`/api/grabbots/workspace-files${query ? `?${query}` : ""}`, {
         signal: controller.signal,
       });
+      if (controller.signal.aborted) return;
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const next = (await response.json()) as GrabBotsWorkspaceFilesPayload;
       if (!controller.signal.aborted) setPayload(next);
     } catch (cause) {
-      if (controller.signal.aborted || (cause instanceof Error && cause.name === "AbortError")) return;
+      if (controller.signal.aborted || isAbortError(cause)) return;
       setError(cause instanceof Error ? cause.message : "Could not read host files.");
     } finally {
       if (!controller.signal.aborted) setLoading(false);
@@ -122,7 +128,10 @@ function HostWorkspaceFiles() {
 
   useEffect(() => {
     void loadFiles(selected);
-    return () => abortRef.current?.abort();
+    return () => {
+      abortRef.current?.abort();
+      abortRef.current = null;
+    };
   }, [loadFiles, selected]);
 
   const activeListing: WorkspaceFolderSummary | null = payload?.listing ?? null;

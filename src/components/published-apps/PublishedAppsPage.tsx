@@ -11,6 +11,7 @@ import { api, ApiError } from "@/state/api";
 import { useStore, type AppState } from "@/state/store";
 import { TOOL_PAGE_TITLE, ToolPage, ToolPageHeader } from "../ToolPageShell";
 import { PublishedAppCard, type DeleteProblem } from "./PublishedAppCard";
+import { LocalAppsSection } from "./LocalAppsSection";
 
 const DELETE_PROBLEMS: Record<PublishedAppDeleteRefusal, LocaleKey> = {
   gone: "publishedApps.delete.failed", failed: "publishedApps.delete.failed", forbidden: "publishedApps.delete.forbidden",
@@ -84,6 +85,7 @@ export function PublishedAppsPage() {
       </ToolPageHeader>
       <div className="min-h-0 flex-1 overflow-y-auto" data-published-apps={apps ? apps.length : "loading"}>
         <div className="mx-auto w-full max-w-5xl p-4 sm:p-6">
+          <LocalAppsSection />
           {apps && included && <p data-included-apps={`${included.used}/${included.max}`} className="mb-3 text-[13px] text-ink-secondary">{t("publishedApps.included.used", included)}</p>}
           {failed && !apps ? (
             <section role="alert" className="px-6 py-16 text-center">

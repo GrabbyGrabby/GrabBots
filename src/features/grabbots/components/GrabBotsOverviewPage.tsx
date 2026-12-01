@@ -1,103 +1,125 @@
 import { useRef } from "react";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 import { ArrowRight, FolderOpen } from "lucide-react";
 
+import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
 import { WindowDragStrip } from "@/components/DesktopCapabilities";
-import { useStore } from "@/state/store";
 import { DownloadsHub } from "./DownloadsHub";
 import { HeroSection } from "./HeroSection";
-import { ModernFooter } from "./ModernFooter";
 
-function markEnteredChat() {
-  try {
-    sessionStorage.setItem("grabbots-entered-chat", "1");
-  } catch {
-    // Ignore storage errors in restricted browser contexts.
-  }
+export interface GrabBotsOverviewPageProps {
+  /** When passed, we're running in the desktop app — show workspace nav. */
+  onOpenChat?: (botId?: string) => void;
+  onOpenFiles?: () => void;
 }
 
-export function GrabBotsOverviewPage() {
-  const { state, dispatch } = useStore();
+export function GrabBotsOverviewPage({ onOpenChat, onOpenFiles }: GrabBotsOverviewPageProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const botIdsAvailable = new Set(state.bots.filter((bot) => !bot.hidden).map((bot) => bot.id));
-
-  const openSquadChat = (botId?: string) => {
-    markEnteredChat();
-    if (botId && botIdsAvailable.has(botId)) {
-      dispatch({ type: "select", id: botId });
-      return;
-    }
-    dispatch({ type: "showChat" });
-  };
-
-  const openProviders = () => {
-    dispatch({ type: "toggleAppSettings", open: true, section: "engines" });
-  };
-
-  const openFiles = () => {
-    dispatch({ type: "showFiles" });
-  };
-
   const jumpToDownloads = () => {
-    const target = scrollRef.current?.querySelector("#grabbots-downloads-hub");
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const scrollToTop = () => {
-    scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    scrollRef.current
+      ?.querySelector("#grabbots-downloads-hub")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <main
       data-grabbots-overview=""
-      className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-app text-ink"
+      className="relative flex min-h-screen min-w-0 flex-1 flex-col bg-app text-ink"
     >
-      <header className="relative flex shrink-0 items-center justify-between gap-3 border-b border-hairline/40 px-6 py-3.5 max-md:pl-14">
+      {/* ── Header ── */}
+      <header className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-3 border-b border-hairline/40 bg-app/85 px-4 py-3 backdrop-blur-md sm:px-6 max-md:pl-14">
         <WindowDragStrip />
         <div className="flex min-w-0 items-center gap-2.5">
           <img
             src="/app-icon.svg"
-            alt=""
-            width={24}
-            height={24}
-            className="size-6 shrink-0 rounded-[6px] object-contain"
+            alt="GrabBots"
+            width={22}
+            height={22}
+            className="size-[22px] shrink-0 rounded-md object-contain"
           />
-          <span className="truncate text-[15px] font-semibold text-ink">GrabBots Overview</span>
+          <span className="truncate text-[14px] font-semibold text-ink">GrabBots</span>
         </div>
 
-        <div className="relative z-10 flex items-center gap-2">
-          <button type="button" onClick={openFiles} className="ui-button ui-button-sm gap-1.5">
-            <FolderOpen size={13} aria-hidden="true" />
-            <span>Files</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => openSquadChat()}
-            className="ui-button ui-button-sm ui-button-primary gap-1.5"
-          >
-            <span>Enter Workspace Chat</span>
-            <ArrowRight size={13} aria-hidden="true" />
-          </button>
-        </div>
+        <nav className="flex items-center gap-2">
+          {/* Desktop-app nav */}
+          {onOpenFiles && (
+            <button type="button" onClick={onOpenFiles} className="ui-button ui-button-sm gap-1.5">
+              <FolderOpen size={13} aria-hidden="true" />
+              <span className="hidden sm:inline">Files</span>
+            </button>
+          )}
+          {onOpenChat ? (
+            <button
+              type="button"
+              onClick={() => onOpenChat()}
+              className="ui-button ui-button-sm ui-button-primary gap-1.5"
+            >
+              <span>Workspace Chat</span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </button>
+          ) : (
+            /* Web nav */
+            <>
+              <Show when="signed-out">
+                <SignInButton mode="modal">
+                  <button type="button" className="ui-button ui-button-sm">
+                    Sign in
+                  </button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <button type="button" className="ui-button ui-button-sm ui-button-primary">
+                    Get started
+                  </button>
+                </SignUpButton>
+              </Show>
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+            </>
+          )}
+        </nav>
       </header>
 
-      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-6">
-          <HeroSection
-            onOpenChat={openSquadChat}
-            onJumpToDownloads={jumpToDownloads}
-            botIdsAvailable={botIdsAvailable.size > 0 ? botIdsAvailable : undefined}
-          />
-
+      {/* ── Scrollable body ── */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-8 sm:px-6">
+          <HeroSection onJumpToDownloads={jumpToDownloads} />
           <DownloadsHub />
-
-          <ModernFooter
-            onOpenOverview={scrollToTop}
-            onOpenChat={() => openSquadChat()}
-            onOpenProviders={openProviders}
-            onOpenFiles={openFiles}
-          />
         </div>
+
+        {/* Footer sits outside the max-w container so it stretches full width */}
+        <FuzzyCritterFooter
+          wordmark="GrabBots"
+          name="GrabBots"
+          tagline="Your AI squad with its own PC, memory, and live chat pages."
+          copyright="© 2026 GrabBots Contributors"
+          columns={[
+            {
+              title: "Product",
+              links: [
+                { label: "Overview", href: "/" },
+                { label: "Download", href: "/#grabbots-downloads-hub" },
+                { label: "Pair device", href: "/pair" },
+              ],
+            },
+            {
+              title: "Open Source",
+              links: [
+                { label: "GitHub", href: "https://github.com/GrabbyGrabby/GrabBots" },
+                { label: "Releases", href: "https://github.com/GrabbyGrabby/GrabBots/releases" },
+                { label: "Apache 2.0", href: "https://github.com/GrabbyGrabby/GrabBots/blob/main/LICENSE" },
+              ],
+            },
+            {
+              title: "Support",
+              links: [
+                { label: "Docs", href: "#" },
+                { label: "Community", href: "#" },
+              ],
+            },
+          ]}
+        />
       </div>
     </main>
   );

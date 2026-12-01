@@ -1,4 +1,4 @@
-import { cloudAsleep, onCloudPower } from "../lib/cloud-power";
+import { isCloudflareWorkerHost } from "@/lib/host-environment"; import { callMultiProviderChat } from "@/lib/web-chat"; import { enrichWithLocalOpenRouterModels } from "@/lib/web-providers"; import { cloudAsleep, onCloudPower } from "../lib/cloud-power";
 import { api, ApiError, retryRequest, snapshotArrays } from "./api"; import { serverFetch } from "@/lib/relay-server";
 import { capHeldInBackground, loadOlderPage, MESSAGE_PAGE_SIZE, olderThanHeld, reduceOlderMessages, reduceTrimHeldMessages } from "./message-history";
 import { readChatSnapshot } from "./chat-snapshot";
@@ -43,9 +43,7 @@ import type { RoutineRunCardData } from "../../shared/routine-run";
 import type { GroupGoalRunCardData } from "../../shared/group-goal-run"; import type { BurstCardData } from "../../shared/burst";
 import type { PlaceRow } from "../../shared/place-view";
 import {
-  reviewedSkillSha256,
-  skillRequestBehavior,
-  type SkillRequestCardData,
+  reviewedSkillSha256, skillRequestBehavior, type SkillRequestCardData,
 } from "../../shared/skill-request";
 import type { Routine, RoutineInput, RoutineRun, RoutineRunStatusFilter } from "@/lib/routines";
 import type { WebhookAttempt, WebhookIngressStatus, WebhookTrigger } from "@/lib/webhooks";
@@ -53,23 +51,14 @@ import { duplicateBotProfile, restrictedCopyRequest } from "@/lib/bot-duplicate"
 import { markVisibleBotThreadsRead, markVisibleGroupThreadsRead } from "./read-visible";
 import { applyWindowPref } from "@/lib/window-prefs"; import { applyThemeFrame } from "@/lib/theme/runtime"; import { appCatalogAnnounced } from "@/lib/app-catalog-signal";
 import { placeUnreadDivider, threadOpensUnread, threadReadCursor, unreadDividerFor, type UnreadDivider } from "@/lib/unread-divider";
-import type { ComputerStart } from "@/lib/computer-start";
-import { parseComputerHelp } from "@/lib/computer-control";
-import { answerResponse, dismissResponse } from "@/lib/card-answer";
-import { forgetLiveTurns, noteRuntimeTurn, sendStop } from "@/lib/stop-turn";
-import { readLastConversation, rememberConversation } from "@/lib/last-conversation";
-import { readLastBotSection, rememberBotSection } from "@/lib/last-bot-section";
-import { showNotification } from "@/lib/notify";
-import { randomUuid } from "@/lib/random-uuid";
-import { useShowThreads } from "@/lib/thread-preferences";
-import { speechOwner, spokenReplyStream } from "@/lib/spoken-reply-stream";
-import { t } from "@/lib/i18n";
-export { formatTime } from "@/lib/clock-time";
+import type { ComputerStart } from "@/lib/computer-start"; import { parseComputerHelp } from "@/lib/computer-control";
+import { answerResponse, dismissResponse } from "@/lib/card-answer"; import { forgetLiveTurns, noteRuntimeTurn, sendStop } from "@/lib/stop-turn";
+import { readLastConversation, rememberConversation } from "@/lib/last-conversation"; import { readLastBotSection, rememberBotSection } from "@/lib/last-bot-section";
+import { showNotification } from "@/lib/notify"; import { randomUuid } from "@/lib/random-uuid"; import { useShowThreads } from "@/lib/thread-preferences";
+import { speechOwner, spokenReplyStream } from "@/lib/spoken-reply-stream"; import { t } from "@/lib/i18n"; export { formatTime } from "@/lib/clock-time";
 import { createBotPatchQueue, flushWhenLeaving, keepaliveFits, type BotUpdatePatch } from "./bot-patch-queue"; import { createNewTaskOnce } from "./new-task-once"; import { createNewChat, reduceNewChat, type NewChat } from "./new-chat";
-import { liveCallFromFrame, nextLiveCallLookup } from "./live-call";
-import { isNoAiRefusal, useChatErrorClear } from "./chat-error";
-import { openLiveEvents, publishLiveFrame, publishMissedFrames, withoutScreenPixels } from "@/lib/live-events";
-import { unlessRefused } from "@/lib/admin-scope";
+import { liveCallFromFrame, nextLiveCallLookup } from "./live-call"; import { isNoAiRefusal, useChatErrorClear } from "./chat-error";
+import { openLiveEvents, publishLiveFrame, publishMissedFrames, withoutScreenPixels } from "@/lib/live-events"; import { unlessRefused } from "@/lib/admin-scope";
 import { olderRunsSince, ROUTINE_RUNS_WINDOW_MS, trimRoutineRuns, withOlderRoutineRuns } from "./routine-runs";
 import { reconcileSnapshotQueues, rememberConsumedQueueId, replaceBotQueues } from "./queue-receipts"; import { initialOverviewView, noteEnteredChat } from "@/features/grabbots/overview-state";
 
@@ -1881,7 +1870,7 @@ type TrustedApprovalBridge = {
 
 export function desktopApprovalBridge(): TrustedApprovalBridge | undefined {
   if (typeof window === "undefined" || !window.ogb?.approvals) return undefined;
-  return desktopCapabilitiesNow().host.packaged ? window.ogb.approvals : undefined;
+  return desktopCapabilitiesNow()?.host?.packaged ? window.ogb?.approvals : undefined;
 }
 
 export async function persistTaskApproval(
@@ -2364,6 +2353,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             return sendArrived(panel?.kind === "bot" && panel.ownerId === action.botId && panel.threadId === threadId
               ? panel.messages : stateRef.current.bots.find((bot) => bot.id === action.botId && bot.threadId === threadId)?.messages, sendId);
           };
+          if (!window.ogb && isCloudflareWorkerHost() && threadId) {
+            const bNow = stateRef.current.bots.find((b) => b.id === action.botId) ?? botBeforeSend;
+            void callMultiProviderChat(threadId, action.text, { id: action.botId, name: bNow?.name, title: bNow?.title, description: bNow?.description, modelSelection: bNow?.modelSelection, messages: bNow?.messages, color: bNow?.color }, action.sendId ? optimisticMessageId(action.sendId) : (bNow?.activeLeafId ?? null), rawDispatch);
+          }
           void waitForExecutionSettings(botBeforeSend ? [botBeforeSend] : [], threadId)
             .then(() => sendReconciled(() => api(`/api/bots/${action.botId}/messages`, {
                 method: "POST",
@@ -2606,6 +2599,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             return sendArrived(panel?.kind === "group" && panel.ownerId === action.groupId && panel.threadId === threadId
               ? panel.messages : stateRef.current.groups.find((group) => group.id === action.groupId && group.threadId === threadId)?.messages, sendId);
           };
+          if (!window.ogb && isCloudflareWorkerHost() && threadId) {
+            const z = stateRef.current.bots.find((b) => b.id === "zeus") ?? stateRef.current.bots[0], gNow = stateRef.current.groups.find((g) => g.id === action.groupId);
+            void callMultiProviderChat(threadId, action.text, { id: z?.id || "zeus", name: z?.name || "Zeus", title: z?.title || "Chief of Staff", description: z?.description || "", modelSelection: z?.modelSelection, messages: gNow?.messages, color: (z?.color as MausColor) || "blue" }, null, rawDispatch, { botId: z?.id || "zeus", name: z?.name || "Zeus", color: (z?.color as MausColor) || "blue" });
+          }
           void waitForExecutionSettings(executionBotsBeforeAction)
             .then(() => sendReconciled(() => api(`/api/groups/${action.groupId}/messages`, {
               method: "POST",
@@ -3229,9 +3226,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const instanceProbes = useRef(new Map<string, Promise<void>>());
   const refreshInstances = useCallback(async (options?: { reportErrors?: boolean; cached?: boolean }) => {
     const path = options?.cached ? "/api/instances" : "/api/instances?fresh=1", probes = instanceProbes.current;
-    const probe = probes.get(path) ?? api(path, { timeoutMs: 120_000 }).then(({ instances }) => {
+    const probe = probes.get(path) ?? api(path, { timeoutMs: 120_000 }).then(async ({ instances }) => {
       if (!Array.isArray(instances)) throw new Error(t("engineSetup.invalidStatus"));
-      rawDispatch({ type: "instances", instances });
+      const enriched = await enrichWithLocalOpenRouterModels(instances);
+      rawDispatch({ type: "instances", instances: enriched as never });
     });
     probes.set(path, probe);
     await probe.catch((error) => { if (options?.reportErrors) throw error; })

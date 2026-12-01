@@ -67,7 +67,7 @@ function useGroupedNote(): [boolean, () => void] {
 export function OverviewPage() {
   const { ctx, place, go } = useSettingsShell();
   const team = useStoreSelector((state) => state.config?.team), dispatch = useStoreDispatch();
-  const engines = useStoreSelector((state) => state.instances.filter((instance) => instance.snapshot.state === "available").length);
+  const engines = useStoreSelector((state) => (state.instances ?? []).filter((instance) => instance.snapshot?.state === "available").length);
   const [note, dismiss] = useGroupedNote();
   const phone = usePhonePlaceState(!ctx.client);
   const teamOwner = useTeamPeople()?.me?.role === "owner";

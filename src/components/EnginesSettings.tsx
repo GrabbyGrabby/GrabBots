@@ -488,6 +488,10 @@ function GeminiProviderRow({ open, onToggle }: { open: boolean; onToggle: () => 
   </>;
 }
 
+const FREE_TIER_DRIVERS = new Set(["groq", "cerebras"]);
+const isFreeTierProvider = (instance: InstanceInfo) =>
+  instance.instanceId === "openrouter" || FREE_TIER_DRIVERS.has(instance.driverKind);
+
 function SimpleEngines({ rows, isReady, renderEngine, more, accountsOnly = false, offerGemini = false }: {
   rows: InstanceInfo[];
   isReady: (instance: InstanceInfo) => boolean;
@@ -501,7 +505,7 @@ function SimpleEngines({ rows, isReady, renderEngine, more, accountsOnly = false
   const [opened, setOpened] = useState<string | null>(null);
   // A hidden provider is gone from the instance list, so without these rows nothing in Settings brings it back.
   const allHidden = useHiddenProviders(), hidden = accountsOnly ? [] : allHidden;
-  const featured = rows.filter((instance) => accountsOnly || isReady(instance) || instance.authentication !== undefined || hasGeminiServer([instance]));
+  const featured = rows.filter((instance) => accountsOnly || isReady(instance) || instance.authentication !== undefined || isFreeTierProvider(instance) || hasGeminiServer([instance]));
   const others = rows.filter((instance) => !featured.includes(instance));
   // A hidden Gemini server comes back through its own hidden row; adding another would only make a second one.
   const gemini = offerGemini && !hidden.some((provider) => provider.driverKind === "openai-compat" && provider.displayName === GEMINI_PRESET.name);

@@ -3,6 +3,8 @@ import { api, ApiError } from "@/state/store";
 import type { AppBlockedReason, AppDocument } from "../../../shared/app";
 import type { PublishedPageCard } from "../../../shared/published-page";
 import { RPC_HOST_REFUSED, type AppContextUpdate, type AppRpcMethod, type JsonRpcError } from "../../../shared/app-frame/bridge";
+import { botHtmlDocument } from "../../../shared/app-frame/document";
+import { getLocalAppPage } from "@/lib/web-chat";
 import { randomUuid } from "@/lib/random-uuid";
 
 export function appDocumentPath(threadId: string, messageId: string): string {
@@ -10,6 +12,11 @@ export function appDocumentPath(threadId: string, messageId: string): string {
 }
 
 export function appDownloadPath(threadId: string, messageId: string, rev: number): string {
+  const local = getLocalAppPage(threadId, messageId);
+  if (local) {
+    const html = local.revs[rev] ?? local.html;
+    return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+  }
   return `${appDocumentPath(threadId, messageId)}/download?rev=${rev}`;
 }
 
@@ -40,7 +47,14 @@ function failureOf(error: unknown): AppFetchFailure {
 /** `rev`: an earlier version of a bot's page; the current one when omitted. A folder page's files load from this
  * window's own origin, which is where /api answers. */
 export async function fetchAppDocument(threadId: string, messageId: string, signal?: AbortSignal, rev?: number): Promise<AppDocument> {
-  const query = new URLSearchParams({ origin: window.location.origin, ...(rev === undefined ? {} : { rev: String(rev) }) });
+  // Serve from local in-memory store first (no network needed in test / offline).
+  const localPage = getLocalAppPage(threadId, messageId);
+  if (localPage) {
+    const pageRev = rev !== undefined ? rev : localPage.rev;
+    return botHtmlDocument({ messageId, rev: pageRev, html: localPage.html, format: localPage.format, title: localPage.title });
+  }
+  const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost";
+  const query = new URLSearchParams({ origin, ...(rev === undefined ? {} : { rev: String(rev) }) });
   try {
     const doc = await api<AppDocument>(`${appDocumentPath(threadId, messageId)}?${query}`, { signal });
     if (!isRecord(doc) || typeof doc.srcdoc !== "string" || !isRecord(doc.can)) throw new AppDocumentError({ offline: false, status: 500, error: t("app.strip.incomplete") });

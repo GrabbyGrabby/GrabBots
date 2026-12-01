@@ -37544,7 +37544,12 @@
       "settings.vault.bitwardenSecrets.error": "393d6d3cb4d0776647976c6288ff1dac2198db77e9eb2613b6c389bca082694f",
       "model.unreadable.failed": "992ebb278264c3cbf937046ef84a1afdd0d5a1bf50da8926187e28f8fd6b1965",
       "model.unreadable.signedOut": "fbb9251c3437926ddce45580e946b751ae1aa8d9e5b689a39b6a51958c06e2d1",
-      "model.unreadable.timedOut": "d15b91980ff8a0db2fb194f82b235e8c1cfca944320281b324e76632eb989898"
+      "model.unreadable.timedOut": "d15b91980ff8a0db2fb194f82b235e8c1cfca944320281b324e76632eb989898",
+      "mascot.body.egg": "37c50c935cd2a9ad065faec4824b7484acfd2b235c52368ccdb05d1f50240af0",
+      "mascot.body.bull": "9ae3a6d95ad602c1a38e71c11ed5dc74a612851a86ddab6606d071867bf8cedc",
+      "mascot.body.bunny": "03dac94651a68d28f655022e51379654976ad275481fa006ffd0eff9e9e2b08a",
+      "mascot.body.cow": "71e26099295bfff7876c99a594db9310c856ad57d7bb3c4d14cb5ea2b8789cd7",
+      "mascot.body.controller": "31df66dc9f060166a41ac9f707a822d9684835ddebf052c0c102293e7ff07c4f"
     },
     "zh": {
       "pro.fromPrice": "a48a04a457d60b08b54fc83e7a6c4584ffedb1e23621859084900c8521a3af7b",

@@ -1,1 +1,1 @@
-export const SIMPLE_ONLY: boolean = true;
+export const SIMPLE_ONLY: boolean = false;
