@@ -97,11 +97,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          appimage=$(ls release/GrabBots-*-x86_64.AppImage release/GrabBots-*.AppImage 2>/dev/null | head -n 1)
-          deb=$(ls release/GrabBots-*.deb release/*_amd64.deb 2>/dev/null | head -n 1)
-          cp "$appimage" release/GrabBots.AppImage
-          cp "$deb" release/GrabBots-amd64.deb
-          chmod +x release/GrabBots.AppImage
+          ls -la release/
+          appimage=$(find release -maxdepth 1 -type f -name '*.AppImage' | head -n 1)
+          deb=$(find release -maxdepth 1 -type f -name '*.deb' | head -n 1)
+          if [ -n "$appimage" ]; then
+            cp "$appimage" release/GrabBots.AppImage
+            chmod +x release/GrabBots.AppImage
+          fi
+          if [ -n "$deb" ]; then
+            cp "$deb" release/GrabBots-amd64.deb
+          fi
           ls -lh release/*.AppImage release/*.deb release/*.rpm release/latest-linux.yml 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
@@ -127,7 +132,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      - name: Configure preinstalled Android SDK
+        shell: bash
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          ls -la "$SDK_DIR"
+          if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
       - run: pnpm install --frozen-lockfile
       - name: Build web bundle
         env:
@@ -156,6 +170,7 @@ jobs:
   publish:
     name: Publish GitHub Release
     needs: [meta, windows, linux, android]
+    if: always() && (needs.windows.result == 'success' || needs.linux.result == 'success' || needs.android.result == 'success')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
