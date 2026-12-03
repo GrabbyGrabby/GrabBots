@@ -23,12 +23,12 @@ export const APP_USES = ["data", "state"] as const;
 export type AppUse = (typeof APP_USES)[number];
 
 export const PAGE_RPC_METHODS = [
-  "mausbot/data/query",
-  "mausbot/state/get",
-  "mausbot/state/set",
-  "mausbot/state/keys",
-  "mausbot/connectors/call",
-  "mausbot/connectors/list",
+  "grabbots/data/query",
+  "grabbots/state/get",
+  "grabbots/state/set",
+  "grabbots/state/keys",
+  "grabbots/connectors/call",
+  "grabbots/connectors/list",
 ] as const;
 export type PageRpcMethod = (typeof PAGE_RPC_METHODS)[number];
 export type PageUse = "data" | "state" | "connectors";
@@ -38,7 +38,7 @@ export const RPC_INVALID_PARAMS = -32602;
 export const RPC_HOST_REFUSED = -32000;
 
 export function pageMethodUse(method: PageRpcMethod): PageUse {
-  return method === "mausbot/data/query" ? "data" : method.startsWith("mausbot/connectors/") ? "connectors" : "state";
+  return method === "grabbots/data/query" ? "data" : method.startsWith("grabbots/connectors/") ? "connectors" : "state";
 }
 
 export function pageUseRefusal(use: PageUse, room: boolean): string {

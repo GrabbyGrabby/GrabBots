@@ -236,7 +236,7 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
-    if (pathname === "/.well-known/openmausbot/environment" || pathname === "/.well-known/duskbot/environment") {
+    if (pathname === "/.well-known/grabbots/environment" || pathname === "/.well-known/duskbot/environment") {
       return json({
         version: "0.1.177",
         platform: "cloudflare-workers",
@@ -424,7 +424,14 @@ export default {
     }
 
     if (pathname.startsWith("/api/grabbots/downloads/file/")) {
-      return json({ error: "File downloads are only served on local desktop instances" }, 404);
+      const fileName = decodeURIComponent(pathname.slice("/api/grabbots/downloads/file/".length));
+      if (!fileName || fileName.includes("/") || fileName.includes("..")) {
+        return json({ error: "Invalid file name" }, 400);
+      }
+      return Response.redirect(
+        `https://github.com/GrabbyGrabby/GrabBots/releases/latest/download/${encodeURIComponent(fileName)}`,
+        302,
+      );
     }
 
     if (pathname === "/api/connectors/catalog") {

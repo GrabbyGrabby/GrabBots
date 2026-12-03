@@ -87,7 +87,7 @@ export async function probeHostEnvironment(customFetch?: typeof fetch): Promise<
     }
 
     try {
-      const response = await fetcher("/.well-known/openmausbot/environment", {
+      const response = await fetcher("/.well-known/grabbots/environment", {
         headers: { Accept: "application/json" },
       });
 

@@ -133,7 +133,7 @@ describe("GrabBots overview & integrations", () => {
     expect(text).toContain("GrabBots");
     expect(text).toContain("Windows");
     expect(text).toContain("Android APK");
-    expect(text).not.toMatch(/OpenMausBot|MausBot|DuskBot|—/);
+    expect(text).not.toMatch(/GrabBots|GrabBots|DuskBot|—/);
     expect(host.querySelectorAll("[data-open-avatar]")).toHaveLength(4);
   });
 
@@ -183,7 +183,7 @@ describe("GrabBots overview & integrations", () => {
     expect(text).toContain("Model Providers");
     expect(text).toContain("Files");
     expect(text).toContain("Login / Pair");
-    expect(text).not.toMatch(/OpenMausBot|MausBot|DuskBot/);
+    expect(text).not.toMatch(/GrabBots|GrabBots|DuskBot/);
   });
 
   it("GrabBotsNavRail and store reducer support the overview view", () => {

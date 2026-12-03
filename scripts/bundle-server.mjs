@@ -33,8 +33,8 @@ const ENTRY_POINTS = [
   "index.ts",
   "message-search.worker.ts",
   "text-changes.worker.ts",
-  // the `openmausbot` command
-  "openmausbot.ts",
+  // the `grabbots` command
+  "grabbots.ts",
   "pair-cli.ts",
   "workspace-backup.worker.ts",
   // the stall watch's thread (perf/stall-watch.ts)
@@ -102,7 +102,7 @@ await build({
   plugins: [serverLocalePlugin],
 });
 
-// `openmausbot serve --tunnel` spawns the connector guardian as its own
+// `grabbots serve --tunnel` spawns the connector guardian as its own
 // process, so it must exist as a file beside the server.
 await build({
   entryPoints: [join(root, "electron", "managed-companion-guardian-main.mjs")],

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Download, ExternalLink, Laptop, Monitor, Smartphone } from "lucide-react";
+import { Download, Laptop, Monitor, Smartphone } from "lucide-react";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
 
 // ── GitHub Releases ──────────────────────────────────────────────────────────
-const GH_RELEASES = "https://github.com/GrabbyGrabby/GrabBots/releases/latest";
+const GH_RELEASES_DL = "https://github.com/GrabbyGrabby/GrabBots/releases/latest/download";
 const GH_RELEASES_PAGE = "https://github.com/GrabbyGrabby/GrabBots/releases";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -57,9 +57,10 @@ function formatFileSize(bytes?: number): string | null {
 function PackageCard({ card }: { card: PkgCard }) {
   const artifact = card.platform?.available ? card.findArtifact(card.platform) : undefined;
   const href = localDownloadHref(card.platform, card.findArtifact, card.apiPath) ?? card.ghFallback;
-  const isDirectAsset = !!artifact;
-  const isExternal = href.startsWith("http");
   const sizeLabel = formatFileSize(artifact?.size);
+  const defaultFileName =
+    card.id === "windows" ? "GrabBots-setup.exe" : card.id === "linux" ? "GrabBots.AppImage" : "GrabBots.apk";
+  const fileName = artifact?.fileName ?? defaultFileName;
   const secondaryDeb = card.id === "linux"
     ? card.platform?.artifacts?.find((a) => a.fileName.endsWith(".deb") && a.fileName !== artifact?.fileName)
     : undefined;
@@ -86,22 +87,20 @@ function PackageCard({ card }: { card: PkgCard }) {
       <div className="mt-auto flex flex-col gap-2">
         <a
           href={href}
-          download={isDirectAsset ? artifact?.fileName : undefined}
-          target={isExternal && !isDirectAsset ? "_blank" : "_self"}
-          rel={isExternal ? "noopener noreferrer" : undefined}
+          download={fileName}
+          rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 py-3 text-[13px] font-normal text-[var(--color-app)] no-underline transition-opacity hover:opacity-90 active:scale-[0.98]"
         >
           <Download size={14} aria-hidden="true" />
-          {isDirectAsset ? `Download ${card.label}` : "View on GitHub Releases"}
-          {!isDirectAsset && <ExternalLink size={12} aria-hidden="true" className="ml-auto opacity-60" />}
+          {`Download ${card.label}`}
         </a>
-        {secondaryDeb && (
+        {card.id === "linux" && (
           <a
-            href={secondaryDeb.downloadUrl ?? card.apiPath(secondaryDeb)}
-            download={secondaryDeb.fileName}
+            href={secondaryDeb ? (secondaryDeb.downloadUrl ?? card.apiPath(secondaryDeb)) : `${GH_RELEASES_DL}/GrabBots-amd64.deb`}
+            download={secondaryDeb?.fileName ?? "GrabBots-amd64.deb"}
             className="text-center text-[12px] text-[var(--color-ink-secondary)] underline underline-offset-2 hover:text-[var(--color-ink)]"
           >
-            Also available: {secondaryDeb.fileName}
+            Download .deb package
           </a>
         )}
       </div>
@@ -134,7 +133,7 @@ export function DuskDownloadPage() {
       platform: data?.platforms?.windows,
       findArtifact: (p) => p.artifacts?.find((a) => a.fileName.endsWith(".exe")) ?? p.artifacts?.[0],
       apiPath: (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`,
-      ghFallback: GH_RELEASES,
+      ghFallback: `${GH_RELEASES_DL}/GrabBots-setup.exe`,
     },
     {
       id: "linux",
@@ -142,9 +141,9 @@ export function DuskDownloadPage() {
       subtitle: "All distributions · .AppImage & .deb",
       icon: <Laptop size={22} aria-hidden="true" />,
       platform: data?.platforms?.linux,
-      findArtifact: (p) => p.artifacts?.[0],
+      findArtifact: (p) => p.artifacts?.find((a) => a.fileName.endsWith(".AppImage")) ?? p.artifacts?.[0],
       apiPath: (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`,
-      ghFallback: GH_RELEASES,
+      ghFallback: `${GH_RELEASES_DL}/GrabBots.AppImage`,
     },
     {
       id: "android",
@@ -154,7 +153,7 @@ export function DuskDownloadPage() {
       platform: data?.platforms?.android,
       findArtifact: (p) => p.artifacts?.[0],
       apiPath: (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`,
-      ghFallback: GH_RELEASES,
+      ghFallback: `${GH_RELEASES_DL}/GrabBots.apk`,
     },
   ];
 
@@ -232,7 +231,8 @@ export function DuskDownloadPage() {
           {/* Primary CTAs */}
           <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-3">
             <a
-              href={localDownloadHref(data?.platforms?.windows, (p) => winArtifact ?? p.artifacts?.[0], (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`) ?? GH_RELEASES}
+              href={localDownloadHref(data?.platforms?.windows, (p) => winArtifact ?? p.artifacts?.[0], (a) => `/api/grabbots/downloads/file/${encodeURIComponent(a.fileName)}`) ?? `${GH_RELEASES_DL}/GrabBots-setup.exe`}
+              download="GrabBots-setup.exe"
               className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 text-[14px] font-normal text-[var(--color-app)] no-underline transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <Monitor size={15} aria-hidden="true" />

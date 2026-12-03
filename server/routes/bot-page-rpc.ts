@@ -71,11 +71,11 @@ async function query(deps: PageRpcDeps, botId: string, params: Record<string, un
   if (unavailable !== null) return refuse(503, unavailable);
   const sql = params.sql;
   if (typeof sql !== "string" || !sql.trim() || sql.length > PAGE_APP_LIMITS.pageQuerySqlChars) {
-    return refuse(400, `mausbot.data.query needs one SELECT of at most ${PAGE_APP_LIMITS.pageQuerySqlChars} characters.`, RPC_INVALID_PARAMS);
+    return refuse(400, `grabbots.data.query needs one SELECT of at most ${PAGE_APP_LIMITS.pageQuerySqlChars} characters.`, RPC_INVALID_PARAMS);
   }
   const given = params.params;
   if (given !== undefined && !Array.isArray(given) && !isRecord(given)) {
-    return refuse(400, "mausbot.data.query params: a list for ? or $1, or an object for $name.", RPC_INVALID_PARAMS);
+    return refuse(400, "grabbots.data.query params: a list for ? or $1, or an object for $name.", RPC_INVALID_PARAMS);
   }
   try {
     const database = await deps.data.forBot(botId);
@@ -118,9 +118,9 @@ async function connectors(deps: PageRpcDeps, call: PageCall): Promise<PageRpcAns
     botId: call.botId, person: call.viewer.person, declared, fullAccess: call.viewer.fullAccess, engaged: call.params.engaged === true,
     audit: { label: `page ${call.messageId}`, key: `${call.threadId}:${call.messageId}`, threadId: call.threadId },
   };
-  if (call.method === "mausbot/connectors/list") return answer({ connectors: (await conns.list(caller)) as Record<string, unknown> });
+  if (call.method === "grabbots/connectors/list") return answer({ connectors: (await conns.list(caller)) as Record<string, unknown> });
   const target = pageConnectorTarget(call.params, declared);
-  if (!target) return refuse(400, "mausbot.connectors.call needs (connector or server, tool name, arguments object).", RPC_INVALID_PARAMS);
+  if (!target) return refuse(400, "grabbots.connectors.call needs (connector or server, tool name, arguments object).", RPC_INVALID_PARAMS);
   const result = await conns.call(caller, target, call.params.arguments);
   if (!result.ok) return refuse(result.status, result.message, result.status === 400 ? RPC_INVALID_PARAMS : RPC_HOST_REFUSED);
   return answer({ result: result.result, ...(result.truncated ? { truncated: true } : {}) });
@@ -132,18 +132,18 @@ export async function pageRpc(deps: PageRpcDeps, call: PageCall): Promise<PageRp
   const use = pageMethodUse(call.method);
   if (use === "connectors") return connectors(deps, call);
   if (!deps.apps.declaredUses(call.threadId, call.messageId).includes(use)) return refuse(409, pageUseRefusal(use, false));
-  if (call.method === "mausbot/data/query") return query(deps, call.botId, call.params);
+  if (call.method === "grabbots/data/query") return query(deps, call.botId, call.params);
   const { states } = deps.apps;
   const key = call.params.key;
   const keyed = typeof key === "string" && key.length > 0 && key.length <= PAGE_APP_LIMITS.pageStateKeyChars;
-  if (call.method !== "mausbot/state/keys" && !keyed) {
+  if (call.method !== "grabbots/state/keys" && !keyed) {
     return refuse(400, `A state key is text of 1 to ${PAGE_APP_LIMITS.pageStateKeyChars} characters.`, RPC_INVALID_PARAMS);
   }
-  if (call.method === "mausbot/state/keys") {
+  if (call.method === "grabbots/state/keys") {
     const keys = states.keys(call.threadId, call.messageId);
     return keys.ok ? answer({ keys: keys.value }) : refuse(keys.status, keys.error);
   }
-  if (call.method === "mausbot/state/get") {
+  if (call.method === "grabbots/state/get") {
     const got = states.get(call.threadId, call.messageId, key as string);
     return got.ok ? answer(got.value === undefined ? {} : { value: got.value }) : refuse(got.status, got.error);
   }

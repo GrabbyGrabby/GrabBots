@@ -150,7 +150,7 @@ jobs:
       - name: Install Android Capacitor deps & build APK
         run: |
           cd apps/android
-          pnpm install --no-frozen-lockfile
+          npm install --no-audit --no-fund
           node build-apk.mjs
       - name: Stage APK artifact
         shell: bash
