@@ -43,6 +43,7 @@
     {
       "binding": "DB",
       "database_name": "grabbots-control-plane",
+      "database_id": "c5f23979-49bf-4884-b05c-8ebcdbc42ac8",
       "migrations_dir": "migrations"
     }
   ],

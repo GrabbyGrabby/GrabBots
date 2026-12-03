@@ -15,6 +15,7 @@
     {
       "binding": "DB",
       "database_name": "grabbots-composio",
+      "database_id": "7d300d97-e21f-4334-a827-5f4b15496e1f",
       "migrations_dir": "migrations"
     }
   ],
