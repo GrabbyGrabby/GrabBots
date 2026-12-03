@@ -113,7 +113,7 @@ describe("GET /api/grabbots/downloads", () => {
     });
 
     const serialized = JSON.stringify(payload);
-    expect(serialized).not.toMatch(/OpenMausBot|DuskBot/i);
+    expect(serialized).not.toMatch(/GrabBots|DuskBot/i);
   });
 
   it("detects real .exe, .AppImage, .deb, .dmg, and .apk artifacts with real sizes", async () => {

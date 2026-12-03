@@ -1,4 +1,4 @@
-// ~/.openmausbot/config.json, with env vars overriding its credentials.
+// ~/.grabbots/config.json, with env vars overriding its credentials.
 import { readFileSync, mkdirSync, existsSync, renameSync } from "node:fs";
 import { dataHome, defaultDataDir } from "./data-dir.ts";
 import { signInFromEnv } from "./sign-in-env.ts";

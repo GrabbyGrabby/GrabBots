@@ -1313,7 +1313,7 @@
       "app_settings"
     ]
   },
-  "default+mausbot": {
+  "default+grabbots": {
     "bytes": 60385,
     "sha256": "b8efdfde9d452feccc29ae85832f3df68b2c42895895195a30978ccceedf6a10",
     "tools": [
@@ -1374,7 +1374,7 @@
       "mark_notifications_read"
     ]
   },
-  "skills+shared+voice+mausbot": {
+  "skills+shared+voice+grabbots": {
     "bytes": 65752,
     "sha256": "8996d348f4cbf75bbd1baa452aa4c9592f97a9f33afce23414bdad09c8ba04e2",
     "tools": [
