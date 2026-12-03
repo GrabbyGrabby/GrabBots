@@ -55,7 +55,7 @@ export type FuzzyCritterFooterProps = {
 }
 
 const CSS =
-  ".fcf-root{position:relative;overflow:hidden;width:100%;box-sizing:border-box;padding:clamp(32px,4vw,48px) clamp(16px,4vw,40px) 0;border-top:1px solid var(--color-border,var(--color-hairline));background:var(--color-background,var(--color-app));color:var(--color-foreground,var(--color-ink));font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}" +
+  ".fcf-root{position:relative;overflow:hidden;width:100%;box-sizing:border-box;padding:clamp(32px,4vw,48px) clamp(16px,4vw,40px) 0;border-top:1px solid color-mix(in srgb,var(--color-border,var(--color-hairline)) 45%,transparent);background:linear-gradient(180deg,transparent 0%,var(--color-background,var(--color-app)) 18%);color:var(--color-foreground,var(--color-ink));font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}" +
   ".fcf-root *,.fcf-root *::before,.fcf-root *::after{box-sizing:border-box}" +
   ".fcf-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:32px;max-width:1024px;margin-left:auto;margin-right:auto}" +
   ".fcf-name{margin:0;font-size:20px;line-height:1.2;font-weight:500;letter-spacing:-.02em}" +
@@ -663,12 +663,12 @@ export default function FuzzyCritterFooter({
     const watch = () => {
       if (dropped) return
       const r = root.getBoundingClientRect()
-      if (bendFor(r.top, r.height, window.innerHeight) <= 0.015 || r.bottom <= window.innerHeight + 2) {
+      if (r.top < window.innerHeight - 40 || bendFor(r.top, r.height, window.innerHeight) <= 0.15 || r.bottom <= window.innerHeight + 2) {
         dropped = true
-        later(curve && !reduced ? 260 : 0, drop)
+        later(curve && !reduced ? 220 : 0, drop)
       }
     }
-    window.addEventListener("scroll", watch, { passive: true })
+    document.addEventListener("scroll", watch, { passive: true, capture: true })
     window.addEventListener("resize", watch)
 
     // ---- pointer: gaze, brushing, grab, throw, click-to-hop ----
@@ -886,7 +886,7 @@ export default function FuzzyCritterFooter({
       cancelAnimationFrame(raf)
       io.disconnect()
       ro.disconnect()
-      window.removeEventListener("scroll", watch)
+      document.removeEventListener("scroll", watch, { capture: true })
       window.removeEventListener("resize", watch)
       root.removeEventListener("pointermove", track)
       root.removeEventListener("pointerleave", leave)
@@ -956,11 +956,11 @@ export default function FuzzyCritterFooter({
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick) }
     bend = aim()
     paint(bend)
-    window.addEventListener("scroll", kick, { passive: true })
+    document.addEventListener("scroll", kick, { passive: true, capture: true })
     window.addEventListener("resize", kick)
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener("scroll", kick)
+      document.removeEventListener("scroll", kick, { capture: true })
       window.removeEventListener("resize", kick)
       glyphs.forEach((g) => (g.style.transform = ""))
     }

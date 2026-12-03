@@ -3,6 +3,11 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* Phones and tablets have no hover, and Tailwind only applies `hover:` and
    `group-hover:` under `@media (hover: hover)`. A control revealed on hover
    (`opacity-0 group-hover:opacity-100`) is therefore invisible there. Pair
@@ -3979,6 +3984,15 @@ button:disabled.bg-danger {
 @keyframes eyt-caret {
   50% { opacity: 0; }
 }
+
+.logo-test .eyt { width: auto; height: auto; }
+.logo-test .eyt-body { fill: var(--ink); }
+.logo-test .eyt-eye { fill: var(--bg); }
+[data-theme="dark"] .logo-test .eyt-body { fill: #2b2c30; }
+[data-theme="dark"] .logo-test .eyt-eye { fill: #fbfbfa; }
+.bench-lock-face .eyt { position: relative; width: 96px; height: 96px; }
+.bench-lock-face .eyt-body { fill: transparent; }
+.bench-lock-face .eyt-eye { fill: #fff; }
 
 .curved-surface-card {
   border-radius: 24px;
