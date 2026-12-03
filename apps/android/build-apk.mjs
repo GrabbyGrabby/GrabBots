@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -143,6 +143,21 @@ function main() {
       );
     }
     writeFileSync(manifestPath, manifest, "utf8");
+  }
+
+  const iconSource = existsSync(path.join(repoRoot, "public", "app-icon-512.png"))
+    ? path.join(repoRoot, "public", "app-icon-512.png")
+    : path.join(repoRoot, "build", "icon-1024.png");
+  const resDir = path.join(capacitorProjectDir, "app", "src", "main", "res");
+  if (existsSync(iconSource) && existsSync(resDir)) {
+    for (const entry of readdirSync(resDir)) {
+      if (!entry.startsWith("mipmap-")) continue;
+      const dir = path.join(resDir, entry);
+      for (const name of ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]) {
+        const target = path.join(dir, name);
+        if (existsSync(target)) copyFileSync(iconSource, target);
+      }
+    }
   }
 
   const gradlew = path.join(capacitorProjectDir, process.platform === "win32" ? "gradlew.bat" : "gradlew");

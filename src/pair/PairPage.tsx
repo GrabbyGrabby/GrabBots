@@ -131,7 +131,8 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
     void readSessionState().then(setSession);
   }, []);
 
-  const connected = isConnected(session);
+  const isCapacitorLocal = typeof window !== "undefined" && Boolean((window as unknown as { Capacitor?: unknown }).Capacitor) && typeof location !== "undefined" && location.hostname === "localhost";
+  const connected = isCapacitorLocal ? false : isConnected(session);
   const emailOffered = environment?.capabilities?.emailSignIn === true;
   const cloudHome = environment?.capabilities?.cloudHome === true;
   const ownServer = !cloudHome && environment?.capabilities?.cloudTeam !== true;
