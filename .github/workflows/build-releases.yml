@@ -74,7 +74,7 @@ jobs:
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: pnpm exec electron-builder --win --publish never
+        run: pnpm exec electron-builder --win nsis --publish never
       - name: Stage stable Windows download asset
         shell: bash
         run: |
