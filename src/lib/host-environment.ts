@@ -32,7 +32,16 @@ export function isCloudflareWorkerHost(): boolean {
   return false;
 }
 
+export function isCapacitorNative(): boolean {
+  if (typeof window === "undefined") return false;
+  const cap = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  return Boolean(cap?.isNativePlatform?.());
+}
+
 export function isLocalPcHost(): boolean {
+  if (isCapacitorNative()) {
+    return false;
+  }
   if (cachedEnvironmentState) {
     return cachedEnvironmentState.isLocalPc;
   }

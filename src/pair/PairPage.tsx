@@ -87,6 +87,7 @@ export function TeamLeftPage({ team }: { team: string | null }) {
 
 export function PairPage({ initialCode, initialEmail = null, reason }: { initialCode: string | null; initialEmail?: string | null; reason?: string }) {
   const [code, setCode] = useState(initialCode ?? "");
+  const [serverAddress, setServerAddress] = useState("");
   const [label, setLabel] = useState(defaultDeviceLabel());
   const [environment, setEnvironment] = useState<EnvironmentDescriptor | null>(null);
   const [session, setSession] = useState<SessionState | null>(null);
@@ -133,6 +134,13 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
 
   async function submitCode(e: React.FormEvent) {
     e.preventDefault();
+    const targetOrigin = serverAddress.trim();
+    if (targetOrigin && /^https?:\/\//i.test(targetOrigin)) {
+      const clean = targetOrigin.replace(/\/+$/, "");
+      const codeParam = code.trim() ? `?code=${encodeURIComponent(code.trim())}` : "";
+      location.href = `${clean}/pair${codeParam}`;
+      return;
+    }
     setBusy(true);
     setError(null);
     const result = await pairWithCode({ code, label, attemptId });
@@ -269,6 +277,19 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
           </form>
         ) : (
           <form onSubmit={submitCode}>
+            <label className={fieldLabel} htmlFor="pair-server-address">
+              Computer / Server URL (optional)
+            </label>
+            <input
+              id="pair-server-address"
+              type="url"
+              value={serverAddress}
+              onChange={(e) => setServerAddress(e.target.value)}
+              placeholder="https://grabots.fun or http://192.168.1.x:5199"
+              autoCapitalize="none"
+              spellCheck={false}
+              className={input}
+            />
             <label className={fieldLabel} htmlFor="pair-code">
               {t("pair.code")}
             </label>
@@ -292,9 +313,15 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
             </label>
             <input id="pair-label" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={80} className={input} />
             {problem ? <p role="alert" className="mt-3 text-[13px] text-danger">{problem}</p> : error ? <p className="mt-3 text-[13px] text-danger">{error}</p> : null}
-            <button type="submit" disabled={busy || !codeReady(code)} className={button}>
+            <button type="submit" disabled={busy || (!codeReady(code) && !/^https?:\/\//i.test(serverAddress.trim()))} className={button}>
               {t(busy ? "pair.connecting" : "pair.connect")}
             </button>
+            <a
+              href="https://grabots.fun/app"
+              className="mt-2.5 inline-flex w-full items-center justify-center rounded-full border border-hairline/50 px-4 py-2.5 text-[13px] font-medium text-ink no-underline transition-colors hover:bg-inset"
+            >
+              Open GrabBots Web (grabots.fun)
+            </a>
             {where?.origin ? (
               <div className="mt-4 flex flex-col items-center gap-2.5 rounded-2xl border border-hairline/40 bg-inset/60 p-4 text-center">
                 <div data-pair-qr="" className="rounded-xl bg-white p-2.5 shadow-sm">

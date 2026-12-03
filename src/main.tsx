@@ -11,7 +11,7 @@ import { loadTheme, startTheme } from "./lib/theme/runtime";
 import { settleInterfaceMode } from "./lib/new-look";
 import { PageBoundary } from "./components/PageBoundary";
 import { startDesktopLaunchMarks } from "./lib/launch-marks";
-import { isLocalPcHost } from "./lib/host-environment";
+import { isCapacitorNative, isLocalPcHost } from "./lib/host-environment";
 import {
   previewBrowserSignIn,
   takeBrowserSignInFromLocation,
@@ -64,6 +64,12 @@ async function chooseRoot(): Promise<React.ReactNode> {
     const { default: App } = await (appPage ?? loadApp());
     void loadTheme();
     return <App />;
+  }
+
+  // ── Mobile APK (Capacitor): open pairing screen so phone never stalls on localhost ──
+  if (isCapacitorNative()) {
+    const { PairPage } = await import("./pair/PairPage");
+    return <PairPage initialCode={takePairingCodeFromLocation()} initialEmail={takeInvitedEmailFromLocation()} />;
   }
 
   // ── Web: single modern homepage (DuskDownloadPage) ─────────────────────────

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GrabBots">
-  <path d="M30 6 H70 A24 24 0 0 1 94 30 V70 A24 24 0 0 1 70 94 H30 A24 24 0 0 1 6 70 V30 A24 24 0 0 1 30 6 Z" fill="#111216" />
-  <rect x="36" y="42.5" width="9" height="15" rx="4.5" fill="#F5F2EB" />
-  <rect x="55" y="42.5" width="9" height="15" rx="4.5" fill="#F5F2EB" />
+  <path d="M30 6 H70 A24 24 0 0 1 94 30 V70 A24 24 0 0 1 70 94 H30 A24 24 0 0 1 6 70 V30 A24 24 0 0 1 30 6 Z" fill="#FFFFFF" />
+  <rect x="36" y="42.5" width="9" height="15" rx="4.5" fill="#111216" />
+  <rect x="55" y="42.5" width="9" height="15" rx="4.5" fill="#111216" />
 </svg>
