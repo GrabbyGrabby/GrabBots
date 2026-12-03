@@ -84,6 +84,36 @@ function resolveHexColor(color?: string): string {
   return "#377FE6";
 }
 
+const AVATAR_POOL: AvatarDefinition[] = [
+  GALLERY_DEFINITIONS.bunny!,
+  GALLERY_DEFINITIONS.cat!,
+  GALLERY_DEFINITIONS.egg!,
+  getExample("controller")!,
+  GALLERY_DEFINITIONS.bull!,
+  GALLERY_DEFINITIONS.cow!,
+];
+
+const BODY_ALIAS: Record<string, keyof typeof AVATAR_SPECS> = {
+  blob: "cat",
+  capsule: "egg",
+  circle: "egg",
+  drop: "egg",
+  diamond: "bull",
+  hexagon: "controller",
+  shield: "bull",
+  squircle: "controller",
+  star: "cow",
+};
+
+function hashPick(seed: string): AvatarDefinition {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return AVATAR_POOL[Math.abs(h) % AVATAR_POOL.length]!;
+}
+
 export function resolveAvatarKind(type?: string, name?: string): AvatarDefinition {
   const rawType = (type ?? "").toLowerCase().trim();
   const rawName = (name ?? "").toLowerCase().trim();
@@ -94,12 +124,16 @@ export function resolveAvatarKind(type?: string, name?: string): AvatarDefinitio
   const example = rawType ? getExample(rawType) : undefined;
   if (example) return example;
 
-  if (rawName.includes("xerxes")) return AVATAR_SPECS.controller;
-  if (rawName.includes("knull")) return AVATAR_SPECS.cat;
-  if (rawName.includes("kraken")) return AVATAR_SPECS.egg;
-  if (rawName.includes("zeus")) return AVATAR_SPECS.bunny;
+  if (rawName.includes("xerxes")) return AVATAR_SPECS.controller!;
+  if (rawName.includes("knull")) return AVATAR_SPECS.cat!;
+  if (rawName.includes("kraken")) return AVATAR_SPECS.egg!;
+  if (rawName.includes("zeus")) return AVATAR_SPECS.bunny!;
 
-  return AVATAR_SPECS.bunny;
+  if (rawType && BODY_ALIAS[rawType]) return AVATAR_SPECS[BODY_ALIAS[rawType]!]!;
+  if (rawName) return hashPick(rawName);
+  if (rawType) return hashPick(rawType);
+
+  return AVATAR_SPECS.bunny!;
 }
 
 function mapState(state?: string): { obaState: AvatarState; obaMood: AvatarMood } {
