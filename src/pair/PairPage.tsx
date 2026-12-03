@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Show, SignInButton, UserButton } from "@clerk/react";
+import { Camera, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { DesktopWorkspaceSwitcher } from "../components/DesktopWorkspaceSwitcher";
 import { EyeTracker } from "../components/EyeTracker";
@@ -88,6 +90,10 @@ export function TeamLeftPage({ team }: { team: string | null }) {
 export function PairPage({ initialCode, initialEmail = null, reason }: { initialCode: string | null; initialEmail?: string | null; reason?: string }) {
   const [code, setCode] = useState(initialCode ?? "");
   const [serverAddress, setServerAddress] = useState("");
+  const [scanning, setScanning] = useState(false);
+  const [scanError, setScanError] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hasClerk = Boolean(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
   const [label, setLabel] = useState(defaultDeviceLabel());
   const [environment, setEnvironment] = useState<EnvironmentDescriptor | null>(null);
   const [session, setSession] = useState<SessionState | null>(null);
@@ -131,6 +137,87 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
   const ownServer = !cloudHome && environment?.capabilities?.cloudTeam !== true;
   const problem = codeProblem(code);
   const where = typeof location !== "undefined" && typeof location.protocol === "string" ? location : null;
+
+  function applyPastedLinkOrCode(raw: string): boolean {
+    const trimmed = raw.trim();
+    if (!/^https?:\/\//i.test(trimmed) && !/^grabbots:\/\//i.test(trimmed)) return false;
+    try {
+      const u = new URL(trimmed);
+      let targetOrigin = u.origin;
+      let extractedCode = u.searchParams.get("code") ?? "";
+      if (!extractedCode && u.hash) {
+        const hashParams = new URLSearchParams(u.hash.replace(/^#/, ""));
+        extractedCode = hashParams.get("code") ?? "";
+      }
+      if (u.protocol === "grabbots:") {
+        const addr = u.searchParams.get("address");
+        if (addr) targetOrigin = new URL(addr).origin;
+      }
+      if (targetOrigin && /^https?:\/\//i.test(targetOrigin)) {
+        setServerAddress(targetOrigin);
+      }
+      if (extractedCode) setCode(extractedCode);
+      if (targetOrigin && /^https?:\/\//i.test(targetOrigin) && extractedCode) {
+        location.href = `${targetOrigin}/pair?code=${encodeURIComponent(extractedCode)}`;
+        return true;
+      }
+    } catch {
+      return false;
+    }
+    return false;
+  }
+
+  useEffect(() => {
+    if (!scanning) return;
+    let active = true;
+    let stream: MediaStream | null = null;
+    let rafId = 0;
+
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        if (!active) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          return;
+        }
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          await videoRef.current.play();
+        }
+        const Detector = (window as unknown as {
+          BarcodeDetector?: new (opts: { formats: string[] }) => { detect: (src: HTMLVideoElement) => Promise<Array<{ rawValue?: string }>> };
+        }).BarcodeDetector;
+        if (!Detector) {
+          setScanError("QR camera detector unavailable on this WebView — paste the pairing link from the Windows app below.");
+          return;
+        }
+        const detector = new Detector({ formats: ["qr_code"] });
+        const tick = async () => {
+          if (!active || !videoRef.current) return;
+          try {
+            const codes = await detector.detect(videoRef.current);
+            const raw = codes[0]?.rawValue;
+            if (raw) {
+              setScanning(false);
+              if (!applyPastedLinkOrCode(raw)) setCode(raw);
+              return;
+            }
+          } catch {}
+          if (active) rafId = requestAnimationFrame(() => void tick());
+        };
+        rafId = requestAnimationFrame(() => void tick());
+      } catch {
+        if (active) setScanError("Camera permission denied — paste the pairing link from the Windows app below.");
+      }
+    }
+
+    void startCamera();
+    return () => {
+      active = false;
+      cancelAnimationFrame(rafId);
+      stream?.getTracks().forEach((tr) => tr.stop());
+    };
+  }, [scanning]);
 
   async function submitCode(e: React.FormEvent) {
     e.preventDefault();
@@ -277,15 +364,39 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
           </form>
         ) : (
           <form onSubmit={submitCode}>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-[12px] font-medium text-ink-secondary">Quick pair from Windows app</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setScanError(null);
+                  setScanning((s) => !s);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-hairline/50 bg-inset px-3 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-card"
+              >
+                {scanning ? <X size={13} /> : <Camera size={13} />}
+                {scanning ? "Close scanner" : "Scan QR"}
+              </button>
+            </div>
+            {scanning && (
+              <div className="mb-3 overflow-hidden rounded-2xl border border-hairline/40 bg-black">
+                <video ref={videoRef} playsInline muted className="h-48 w-full object-cover" />
+                {scanError && <p className="p-2.5 text-[12px] text-amber-300">{scanError}</p>}
+              </div>
+            )}
             <label className={fieldLabel} htmlFor="pair-server-address">
-              Computer / Server URL (optional)
+              Paste link or Server URL (from Windows app)
             </label>
             <input
               id="pair-server-address"
-              type="url"
+              type="text"
               value={serverAddress}
-              onChange={(e) => setServerAddress(e.target.value)}
-              placeholder="https://grabots.fun or http://192.168.1.x:5199"
+              onChange={(e) => {
+                const v = e.target.value;
+                setServerAddress(v);
+                applyPastedLinkOrCode(v);
+              }}
+              placeholder="Paste pairing link or https://grabots.fun"
               autoCapitalize="none"
               spellCheck={false}
               className={input}
@@ -297,8 +408,11 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
               id="pair-code"
               value={code}
               onChange={(e) => {
-                setCode(e.target.value);
-                setAttemptId(newAttemptId());
+                const v = e.target.value;
+                if (!applyPastedLinkOrCode(v)) {
+                  setCode(v);
+                  setAttemptId(newAttemptId());
+                }
               }}
               placeholder="XXXX-XXXX-XXXX"
               aria-describedby={initialCode && code === initialCode ? "pair-code-from-link" : undefined}
@@ -322,6 +436,26 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
             >
               Open GrabBots Web (grabots.fun)
             </a>
+            {hasClerk && (
+              <div className="mt-3 flex items-center justify-center gap-2 border-t border-hairline/40 pt-3">
+                <Show when="signed-out">
+                  <SignInButton mode="modal">
+                    <button
+                      type="button"
+                      className="w-full cursor-pointer rounded-full border border-hairline/50 bg-inset px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-card"
+                    >
+                      Sign in with Email OTP (Clerk)
+                    </button>
+                  </SignInButton>
+                </Show>
+                <Show when="signed-in">
+                  <UserButton />
+                  <a href="https://grabots.fun/app" className="text-[13px] font-medium text-accent underline">
+                    Signed in · Open GrabBots
+                  </a>
+                </Show>
+              </div>
+            )}
             {where?.origin ? (
               <div className="mt-4 flex flex-col items-center gap-2.5 rounded-2xl border border-hairline/40 bg-inset/60 p-4 text-center">
                 <div data-pair-qr="" className="rounded-xl bg-white p-2.5 shadow-sm">
