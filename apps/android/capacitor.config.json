@@ -8,6 +8,7 @@
     "backgroundColor": "#070707"
   },
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "allowNavigation": ["*"]
   }
 }
