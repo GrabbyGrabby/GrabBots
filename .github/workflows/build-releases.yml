@@ -55,11 +55,26 @@ jobs:
       - name: Clean build outputs
         shell: bash
         run: rm -rf dist dist-server release
-      - name: Build Windows installer
+      - name: Build web & server bundles
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: |
+          pnpm build
+          pnpm build:server
+          pnpm build:companion
+          pnpm build:updater
+      - name: Stage Windows native dependencies
+        run: |
+          pnpm build:android-tools
+          pnpm build:cloudflared
+          pnpm build:browser
+          pnpm build:duckdb
+          pnpm build:cua:win
+      - name: Package Windows installer
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: pnpm package:win
+        run: pnpm exec electron-builder --win --publish never
       - name: Stage stable Windows download asset
         shell: bash
         run: |
