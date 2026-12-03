@@ -129,14 +129,20 @@ function main() {
 
   const manifestPath = path.join(capacitorProjectDir, "app", "src", "main", "AndroidManifest.xml");
   if (existsSync(manifestPath)) {
-    const manifest = readFileSync(manifestPath, "utf8");
+    let manifest = readFileSync(manifestPath, "utf8");
     if (!manifest.includes("android.permission.CAMERA")) {
-      writeFileSync(
-        manifestPath,
-        manifest.replace("<manifest", '<manifest>\n    <!-- Camera for QR pairing -->').replace("<manifest>\n    <!-- Camera for QR pairing -->>", "<manifest").replace("<application", '    <uses-permission android:name="android.permission.CAMERA" />\n    <application'),
-        "utf8",
+      manifest = manifest.replace(
+        "<application",
+        '    <uses-permission android:name="android.permission.CAMERA" />\n\n    <application',
       );
     }
+    if (!manifest.includes("android:usesCleartextTraffic")) {
+      manifest = manifest.replace(
+        "<application",
+        '<application\n        android:usesCleartextTraffic="true"',
+      );
+    }
+    writeFileSync(manifestPath, manifest, "utf8");
   }
 
   const gradlew = path.join(capacitorProjectDir, process.platform === "win32" ? "gradlew.bat" : "gradlew");
