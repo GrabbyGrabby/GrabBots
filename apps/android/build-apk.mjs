@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -125,6 +125,18 @@ function main() {
   if (!runStep(capCommand.command, [...capCommand.prefixArgs, "sync", "android"], androidWorkspaceDir)) {
     process.exitCode = 1;
     return;
+  }
+
+  const manifestPath = path.join(capacitorProjectDir, "app", "src", "main", "AndroidManifest.xml");
+  if (existsSync(manifestPath)) {
+    const manifest = readFileSync(manifestPath, "utf8");
+    if (!manifest.includes("android.permission.CAMERA")) {
+      writeFileSync(
+        manifestPath,
+        manifest.replace("<manifest", '<manifest>\n    <!-- Camera for QR pairing -->').replace("<manifest>\n    <!-- Camera for QR pairing -->>", "<manifest").replace("<application", '    <uses-permission android:name="android.permission.CAMERA" />\n    <application'),
+        "utf8",
+      );
+    }
   }
 
   const gradlew = path.join(capacitorProjectDir, process.platform === "win32" ? "gradlew.bat" : "gradlew");
