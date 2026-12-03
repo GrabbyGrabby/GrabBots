@@ -56,15 +56,19 @@ jobs:
         shell: bash
         run: rm -rf dist dist-server release
       - name: Build web & server bundles
+        shell: bash
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
         run: |
+          set -euo pipefail
           pnpm build
           pnpm build:server
           pnpm build:companion
           pnpm build:updater
       - name: Stage Windows native dependencies
+        shell: bash
         run: |
+          set -euo pipefail
           pnpm build:android-tools
           pnpm build:cloudflared
           pnpm build:browser
