@@ -2,7 +2,7 @@
   "name": "grabbots",
   "private": true,
   "version": "0.1.177",
-  "description": "GrabBots — Open-source AI agent squad platform built over OpenMausBot with BYOS, isolated Linux/Windows VMs, CUA computer control, ACP orchestration, and Milky Urban UI.",
+  "description": "GrabBots — Open-source AI agent squad platform with BYOS, isolated workspaces, CUA computer control, ACP orchestration, and modern UI.",
   "homepage": "https://github.com/GrabbyGrabby/GrabBots",
   "repository": {
     "type": "git",
@@ -154,7 +154,7 @@
     "vega-interpreter": "2.3.2",
     "vega-lite": "6.5.0",
     "vega-themes": "3.0.0",
-    "ws": "8.22.0",
+    "ws": "8.23.0",
     "yaml": "^2.9.0",
     "zod": "4.6.7"
   },

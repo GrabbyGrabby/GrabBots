@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { DesktopWorkspaceSwitcher } from "../components/DesktopWorkspaceSwitcher";
-import { InteractiveBotAvatar } from "../components/InteractiveBotAvatar";
+import { EyeTracker } from "../components/EyeTracker";
 import { productName } from "../lib/brand";
 
 import {
@@ -176,8 +177,8 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
           }}
         >
           <div className="relative z-10 flex flex-col items-center gap-3 text-center">
-            <div className="flex size-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-md ring-1 ring-white/35 shadow-sm">
-              <InteractiveBotAvatar type="cat" color="orange" state="done" size={48} hoverActive />
+            <div className="flex size-16 items-center justify-center rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/30 shadow-sm">
+              <EyeTracker size={44} shape="Cube" eyes="Slant" follow={70} bounce={35} />
             </div>
             {opening ? (
               <p role="status" className="text-[20px] font-normal tracking-[-0.02em] text-white">
@@ -295,10 +296,15 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
               {t(busy ? "pair.connecting" : "pair.connect")}
             </button>
             {where?.origin ? (
-              <p className="mt-3 text-[13px] text-ink-secondary">
-                {t("pair.onPhone")}{" "}
-                <a href={openInAppLink(where.origin, code)} className="text-accent underline">{t("pair.openInApp", { app: productName() })}</a>
-              </p>
+              <div className="mt-4 flex flex-col items-center gap-2.5 rounded-2xl border border-hairline/40 bg-inset/60 p-4 text-center">
+                <div data-pair-qr="" className="rounded-xl bg-white p-2.5 shadow-sm">
+                  <QRCodeSVG value={openInAppLink(where.origin, code)} size={140} level="M" bgColor="#ffffff" fgColor="#111111" />
+                </div>
+                <p className="text-[12px] text-ink-secondary">
+                  {t("pair.onPhone")}{" "}
+                  <a href={openInAppLink(where.origin, code)} className="text-accent underline">{t("pair.openInApp", { app: productName() })}</a>
+                </p>
+              </div>
             ) : null}
             {ownServer ? (
               <p className="mt-3 text-[13px] text-ink-secondary">
@@ -313,6 +319,11 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
                 </button>
               </p>
             ) : null}
+            <p className="mt-4 text-center">
+              <a href="/" className="text-[12px] text-ink-secondary underline underline-offset-2 hover:text-ink">
+                Back to This computer
+              </a>
+            </p>
           </form>
         )}
         </div>

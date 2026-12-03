@@ -58,14 +58,17 @@ jobs:
       - name: Build Windows installer
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: pnpm package:win
       - name: Stage stable Windows download asset
         shell: bash
         run: |
           set -euo pipefail
-          exe=$(ls release/GrabBots-*-setup.exe | head -n 1)
-          cp "$exe" release/GrabBots-setup.exe
-          ls -lh release/*.exe release/*.yml
+          exe=$(find release -maxdepth 1 -type f -name '*-setup.exe' | head -n 1)
+          if [ -n "$exe" ]; then
+            cp "$exe" release/GrabBots-setup.exe
+          fi
+          ls -lh release/*.exe release/*.yml 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
           name: windows-release

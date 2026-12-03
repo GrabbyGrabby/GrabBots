@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Download, Laptop, Monitor, Smartphone } from "lucide-react";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
+import { EyeTracker } from "@/components/EyeTracker";
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
 
 // ── GitHub Releases ──────────────────────────────────────────────────────────
@@ -167,7 +168,7 @@ export function DuskDownloadPage() {
             href="/"
             className="flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-[13px] font-normal text-[var(--color-ink)] no-underline transition-colors hover:bg-[var(--color-raised)]"
           >
-            <img src="/app-icon.svg" alt="GrabBots" width={20} height={20} className="size-5 rounded-md" />
+            <EyeTracker size={22} shape="Cube" eyes="Slant" idle />
             <span className="hidden sm:inline">GrabBots</span>
           </a>
 

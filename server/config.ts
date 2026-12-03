@@ -448,6 +448,8 @@ export interface AppConfig extends HelperConfig {
   gemini?: { key?: string; url?: string };
   budgets?: { monthlyUsd?: number; warnAtPercent?: number }; usageCaps?: UsageCapsConfig;
   decisions?: { retentionDays?: number };
+  teammateSkills?: "yes" | "ask" | "no";
+  maxTurnToolCalls?: number;
   loopGuard?: LoopGuardConfig;
   safetyFloor?: { enabled?: boolean };
   billing?: { currency?: string; prices?: Record<string, { inputPerMillion: number; outputPerMillion: number; cachedInputPerMillion?: number }> };

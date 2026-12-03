@@ -249,6 +249,27 @@ export default {
       return json({ kind: "loopback", trust: "owner", authenticated: true });
     }
 
+    if (pathname === "/api/boot") {
+      return json({
+        bots: SEED_BOTS,
+        groups: [
+          {
+            id: "grabbots-command-hub",
+            threadId: "thread-hub",
+            name: "GrabBots Command Hub",
+            memberIds: ["zeus", "kraken", "knull", "xerxes"],
+            unread: false,
+            messages: [],
+          },
+        ],
+        instances: SEED_INSTANCES,
+        config: { onboarding: { completedAt: Date.now() } },
+        notifications: [],
+        routines: [],
+        webhooks: [],
+      });
+    }
+
     if (pathname === "/api/snapshot") {
       return json({
         bots: SEED_BOTS,
