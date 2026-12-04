@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   Bot,
   CalendarClock,
@@ -381,15 +382,23 @@ export function ProductShowcaseScreens() {
   const current = SCREEN_TABS.find((t) => t.id === activeTab) ?? SCREEN_TABS[0]!;
 
   return (
-    <section id="screens" className="mt-16 scroll-mt-24 sm:mt-20" aria-labelledby="screens-heading">
+    <motion.section
+      id="screens"
+      className="mt-16 scroll-mt-24 sm:mt-20"
+      aria-labelledby="screens-heading"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center rounded-full border border-[var(--color-hairline)]/40 bg-[var(--color-raised)]/60 px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[var(--color-ink-secondary)]">
+          <span className="inline-flex items-center rounded-full border border-[#141413]/20 bg-white/80 px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#141413]">
             Product Screens
           </span>
           <h2
             id="screens-heading"
-            className="mt-3 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[var(--color-ink)]"
+            className="mt-3 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
           >
             Built like a messaging app. Powered like a dev workstation.
           </h2>
@@ -411,10 +420,10 @@ export function ProductShowcaseScreens() {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-normal transition-all active:scale-[0.98] ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-normal transition-all duration-200 active:scale-[0.98] ${
                 selected
-                  ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-app)] shadow-sm"
-                  : "border-[var(--color-hairline)]/45 bg-[var(--color-card)] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+                  ? "border-[#0A0A0C] bg-[#0A0A0C] text-white shadow-sm"
+                  : "border-[#141413]/15 bg-white text-[#141413] hover:border-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-white"
               }`}
             >
               {tab.icon}
@@ -425,26 +434,30 @@ export function ProductShowcaseScreens() {
       </div>
 
       {/* Main screen stage card */}
-      <div
+      <motion.div
         style={{
           ["--color-app" as string]: "#0A0A0C",
           ["--color-card" as string]: "#111114",
           ["--color-panel" as string]: "#16161A",
           ["--color-raised" as string]: "#202026",
-          ["--color-ink" as string]: "#F0E7D5",
-          ["--color-ink-secondary" as string]: "#C5BFA8",
-          ["--color-ink-tertiary" as string]: "#8D8778",
-          ["--color-hairline" as string]: "rgba(240, 231, 213, 0.24)",
-          ["--color-border" as string]: "rgba(240, 231, 213, 0.16)",
+          ["--color-ink" as string]: "#FFFFFF",
+          ["--color-ink-secondary" as string]: "#D4D4D8",
+          ["--color-ink-tertiary" as string]: "#9CA3AF",
+          ["--color-hairline" as string]: "rgba(255, 255, 255, 0.22)",
+          ["--color-border" as string]: "rgba(255, 255, 255, 0.14)",
         }}
-        className="rounded-[32px] border border-white/10 bg-[#0A0A0C] p-4 text-[#F0E7D5] shadow-xl sm:p-6"
+        initial={{ opacity: 0, y: 20, scale: 0.99 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-[32px] border border-white/10 bg-[#0A0A0C] p-4 text-white shadow-xl sm:p-6"
       >
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
             <span className="text-[11px] font-normal uppercase tracking-[0.16em] text-[var(--color-ink-tertiary)]">
               {current.eyebrow}
             </span>
-            <h3 className="mt-0.5 text-[19px] font-normal tracking-tight text-[var(--color-ink)]">
+            <h3 className="mt-0.5 text-[19px] font-normal tracking-tight text-white">
               {current.title}
             </h3>
           </div>
@@ -457,7 +470,7 @@ export function ProductShowcaseScreens() {
         {activeTab === "computer" && <ComputerScreenPreview />}
         {activeTab === "mobile" && <MobileScreenPreview />}
         {activeTab === "memory" && <MemoryScreenPreview />}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }

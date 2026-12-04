@@ -12,6 +12,7 @@ import { settleInterfaceMode } from "./lib/new-look";
 import { PageBoundary } from "./components/PageBoundary";
 import { startDesktopLaunchMarks } from "./lib/launch-marks";
 import { isCapacitorNative, isLocalPcHost } from "./lib/host-environment";
+import { restoreMobileLink } from "./lib/mobile-connection";
 import {
   previewBrowserSignIn,
   takeBrowserSignInFromLocation,
@@ -66,8 +67,13 @@ async function chooseRoot(): Promise<React.ReactNode> {
     return <App />;
   }
 
-  // ── Mobile APK (Capacitor): open pairing screen so phone never stalls on localhost ──
+  // ── Mobile APK (Capacitor): restore paired connection or open QR pairing ──
   if (isCapacitorNative()) {
+    if (restoreMobileLink()) {
+      const { default: App } = await (appPage ?? loadApp());
+      void loadTheme();
+      return <App />;
+    }
     const { PairPage } = await import("./pair/PairPage");
     return <PairPage initialCode={takePairingCodeFromLocation()} initialEmail={takeInvitedEmailFromLocation()} />;
   }

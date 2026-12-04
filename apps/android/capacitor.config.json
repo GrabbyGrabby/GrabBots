@@ -10,5 +10,15 @@
   "server": {
     "androidScheme": "https",
     "allowNavigation": ["*"]
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#F0E7D5",
+      "showSpinner": false
+    }
   }
 }
