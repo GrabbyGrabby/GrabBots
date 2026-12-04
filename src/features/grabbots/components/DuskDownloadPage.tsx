@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
 import { EyeTracker } from "@/components/EyeTracker";
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
@@ -220,7 +219,7 @@ function PackageCard({ card }: { card: PkgCard }) {
           href={href}
           download={fileName}
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-white bg-white px-6 py-3 text-[13px] font-normal text-[#0A0A0C] no-underline transition-colors duration-200 hover:bg-[#0A0A0C] hover:text-white active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-normal text-[#0A0A0C] no-underline transition-colors duration-200 hover:bg-[#E4E4E7] active:scale-[0.98]"
         >
           <Download size={14} aria-hidden="true" />
           {`Download ${card.label}`}
@@ -473,28 +472,12 @@ export function DuskDownloadPage() {
             >
               features
             </a>
-            <Show when="signed-out">
-              <SignInButton mode="modal">
-                <button
-                  type="button"
-                  className="ml-1 cursor-pointer rounded-full bg-[#0A0A0C] px-4 py-2 text-[13px] font-normal text-white transition-all hover:bg-white hover:text-[#141413] active:scale-[0.98]"
-                >
-                  sign in
-                </button>
-              </SignInButton>
-            </Show>
-            <Show when="signed-in">
-              <a
-                href="#downloads"
-                className="ml-1 rounded-full bg-[#0A0A0C] px-4 py-2 text-[13px] font-normal text-white no-underline transition-colors hover:bg-white hover:text-[#141413]"
-              >
-                get apps
-              </a>
-              <UserButton />
-            </Show>
-            <div className="hidden">
-              <SignUpButton mode="modal" />
-            </div>
+            <a
+              href="#downloads"
+              className="ml-1 rounded-full bg-[#0A0A0C] px-4 py-2 text-[13px] font-normal text-white no-underline transition-colors hover:bg-white hover:text-[#141413]"
+            >
+              get apps
+            </a>
           </nav>
         </header>
 
@@ -506,7 +489,7 @@ export function DuskDownloadPage() {
             transition={{ duration: 0.6, ease: EASE_OUT }}
             className="relative flex min-h-[calc(100svh-190px)] max-h-[760px] flex-col items-center justify-center pb-10 pt-6 text-center sm:pb-14 sm:pt-10"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#141413]/12 bg-white/85 px-4 py-1.5 text-[12px] font-normal text-[#4A463F] shadow-2xs">
+            <p className="inline-flex flex-wrap items-center justify-center gap-2 text-[12.5px] font-normal text-[#4A463F]">
               <span>available on</span>
               <span className="inline-flex items-center gap-1 text-[#141413]">
                 <Monitor size={12} aria-hidden="true" /> windows
@@ -519,13 +502,13 @@ export function DuskDownloadPage() {
               <span className="inline-flex items-center gap-1 text-[#141413]">
                 <Smartphone size={12} aria-hidden="true" /> android apk
               </span>
-            </span>
+            </p>
 
             {/* "meet [EyeTracker] GrabBots" */}
             <h1 className="mt-7 flex flex-wrap items-center justify-center gap-3 text-[clamp(44px,8.5vw,88px)] font-light leading-[1] tracking-[-0.04em] text-[#141413] sm:gap-5">
               <span>meet</span>
               <span className="inline-flex items-center justify-center rounded-[22px] bg-[#0A0A0C] p-2.5 shadow-lg">
-                <EyeTracker size={56} shape="Cube" eyes="Slant" follow={70} bounce={35} />
+                <EyeTracker size={56} shape="Cube" eyes="Slant" follow={85} bounce={35} within="body" />
               </span>
               <span className="font-medium">GrabBots</span>
             </h1>
@@ -762,13 +745,12 @@ export function DuskDownloadPage() {
                 ))}
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] px-4 py-3 text-[12.5px] text-[#D4D4D8]">
-                <span>Powered by Composio &amp; Model Context Protocol (MCP)</span>
+              <div className="mt-5 flex justify-end">
                 <a
                   href="/integrations"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white px-3.5 py-1.5 text-[11.5px] font-normal text-[#0A0A0C] no-underline transition-colors duration-200 hover:bg-[#0A0A0C] hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[12px] font-normal text-[#0A0A0C] no-underline transition-colors duration-200 hover:bg-[#E4E4E7]"
                 >
-                  <span>+52 more apps</span>
+                  <span>+52 apps</span>
                   <ArrowRight size={12} aria-hidden="true" />
                 </a>
               </div>
