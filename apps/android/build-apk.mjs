@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -68,7 +68,7 @@ function runStep(command, args, cwd) {
   return !result.error && result.status === 0;
 }
 
-function main() {
+async function main() {
   const checkOnly = process.argv.includes("--check");
   const releaseBuild = process.argv.includes("--release");
 
@@ -127,6 +127,33 @@ function main() {
     return;
   }
 
+  // Keep APK <= 25 MB by removing duplicate legacy font formats (.woff/.ttf; .woff2 works on all modern Android WebViews) and desktop-only rail.html.
+  const syncedPublicDir = path.join(capacitorProjectDir, "app", "src", "main", "assets", "public");
+  const syncedAssetsDir = path.join(syncedPublicDir, "assets");
+  if (existsSync(syncedAssetsDir)) {
+    for (const file of readdirSync(syncedAssetsDir)) {
+      if (/\.(ttf|woff|map)$/i.test(file)) {
+        try { unlinkSync(path.join(syncedAssetsDir, file)); } catch {}
+      }
+    }
+  }
+  const syncedRail = path.join(syncedPublicDir, "rail.html");
+  if (existsSync(syncedRail)) {
+    try { unlinkSync(syncedRail); } catch {}
+  }
+
+  const appGradlePath = path.join(capacitorProjectDir, "app", "build.gradle");
+  if (existsSync(appGradlePath)) {
+    let gradle = readFileSync(appGradlePath, "utf8");
+    if (!gradle.includes("abiFilters") && gradle.includes("defaultConfig {")) {
+      gradle = gradle.replace(
+        "defaultConfig {",
+        'defaultConfig {\n        ndk {\n            abiFilters "arm64-v8a", "armeabi-v7a"\n        }',
+      );
+      writeFileSync(appGradlePath, gradle, "utf8");
+    }
+  }
+
   const manifestPath = path.join(capacitorProjectDir, "app", "src", "main", "AndroidManifest.xml");
   if (existsSync(manifestPath)) {
     let manifest = readFileSync(manifestPath, "utf8");
@@ -151,11 +178,16 @@ function main() {
   const resDir = path.join(capacitorProjectDir, "app", "src", "main", "res");
   if (existsSync(iconSource) && existsSync(resDir)) {
     for (const entry of readdirSync(resDir)) {
-      if (!entry.startsWith("mipmap-")) continue;
       const dir = path.join(resDir, entry);
-      for (const name of ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]) {
-        const target = path.join(dir, name);
-        if (existsSync(target)) copyFileSync(iconSource, target);
+      if (entry.startsWith("mipmap-")) {
+        for (const name of ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]) {
+          const target = path.join(dir, name);
+          if (existsSync(target)) copyFileSync(iconSource, target);
+        }
+      }
+      if (entry.startsWith("drawable")) {
+        const splashTarget = path.join(dir, "splash.png");
+        if (existsSync(splashTarget)) copyFileSync(iconSource, splashTarget);
       }
     }
   }
@@ -177,7 +209,8 @@ function main() {
   const outputVariant = releaseBuild ? "release" : "debug";
   const outputName = releaseBuild ? "app-release-unsigned.apk" : "app-debug.apk";
   const apkPath = path.join(capacitorProjectDir, "app", "build", "outputs", "apk", outputVariant, outputName);
-  console.log(`\n[GrabBots APK] Build finished. Expected output: ${apkPath}`);
+  const sizeMb = existsSync(apkPath) ? (statSync(apkPath).size / (1024 * 1024)).toFixed(2) : "unknown";
+  console.log(`\n[GrabBots APK] Build finished (${sizeMb} MB). Output: ${apkPath}`);
 }
 
-main();
+void main();

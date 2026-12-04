@@ -89,6 +89,7 @@ import { useAiSwitchKeeper } from "@/lib/ai-switch";
 import { useChiefStepOpen } from "@/lib/default-bot";
 import { useSessionEnded } from "@/lib/session-ended";
 import { PairPage } from "./pair/PairPage";
+import { clearMobileConnection } from "./lib/mobile-connection";
 import { WebPanelPage } from "@/components/WebPanelPage";
 import { AppPreviewPanel } from "@/components/published-apps/AppPreviewPanel";
 import { FilePreviewPanel } from "@/components/FilePreviewPanel";
@@ -562,6 +563,9 @@ function Application() {
 
 export default function App() {
   const ended = useSessionEnded();
-  if (ended) return <PairPage initialCode={null} reason={t("pair.sessionEnded")} />;
+  if (ended) {
+    clearMobileConnection();
+    return <PairPage initialCode={null} reason={t("pair.sessionEnded")} />;
+  }
   return <WorkspaceBackupRecovery><Application /></WorkspaceBackupRecovery>;
 }
