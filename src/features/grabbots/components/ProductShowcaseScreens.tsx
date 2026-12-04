@@ -184,7 +184,7 @@ function ComputerScreenPreview() {
                 </div>
               </div>
             </div>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10.5px] text-emerald-400">
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10.5px] text-emerald-700">
               Live stream
             </span>
           </div>
@@ -297,7 +297,7 @@ function MobileScreenPreview() {
             <QrCode size={34} aria-hidden="true" />
           </div>
           <div className="text-[12px] font-normal text-[var(--color-ink)]">QR Paired · 192.168.1.42</div>
-          <div className="text-[10.5px] font-light text-emerald-400">Connected to desktop squad</div>
+          <div className="text-[10.5px] font-light text-emerald-700">Connected to desktop squad</div>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-[var(--color-hairline)]/30 bg-[var(--color-panel)] px-3 py-2">
           <InteractiveBotAvatar type="bunny" name="Zeus" color="#E5634E" size={24} state="happy" trackPointer />
@@ -339,7 +339,7 @@ function MemoryScreenPreview() {
                 <div className="text-[10.5px] font-light text-[var(--color-ink-tertiary)]">{provider.model}</div>
               </div>
             </div>
-            <span className="text-[10.5px] text-emerald-400">{provider.status}</span>
+            <span className="text-[10.5px] text-emerald-700">{provider.status}</span>
           </div>
         ))}
       </div>
