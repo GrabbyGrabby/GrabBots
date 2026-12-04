@@ -37,7 +37,7 @@ export const SQUAD_BOTS: SquadBotSpec[] = [
     detail: "Synthesizes docs, maintains SOUL.md memory, and prepares briefs.",
     type: "bunny",
     color: "#E5634E",
-    state: "thinking",
+    state: "idle",
   },
   {
     id: "kraken",

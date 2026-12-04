@@ -81,7 +81,7 @@ function SquadScreenPreview() {
         {[
           { name: "Xerxes", role: "Lead Engineer", type: "controller", color: "#377FE6", state: "working", active: true },
           { name: "Knull", role: "Browser Agent", type: "cat", color: "#8057C8", state: "happy", active: false },
-          { name: "Zeus", role: "Research & Docs", type: "bunny", color: "#E5634E", state: "thinking", active: false },
+          { name: "Zeus", role: "Research & Docs", type: "bunny", color: "#E5634E", state: "idle", active: false },
           { name: "Kraken", role: "Release Ops", type: "egg", color: "#14b3b0", state: "idle", active: false },
         ].map((bot) => (
           <div
