@@ -184,7 +184,7 @@ function ComputerScreenPreview() {
                 </div>
               </div>
             </div>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10.5px] text-emerald-700">
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10.5px] text-emerald-400">
               Live stream
             </span>
           </div>
@@ -297,7 +297,7 @@ function MobileScreenPreview() {
             <QrCode size={34} aria-hidden="true" />
           </div>
           <div className="text-[12px] font-normal text-[var(--color-ink)]">QR Paired · 192.168.1.42</div>
-          <div className="text-[10.5px] font-light text-emerald-700">Connected to desktop squad</div>
+          <div className="text-[10.5px] font-light text-emerald-400">Connected to desktop squad</div>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-[var(--color-hairline)]/30 bg-[var(--color-panel)] px-3 py-2">
           <InteractiveBotAvatar type="bunny" name="Zeus" color="#E5634E" size={24} state="happy" trackPointer />
@@ -339,7 +339,7 @@ function MemoryScreenPreview() {
                 <div className="text-[10.5px] font-light text-[var(--color-ink-tertiary)]">{provider.model}</div>
               </div>
             </div>
-            <span className="text-[10.5px] text-emerald-700">{provider.status}</span>
+            <span className="text-[10.5px] text-emerald-400">{provider.status}</span>
           </div>
         ))}
       </div>
@@ -425,7 +425,20 @@ export function ProductShowcaseScreens() {
       </div>
 
       {/* Main screen stage card */}
-      <div className="rounded-[32px] border border-[var(--color-hairline)]/45 bg-[var(--color-card)] p-4 shadow-xl sm:p-6">
+      <div
+        style={{
+          ["--color-app" as string]: "#0A0A0C",
+          ["--color-card" as string]: "#111114",
+          ["--color-panel" as string]: "#16161A",
+          ["--color-raised" as string]: "#202026",
+          ["--color-ink" as string]: "#F0E7D5",
+          ["--color-ink-secondary" as string]: "#C5BFA8",
+          ["--color-ink-tertiary" as string]: "#8D8778",
+          ["--color-hairline" as string]: "rgba(240, 231, 213, 0.24)",
+          ["--color-border" as string]: "rgba(240, 231, 213, 0.16)",
+        }}
+        className="rounded-[32px] border border-white/10 bg-[#0A0A0C] p-4 text-[#F0E7D5] shadow-xl sm:p-6"
+      >
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
             <span className="text-[11px] font-normal uppercase tracking-[0.16em] text-[var(--color-ink-tertiary)]">
