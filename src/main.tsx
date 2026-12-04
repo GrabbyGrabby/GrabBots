@@ -60,6 +60,12 @@ async function chooseRoot(): Promise<React.ReactNode> {
     return <DesktopViewer />;
   }
 
+  if (location.pathname === "/integrations" && !isLocalPcHost() && !isCapacitorNative()) {
+    void loadTheme();
+    const { IntegrationsPage } = await import("./features/grabbots/components/IntegrationsPage");
+    return <IntegrationsPage />;
+  }
+
   // ── Desktop / local PC: load full app (web /app and /home are disabled) ──
   if (isLocalPcHost()) {
     const { default: App } = await (appPage ?? loadApp());
