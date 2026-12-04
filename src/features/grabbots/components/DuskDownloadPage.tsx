@@ -17,7 +17,7 @@ import { EyeTracker } from "@/components/EyeTracker";
 import { InteractiveBotAvatar } from "@/components/InteractiveBotAvatar";
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
 import { ProductShowcaseScreens } from "./ProductShowcaseScreens";
-import { FloatingScrollBotRail, ScrollBotSquadSection, SQUAD_BOTS } from "./ScrollBotSquad";
+import { ScrollBotSquadSection, SQUAD_BOTS } from "./ScrollBotSquad";
 
 const GH_RELEASES_DL = "https://github.com/GrabbyGrabby/GrabBots/releases/latest/download";
 const GH_RELEASES_PAGE = "https://github.com/GrabbyGrabby/GrabBots/releases";
@@ -245,10 +245,22 @@ export function DuskDownloadPage() {
   return (
     <div
       ref={scrollContainerRef}
-      className="relative h-full w-full overflow-y-auto overflow-x-hidden scroll-smooth bg-[var(--color-app)] text-[var(--color-ink)]"
+      style={{
+        ["--color-app" as string]: "#F0E7D5",
+        ["--color-background" as string]: "#F0E7D5",
+        ["--color-card" as string]: "#FAF6EC",
+        ["--color-panel" as string]: "#F6EFE0",
+        ["--color-raised" as string]: "#E8DEC8",
+        ["--color-ink" as string]: "#141413",
+        ["--color-foreground" as string]: "#141413",
+        ["--color-ink-secondary" as string]: "#4A463F",
+        ["--color-muted-foreground" as string]: "#4A463F",
+        ["--color-ink-tertiary" as string]: "#756F64",
+        ["--color-hairline" as string]: "rgba(20, 20, 19, 0.35)",
+        ["--color-border" as string]: "rgba(20, 20, 19, 0.16)",
+      }}
+      className="relative h-full w-full overflow-y-auto overflow-x-hidden scroll-smooth bg-[#F0E7D5] text-[#141413]"
     >
-      <FloatingScrollBotRail scrollContainerRef={scrollContainerRef} />
-
       {/* ── Smart-scroll floating pill navbar ─────────────────────────────── */}
       <div
         className={`sticky top-0 z-30 flex justify-center px-3 pt-3 pb-2 pointer-events-none transition-all duration-300 sm:px-4 sm:pt-4 ${
