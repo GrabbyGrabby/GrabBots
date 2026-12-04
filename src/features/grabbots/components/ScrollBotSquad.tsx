@@ -232,7 +232,17 @@ export function ScrollBotSquadSection({
           <article
             key={bot.id}
             data-squad-card=""
-            className="group flex items-start gap-4 rounded-[28px] border border-[var(--color-hairline)]/40 bg-[var(--color-card)] p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            style={{
+              ["--color-app" as string]: "#0A0A0C",
+              ["--color-card" as string]: "#111114",
+              ["--color-panel" as string]: "#16161A",
+              ["--color-raised" as string]: "#202026",
+              ["--color-ink" as string]: "#F0E7D5",
+              ["--color-ink-secondary" as string]: "#C5BFA8",
+              ["--color-ink-tertiary" as string]: "#8D8778",
+              ["--color-hairline" as string]: "rgba(240, 231, 213, 0.24)",
+            }}
+            className="group flex items-start gap-4 rounded-[28px] border border-white/10 bg-[#0A0A0C] p-5 text-[#F0E7D5] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
           >
             <div
               data-squad-avatar=""

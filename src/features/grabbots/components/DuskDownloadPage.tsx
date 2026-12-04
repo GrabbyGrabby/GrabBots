@@ -14,10 +14,9 @@ import {
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
 import { EyeTracker } from "@/components/EyeTracker";
-import { InteractiveBotAvatar } from "@/components/InteractiveBotAvatar";
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
 import { ProductShowcaseScreens } from "./ProductShowcaseScreens";
-import { ScrollBotSquadSection, SQUAD_BOTS } from "./ScrollBotSquad";
+import { ScrollBotSquadSection } from "./ScrollBotSquad";
 
 const GH_RELEASES_DL = "https://github.com/GrabbyGrabby/GrabBots/releases/latest/download";
 const GH_RELEASES_PAGE = "https://github.com/GrabbyGrabby/GrabBots/releases";
@@ -121,6 +120,18 @@ function formatFileSize(bytes?: number): string | null {
   return `${mb.toFixed(mb >= 10 ? 0 : 1)} MB`;
 }
 
+const BLACK_CARD_VARS: React.CSSProperties = {
+  ["--color-app" as string]: "#0A0A0C",
+  ["--color-card" as string]: "#111114",
+  ["--color-panel" as string]: "#16161A",
+  ["--color-raised" as string]: "#202026",
+  ["--color-ink" as string]: "#F0E7D5",
+  ["--color-ink-secondary" as string]: "#C5BFA8",
+  ["--color-ink-tertiary" as string]: "#8D8778",
+  ["--color-hairline" as string]: "rgba(240, 231, 213, 0.24)",
+  ["--color-border" as string]: "rgba(240, 231, 213, 0.16)",
+};
+
 function PackageCard({ card }: { card: PkgCard }) {
   const artifact = card.platform?.available ? card.findArtifact(card.platform) : undefined;
   const href = localDownloadHref(card.platform, card.findArtifact, card.apiPath) ?? card.ghFallback;
@@ -133,7 +144,10 @@ function PackageCard({ card }: { card: PkgCard }) {
     : undefined;
 
   return (
-    <article className="group flex flex-col gap-5 rounded-[28px] border border-[var(--color-hairline)]/40 bg-[var(--color-card)] p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.99]">
+    <article
+      style={BLACK_CARD_VARS}
+      className="group flex flex-col gap-5 rounded-[28px] border border-[var(--color-hairline)]/40 bg-[#0A0A0C] p-6 text-[#F0E7D5] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.99]"
+    >
       <div className="flex items-start justify-between gap-2">
         <span className="flex size-12 items-center justify-center rounded-2xl border border-[var(--color-hairline)]/40 bg-[var(--color-raised)] text-[var(--color-ink)]">
           {card.icon}
@@ -258,6 +272,7 @@ export function DuskDownloadPage() {
         ["--color-ink-tertiary" as string]: "#756F64",
         ["--color-hairline" as string]: "rgba(20, 20, 19, 0.35)",
         ["--color-border" as string]: "rgba(20, 20, 19, 0.16)",
+        fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
       className="relative h-full w-full overflow-y-auto overflow-x-hidden scroll-smooth bg-[#F0E7D5] text-[#141413]"
     >
@@ -345,7 +360,10 @@ export function DuskDownloadPage() {
 
       <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12">
         {/* ── Hero section ─────────────────────────────────────────────────── */}
-        <section className="relative flex flex-col items-center rounded-[36px] border border-[var(--color-hairline)]/40 bg-[var(--color-card)] px-5 py-12 text-center shadow-sm sm:px-10 sm:py-16">
+        <section
+          style={BLACK_CARD_VARS}
+          className="relative flex flex-col items-center rounded-[36px] border border-[var(--color-hairline)]/40 bg-[#0A0A0C] px-5 py-12 text-center text-[#F0E7D5] shadow-xl sm:px-10 sm:py-16"
+        >
           <h1
             className="text-[clamp(48px,9vw,92px)] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--color-ink)]"
             style={{ fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
@@ -395,29 +413,7 @@ export function DuskDownloadPage() {
             </a>
           </div>
 
-          {/* Interactive bot avatar squad dock */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 rounded-full border border-[var(--color-hairline)]/35 bg-[var(--color-panel)]/85 px-5 py-2.5 shadow-xs">
-            {SQUAD_BOTS.map((bot) => (
-              <a
-                key={bot.id}
-                href="#squad"
-                title={`${bot.name} — ${bot.role}`}
-                className="flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-[12px] font-normal text-[var(--color-ink-secondary)] no-underline transition-transform hover:scale-110 hover:text-[var(--color-ink)]"
-              >
-                <InteractiveBotAvatar
-                  type={bot.type}
-                  name={bot.name}
-                  color={bot.color}
-                  size={28}
-                  state={bot.state}
-                  trackPointer
-                />
-                <span className="hidden sm:inline">{bot.name}</span>
-              </a>
-            ))}
-          </div>
-
-          <p className="mt-5 text-[12px] font-light text-[var(--color-ink-tertiary)]">
+          <p className="mt-8 text-[12px] font-light text-[var(--color-ink-tertiary)]">
             Native apps only (Windows · Linux · Android APK) · v{version} · Apache 2.0
           </p>
         </section>
@@ -445,7 +441,8 @@ export function DuskDownloadPage() {
             {CAPABILITY_CARDS.map((card) => (
               <article
                 key={card.title}
-                className="flex flex-col gap-4 rounded-[28px] border border-[var(--color-hairline)]/40 bg-[var(--color-card)] p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                style={BLACK_CARD_VARS}
+                className="flex flex-col gap-4 rounded-[28px] border border-[var(--color-hairline)]/40 bg-[#0A0A0C] p-6 text-[#F0E7D5] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex size-10 items-center justify-center rounded-2xl border border-[var(--color-hairline)]/40 bg-[var(--color-raised)] text-[var(--color-ink)]">
