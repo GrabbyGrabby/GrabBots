@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import {
+  ArrowRight,
   Bot,
   CalendarClock,
   ChevronDown,
@@ -16,6 +19,8 @@ import {
   Star,
   Terminal,
 } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
 import { EyeTracker } from "@/components/EyeTracker";
@@ -179,7 +184,7 @@ const BLACK_CARD_VARS: React.CSSProperties = {
   ["--color-border" as string]: "rgba(255, 255, 255, 0.14)",
 };
 
-function PackageCard({ card, index }: { card: PkgCard; index: number }) {
+function PackageCard({ card }: { card: PkgCard }) {
   const artifact = card.platform?.available ? card.findArtifact(card.platform) : undefined;
   const href = localDownloadHref(card.platform, card.findArtifact, card.apiPath) ?? card.ghFallback;
   const sizeLabel = formatFileSize(artifact?.size);
@@ -191,14 +196,10 @@ function PackageCard({ card, index }: { card: PkgCard; index: number }) {
     : undefined;
 
   return (
-    <motion.article
+    <article
+      data-gsap-card=""
       style={BLACK_CARD_VARS}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -4 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: EASE_OUT }}
-      className="group flex flex-col gap-5 rounded-[28px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-md transition-shadow duration-200 hover:shadow-xl active:scale-[0.99]"
+      className="group flex flex-col gap-5 rounded-[28px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-md transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]"
     >
       <div className="flex items-start justify-between gap-2">
         <span className="flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-[#18181D] text-white">
@@ -234,7 +235,7 @@ function PackageCard({ card, index }: { card: PkgCard; index: number }) {
           </a>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -274,6 +275,8 @@ export function DuskDownloadPage() {
       smoothWheel: true,
     });
 
+    lenis.on("scroll", ScrollTrigger.update);
+
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -281,7 +284,33 @@ export function DuskDownloadPage() {
     };
     rafId = requestAnimationFrame(raf);
 
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-gsap-card]");
+      cards.forEach((el, idx) => {
+        gsap.fromTo(
+          el,
+          { y: 38, opacity: 0, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.72,
+            delay: (idx % 3) * 0.06,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              scroller: container,
+              start: "top 92%",
+              once: true,
+            },
+          },
+        );
+      });
+    }, content);
+
     return () => {
+      ctx.revert();
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
@@ -433,7 +462,7 @@ export function DuskDownloadPage() {
               download
             </a>
             <a
-              href="#connectors"
+              href="/integrations"
               className="hidden rounded-full px-3 py-1.5 text-[13px] font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:inline-block"
             >
               connectors
@@ -475,7 +504,7 @@ export function DuskDownloadPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="relative flex flex-col items-center pt-4 text-center sm:pt-6"
+            className="relative flex min-h-[calc(100svh-190px)] max-h-[760px] flex-col items-center justify-center pb-10 pt-6 text-center sm:pb-14 sm:pt-10"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[#141413]/12 bg-white/85 px-4 py-1.5 text-[12px] font-normal text-[#4A463F] shadow-2xs">
               <span>available on</span>
@@ -649,14 +678,14 @@ export function DuskDownloadPage() {
               bring the ai you already pay for.
             </h2>
 
-            {/* Tilted moving marquee tape */}
-            <div className="-mx-4 mt-10 overflow-hidden py-4 sm:-mx-12">
+            {/* Tilted moving marquee tape — full-viewport edge-to-edge */}
+            <div className="relative left-1/2 mt-10 w-screen -translate-x-1/2 overflow-hidden py-6">
               <div
                 style={{ ["--color-ink" as string]: "#141413", ["--color-panel" as string]: "#FFFFFF" }}
-                className="-rotate-[2deg] border-y border-[#141413]/10 bg-[#DDD2FF] py-3.5 shadow-sm"
+                className="-rotate-[1.8deg] scale-[1.02] border-y border-[#141413]/10 bg-[#DDD2FF] py-3.5 shadow-sm"
               >
                 <div className={`grab-tape-track items-center gap-4 ${tapePaused ? "is-paused" : ""}`}>
-                  {[...TAPE_PROVIDERS, ...TAPE_PROVIDERS].map((item, idx) => (
+                  {[...TAPE_PROVIDERS, ...TAPE_PROVIDERS, ...TAPE_PROVIDERS].map((item, idx) => (
                     <span
                       key={`${item.id}-${idx}`}
                       className="inline-flex shrink-0 items-center gap-2.5 rounded-2xl border border-[#141413]/10 bg-white px-4 py-2 text-[15px] font-normal text-[#141413] shadow-2xs"
@@ -686,28 +715,25 @@ export function DuskDownloadPage() {
           </motion.section>
 
           {/* ── Connectors & 60+ Apps ──────────────────────────────────────── */}
-          <motion.section
+          <section
             id="connectors"
             className="mt-20 scroll-mt-12 sm:mt-28"
             aria-labelledby="connectors-heading"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <div
+              data-gsap-card=""
               style={BLACK_CARD_VARS}
               className="overflow-hidden rounded-[32px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-xl sm:p-8"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#16161A] px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#D4D4D8]">
+                  <span className="inline-flex items-center gap-1.5 text-[12px] font-normal uppercase tracking-[0.18em] text-[#D4D4D8]">
                     <Plug size={12} aria-hidden="true" />
                     Connectors &amp; 60+ Apps
                   </span>
                   <h2
                     id="connectors-heading"
-                    className="mt-3 text-[clamp(24px,3.8vw,38px)] font-light tracking-[-0.03em] text-white"
+                    className="mt-2 text-[clamp(24px,3.8vw,38px)] font-light tracking-[-0.03em] text-white"
                   >
                     you can call them too. and they plug into 60+ apps.
                   </h2>
@@ -718,15 +744,12 @@ export function DuskDownloadPage() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {CONNECTORS.map((app, index) => (
-                  <motion.div
+                {CONNECTORS.map((app) => (
+                  <a
                     key={app.name}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    whileHover={{ y: -3 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.4, delay: index * 0.03, ease: EASE_OUT }}
-                    className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111114] px-3.5 py-3 transition-colors hover:bg-[#1A1A20]"
+                    href="/integrations"
+                    data-gsap-card=""
+                    className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111114] px-3.5 py-3 text-white no-underline transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#1A1A20]"
                   >
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-xs">
                       {app.icon}
@@ -735,37 +758,37 @@ export function DuskDownloadPage() {
                       <div className="truncate text-[13.5px] font-normal text-white">{app.name}</div>
                       <div className="truncate text-[11px] font-light text-[#9CA3AF]">{app.category}</div>
                     </div>
-                  </motion.div>
+                  </a>
                 ))}
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] px-4 py-3 text-[12.5px] text-[#D4D4D8]">
                 <span>Powered by Composio &amp; Model Context Protocol (MCP)</span>
-                <span className="rounded-full bg-white px-3 py-1 text-[11.5px] font-normal text-[#0A0A0C]">
-                  +52 more apps
-                </span>
+                <a
+                  href="/integrations"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white px-3.5 py-1.5 text-[11.5px] font-normal text-[#0A0A0C] no-underline transition-colors duration-200 hover:bg-[#0A0A0C] hover:text-white"
+                >
+                  <span>+52 more apps</span>
+                  <ArrowRight size={12} aria-hidden="true" />
+                </a>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* ── What GrabBots Can Actually Do ──────────────────────────────── */}
-          <motion.section
+          <section
             id="features"
             className="mt-20 scroll-mt-12 sm:mt-24"
             aria-labelledby="features-heading"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="inline-flex items-center rounded-full border border-[#141413]/20 bg-white/80 px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#141413]">
+                <p className="text-[13px] font-medium tracking-tight text-[#141413]">
                   What GrabBots Does
-                </span>
+                </p>
                 <h2
                   id="features-heading"
-                  className="mt-3 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
+                  className="mt-2 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
                 >
                   Real agents with real tools — under your roof.
                 </h2>
@@ -776,16 +799,12 @@ export function DuskDownloadPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {CAPABILITY_CARDS.map((card, index) => (
-                <motion.article
+              {CAPABILITY_CARDS.map((card) => (
+                <article
                   key={card.title}
+                  data-gsap-card=""
                   style={BLACK_CARD_VARS}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -4 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: index * 0.05, ease: EASE_OUT }}
-                  className="flex flex-col gap-4 rounded-[28px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-md transition-shadow duration-200 hover:shadow-xl"
+                  className="flex flex-col gap-4 rounded-[28px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-md transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex size-10 items-center justify-center rounded-2xl border border-white/15 bg-[#18181D] text-white">
@@ -801,39 +820,30 @@ export function DuskDownloadPage() {
                       {card.description}
                     </p>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* ── Platform Downloads ─────────────────────────────────────────── */}
-          <motion.section
+          <section
             id="downloads"
             className="mt-20 scroll-mt-12 sm:mt-24"
             aria-labelledby="downloads-heading"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <span className="inline-flex items-center rounded-full border border-[#141413]/20 bg-white/80 px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#141413]">
-                  Native Clients Only
-                </span>
-                <h2
-                  id="downloads-heading"
-                  className="mt-3 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
-                >
-                  Download GrabBots
-                </h2>
-              </div>
+              <h2
+                id="downloads-heading"
+                className="text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
+              >
+                Download GrabBots
+              </h2>
               <span className="text-[13px] text-[#4A463F]">v{version}</span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {cards.map((card, index) => (
-                <PackageCard key={card.id} card={card} index={index} />
+              {cards.map((card) => (
+                <PackageCard key={card.id} card={card} />
               ))}
             </div>
 
@@ -849,7 +859,7 @@ export function DuskDownloadPage() {
               </a>
               . Automated, reproducible builds for Windows, Linux, and Android APK.
             </p>
-          </motion.section>
+          </section>
         </main>
 
         {/* ── Fixed FuzzyCritterFooter (black GrabBots wordmark) ──────────── */}

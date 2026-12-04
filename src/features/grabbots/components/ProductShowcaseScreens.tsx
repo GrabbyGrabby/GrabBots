@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import {
   Bot,
   CalendarClock,
@@ -382,23 +381,19 @@ export function ProductShowcaseScreens() {
   const current = SCREEN_TABS.find((t) => t.id === activeTab) ?? SCREEN_TABS[0]!;
 
   return (
-    <motion.section
+    <section
       id="screens"
-      className="mt-16 scroll-mt-24 sm:mt-20"
+      className="mt-12 scroll-mt-24 sm:mt-16"
       aria-labelledby="screens-heading"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center rounded-full border border-[#141413]/20 bg-white/80 px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#141413]">
+          <p className="text-[13px] font-medium tracking-tight text-[#141413]">
             Product Screens
-          </span>
+          </p>
           <h2
             id="screens-heading"
-            className="mt-3 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
+            className="mt-2 text-[clamp(26px,4vw,42px)] font-light tracking-[-0.03em] text-[#141413]"
           >
             Built like a messaging app. Powered like a dev workstation.
           </h2>
@@ -434,7 +429,8 @@ export function ProductShowcaseScreens() {
       </div>
 
       {/* Main screen stage card */}
-      <motion.div
+      <div
+        data-gsap-card=""
         style={{
           ["--color-app" as string]: "#0A0A0C",
           ["--color-card" as string]: "#111114",
@@ -446,10 +442,6 @@ export function ProductShowcaseScreens() {
           ["--color-hairline" as string]: "rgba(255, 255, 255, 0.22)",
           ["--color-border" as string]: "rgba(255, 255, 255, 0.14)",
         }}
-        initial={{ opacity: 0, y: 20, scale: 0.99 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="rounded-[32px] border border-white/10 bg-[#0A0A0C] p-4 text-white shadow-xl sm:p-6"
       >
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -470,7 +462,7 @@ export function ProductShowcaseScreens() {
         {activeTab === "computer" && <ComputerScreenPreview />}
         {activeTab === "mobile" && <MobileScreenPreview />}
         {activeTab === "memory" && <MemoryScreenPreview />}
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 }
