@@ -3,21 +3,13 @@ import Lenis from "lenis";
 import { motion } from "framer-motion";
 import {
   Bot,
-  Calendar,
   CalendarClock,
   ChevronDown,
   Cpu,
   Download,
-  Figma,
   FileText,
-  GitBranch,
-  Github,
   Laptop,
-  Layers,
-  Mail,
-  MessageSquare,
   Monitor,
-  NotebookText,
   Plug,
   ShieldCheck,
   Smartphone,
@@ -28,6 +20,18 @@ import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 
 import { EyeTracker } from "@/components/EyeTracker";
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
+import {
+  CalendarBrandIcon,
+  FigmaBrandIcon,
+  GitHubBrandIcon,
+  GmailBrandIcon,
+  LinearBrandIcon,
+  NotionBrandIcon,
+  ProviderBrandIcon,
+  ProviderInlineChip,
+  SlackBrandIcon,
+  StripeBrandIcon,
+} from "./BrandMarks";
 import { ProductShowcaseScreens } from "./ProductShowcaseScreens";
 
 const GH_REPO = "https://github.com/GrabbyGrabby/GrabBots";
@@ -119,28 +123,31 @@ const CAPABILITY_CARDS: FeatureCard[] = [
 ];
 
 const CONNECTORS = [
-  { name: "Gmail", category: "Email", color: "#EA4335", icon: <Mail size={18} aria-hidden="true" /> },
-  { name: "Calendar", category: "Scheduling", color: "#60A5FA", icon: <Calendar size={18} aria-hidden="true" /> },
-  { name: "Slack", category: "Team Chat", color: "#F472B6", icon: <MessageSquare size={18} aria-hidden="true" /> },
-  { name: "Notion", category: "Docs & Wiki", color: "#FFFFFF", icon: <NotebookText size={18} aria-hidden="true" /> },
-  { name: "GitHub", category: "Repos & PRs", color: "#FFFFFF", icon: <Github size={18} aria-hidden="true" /> },
-  { name: "Linear", category: "Issues", color: "#818CF8", icon: <GitBranch size={18} aria-hidden="true" /> },
-  { name: "Figma", category: "Design", color: "#C084FC", icon: <Figma size={18} aria-hidden="true" /> },
-  { name: "Composio + MCP", category: "60+ Apps", color: "#34D399", icon: <Layers size={18} aria-hidden="true" /> },
+  { name: "Gmail", category: "Email", icon: <GmailBrandIcon size={22} /> },
+  { name: "Calendar", category: "Scheduling", icon: <CalendarBrandIcon size={22} /> },
+  { name: "Slack", category: "Team Chat", icon: <SlackBrandIcon size={22} /> },
+  { name: "Notion", category: "Docs & Wiki", icon: <NotionBrandIcon size={22} /> },
+  { name: "GitHub", category: "Repos & PRs", icon: <GitHubBrandIcon size={22} /> },
+  { name: "Linear", category: "Issues", icon: <LinearBrandIcon size={22} /> },
+  { name: "Figma", category: "Design", icon: <FigmaBrandIcon size={22} /> },
+  { name: "Stripe", category: "Billing", icon: <StripeBrandIcon size={22} /> },
 ];
 
-const AI_PROVIDERS = [
-  "ChatGPT",
-  "Claude",
-  "Gemini",
-  "Grok",
-  "Cursor",
-  "Copilot",
-  "DeepSeek",
-  "Kimi",
-  "Qwen",
-  "OpenCode",
-  "Ollama",
+const TAPE_PROVIDERS: Array<{
+  id: "chatgpt" | "claude" | "gemini" | "grok" | "cursor" | "copilot" | "deepseek" | "kimi" | "qwen" | "opencode" | "ollama";
+  label: string;
+}> = [
+  { id: "chatgpt", label: "chatgpt" },
+  { id: "claude", label: "claude" },
+  { id: "gemini", label: "gemini" },
+  { id: "grok", label: "grok" },
+  { id: "cursor", label: "cursor" },
+  { id: "copilot", label: "copilot" },
+  { id: "deepseek", label: "deepseek" },
+  { id: "kimi", label: "kimi" },
+  { id: "qwen", label: "qwen" },
+  { id: "opencode", label: "opencode" },
+  { id: "ollama", label: "ollama" },
 ];
 
 function localDownloadHref(
@@ -233,12 +240,11 @@ function PackageCard({ card, index }: { card: PkgCard; index: number }) {
 
 export function DuskDownloadPage() {
   const [data, setData] = useState<Payload | null>(null);
-  const [navHidden, setNavHidden] = useState(false);
   const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
+  const [tapePaused, setTapePaused] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const scrollContentRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const lastScrollTop = useRef(0);
 
   useEffect(() => {
     let alive = true;
@@ -258,18 +264,8 @@ export function DuskDownloadPage() {
     const content = scrollContentRef.current;
     if (!container || !content) return;
 
-    const onScroll = () => {
-      const top = container.scrollTop;
-      const shouldHide = top > lastScrollTop.current && top > 110;
-      lastScrollTop.current = top;
-      setNavHidden((prev) => (prev === shouldHide ? prev : shouldHide));
-    };
-    container.addEventListener("scroll", onScroll, { passive: true });
-
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      return () => container.removeEventListener("scroll", onScroll);
-    }
+    if (reduced) return;
 
     const lenis = new Lenis({
       wrapper: container,
@@ -288,7 +284,6 @@ export function DuskDownloadPage() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
-      container.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -401,142 +396,131 @@ export function DuskDownloadPage() {
       }}
       className="relative h-full w-full overflow-y-auto overflow-x-hidden bg-[#F0E7D5] text-[#141413]"
     >
-      <div ref={scrollContentRef}>
-        {/* ── Smart-scroll floating pill navbar ───────────────────────────── */}
-        <div
-          className={`sticky top-0 z-30 flex justify-center px-3 pt-3 pb-2 pointer-events-none transition-all duration-300 sm:px-4 sm:pt-4 ${
-            navHidden ? "-translate-y-20 opacity-0" : "translate-y-0 opacity-100"
-          }`}
-        >
-          <header className="pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-1.5 rounded-full border border-[#141413]/15 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4 sm:py-2">
-            <a
-              href="/"
-              className="flex shrink-0 items-center gap-2 rounded-full px-2.5 py-1 text-[13px] font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white"
-            >
-              <EyeTracker size={22} shape="Cube" eyes="Slant" idle />
-              <span className="hidden sm:inline">GrabBots</span>
-            </a>
+      <style>{`
+        @keyframes grabTapeScroll {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .grab-tape-track {
+          display: flex;
+          width: max-content;
+          animation: grabTapeScroll 28s linear infinite;
+        }
+        .grab-tape-track.is-paused {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .grab-tape-track { animation: none; }
+        }
+      `}</style>
 
-            <nav className="flex items-center gap-0.5 text-[12px] sm:gap-1 sm:text-[13px]" aria-label="Primary">
-              <a
-                href="#features"
-                className="rounded-full px-2.5 py-1.5 font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:px-3"
-              >
-                Features
-              </a>
-              <a
-                href="#connectors"
-                className="hidden rounded-full px-3 py-1.5 font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white md:block"
-              >
-                Connectors
-              </a>
-              <a
-                href="#screens"
-                className="rounded-full px-2.5 py-1.5 font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:px-3"
-              >
-                Screens
-              </a>
+      <div ref={scrollContentRef}>
+        {/* ── Minimal clean top bar (non-sticky, no floating overlap) ────── */}
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
+          <a
+            href="/"
+            className="flex shrink-0 items-center gap-2.5 text-[15px] font-medium tracking-tight text-[#141413] no-underline"
+          >
+            <EyeTracker size={26} shape="Cube" eyes="Slant" idle />
+            <span>GrabBots</span>
+          </a>
+
+          <nav className="flex items-center gap-1 sm:gap-2" aria-label="Primary">
+            <a
+              href="#downloads"
+              className="rounded-full px-3 py-1.5 text-[13px] font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white"
+            >
+              download
+            </a>
+            <a
+              href="#connectors"
+              className="hidden rounded-full px-3 py-1.5 text-[13px] font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:inline-block"
+            >
+              connectors
+            </a>
+            <a
+              href="#features"
+              className="hidden rounded-full px-3 py-1.5 text-[13px] font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:inline-block"
+            >
+              features
+            </a>
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button
+                  type="button"
+                  className="ml-1 cursor-pointer rounded-full bg-[#0A0A0C] px-4 py-2 text-[13px] font-normal text-white transition-all hover:bg-white hover:text-[#141413] active:scale-[0.98]"
+                >
+                  sign in
+                </button>
+              </SignInButton>
+            </Show>
+            <Show when="signed-in">
               <a
                 href="#downloads"
-                className="rounded-full px-2.5 py-1.5 font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:px-3"
+                className="ml-1 rounded-full bg-[#0A0A0C] px-4 py-2 text-[13px] font-normal text-white no-underline transition-colors hover:bg-white hover:text-[#141413]"
               >
-                Downloads
+                get apps
               </a>
-              <a
-                href={GH_REPO}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden rounded-full px-3 py-1.5 font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:block"
-              >
-                GitHub
-              </a>
-            </nav>
-
-            <div className="flex shrink-0 items-center gap-1.5 border-l border-[#141413]/15 pl-2">
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <button
-                    type="button"
-                    className="cursor-pointer rounded-full px-2.5 py-1.5 text-[12px] font-normal text-[#141413] transition-colors hover:bg-[#0A0A0C] hover:text-white sm:px-3 sm:text-[13px]"
-                  >
-                    Sign in
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button
-                    type="button"
-                    className="cursor-pointer rounded-full bg-[#0A0A0C] px-3 py-1.5 text-[12px] font-normal text-white transition-opacity hover:opacity-90 sm:text-[13px]"
-                  >
-                    Get started
-                  </button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <a
-                  href="#downloads"
-                  className="rounded-full bg-[#0A0A0C] px-3 py-1.5 text-[12px] font-normal text-white no-underline transition-opacity hover:opacity-90 sm:text-[13px]"
-                >
-                  Get Apps
-                </a>
-                <UserButton />
-              </Show>
+              <UserButton />
+            </Show>
+            <div className="hidden">
+              <SignUpButton mode="modal" />
             </div>
-          </header>
-        </div>
+          </nav>
+        </header>
 
-        <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12">
-          {/* ── Hero section ───────────────────────────────────────────────── */}
+        <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-8">
+          {/* ── Open Hero on Vanilla Cream (NOT inside a card) ─────────────── */}
           <motion.section
-            style={BLACK_CARD_VARS}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="relative flex flex-col items-center rounded-[36px] border border-white/10 bg-[#0A0A0C] px-5 py-12 text-center text-white shadow-xl sm:px-10 sm:py-16"
+            className="relative flex flex-col items-center pt-4 text-center sm:pt-6"
           >
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.05, ease: EASE_OUT }}
-              className="text-[clamp(48px,9vw,92px)] font-medium leading-[0.98] tracking-[-0.04em] text-white"
-              style={{ fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
-            >
-              GrabBots
-            </motion.h1>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#141413]/12 bg-white/85 px-4 py-1.5 text-[12px] font-normal text-[#4A463F] shadow-2xs">
+              <span>available on</span>
+              <span className="inline-flex items-center gap-1 text-[#141413]">
+                <Monitor size={12} aria-hidden="true" /> windows
+              </span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1 text-[#141413]">
+                <Laptop size={12} aria-hidden="true" /> linux
+              </span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1 text-[#141413]">
+                <Smartphone size={12} aria-hidden="true" /> android apk
+              </span>
+            </span>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: EASE_OUT }}
-              className="mt-4 max-w-3xl text-[clamp(24px,4.2vw,42px)] font-light leading-[1.15] tracking-[-0.03em] text-white"
-            >
-              The free Grok Bot alternative{" "}
-              <span className="text-[#A1A1AA]">— on your own AI.</span>
-            </motion.p>
+            {/* "meet [EyeTracker] GrabBots" */}
+            <h1 className="mt-7 flex flex-wrap items-center justify-center gap-3 text-[clamp(44px,8.5vw,88px)] font-light leading-[1] tracking-[-0.04em] text-[#141413] sm:gap-5">
+              <span>meet</span>
+              <span className="inline-flex items-center justify-center rounded-[22px] bg-[#0A0A0C] p-2.5 shadow-lg">
+                <EyeTracker size={56} shape="Cube" eyes="Slant" follow={70} bounce={35} />
+              </span>
+              <span className="font-medium">GrabBots</span>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.18, ease: EASE_OUT }}
-              className="mx-auto mt-5 max-w-2xl text-[clamp(15px,2vw,18px)] font-light leading-[1.6] text-[#D4D4D8]"
-            >
-              Run AI assistants on your own Windows or Linux machine and pair your Android APK in one QR scan.
-              Bring Claude, ChatGPT, Grok, Gemini, or local Ollama models with isolated workspaces, live browsers,
-              60+ app connectors, and zero cloud token markups.
-            </motion.p>
+            {/* Real-icon inline provider sentence */}
+            <p className="mx-auto mt-6 max-w-3xl text-[clamp(15px,2vw,18px)] font-light leading-[2] text-[#4A463F]">
+              the free Grok Bot alternative — your own crew of ai helpers on{" "}
+              <ProviderInlineChip id="chatgpt" label="chatgpt" />,
+              <ProviderInlineChip id="claude" label="claude" />,
+              <ProviderInlineChip id="gemini" label="gemini" />
+              or
+              <ProviderInlineChip id="grok" label="grok" />
+              you already use.
+              <br className="hidden sm:inline" /> each has its own computer and memory, so it gets real work done.
+            </p>
 
             {/* Modern Split Download Dropdown + Star on GitHub */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
-              className="mt-8 flex w-full flex-wrap items-center justify-center gap-3"
-            >
+            <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-3">
               <div ref={dropdownRef} className="relative inline-flex items-center">
-                <div className="inline-flex overflow-hidden rounded-full border border-white bg-white text-[#0A0A0C] shadow-lg">
+                <div className="inline-flex overflow-hidden rounded-full bg-[#0A0A0C] text-white shadow-lg">
                   <a
                     href={winHref}
                     download={winArtifact?.fileName ?? "GrabBots-setup.exe"}
-                    className="inline-flex min-h-[46px] items-center gap-2 px-6 text-[14px] font-normal text-[#0A0A0C] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white active:scale-[0.99]"
+                    className="inline-flex min-h-[48px] items-center gap-2 px-6 text-[14px] font-normal text-white no-underline transition-colors hover:bg-[#1E1E24] active:scale-[0.99]"
                   >
                     <Monitor size={15} aria-hidden="true" />
                     download for free
@@ -546,7 +530,7 @@ export function DuskDownloadPage() {
                     aria-label="Choose download platform"
                     aria-expanded={downloadMenuOpen}
                     onClick={() => setDownloadMenuOpen((open) => !open)}
-                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center border-l border-[#0A0A0C]/15 px-3.5 text-[#0A0A0C] transition-colors hover:bg-[#0A0A0C] hover:text-white"
+                    className="inline-flex min-h-[48px] cursor-pointer items-center justify-center border-l border-white/15 px-3.5 text-white transition-colors hover:bg-[#1E1E24]"
                   >
                     <ChevronDown
                       size={16}
@@ -632,22 +616,142 @@ export function DuskDownloadPage() {
                 href={GH_REPO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white px-6 text-[14px] font-normal text-[#0A0A0C] no-underline transition-colors duration-200 hover:border-white hover:bg-[#0A0A0C] hover:text-white active:scale-[0.98]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#141413]/15 bg-white px-6 text-[14px] font-normal text-[#141413] no-underline shadow-sm transition-colors duration-200 hover:border-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-white active:scale-[0.98]"
               >
                 <Star size={15} aria-hidden="true" />
                 star on github
               </a>
-            </motion.div>
+            </div>
 
-            <p className="mt-7 text-[12px] font-light text-[#9CA3AF]">
-              Native apps only (Windows · Linux · Android APK) · v{version} · Apache 2.0
+            <p className="mt-4 text-[12px] font-light text-[#756F64]">
+              free for personal use · bring your own models · v{version}
             </p>
+          </motion.section>
+
+          {/* ── Interactive Product Screens (peeks right below hero & rises on scroll) ── */}
+          <div className="mt-10 sm:mt-12">
+            <ProductShowcaseScreens />
+          </div>
+
+          {/* ── "bring the ai you already pay for." + Tilted Moving Tape ───── */}
+          <motion.section
+            className="mt-20 sm:mt-28"
+            aria-labelledby="byos-tape-heading"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: EASE_OUT }}
+          >
+            <h2
+              id="byos-tape-heading"
+              className="max-w-lg text-[clamp(28px,4.5vw,48px)] font-light leading-[1.08] tracking-[-0.035em] text-[#141413]"
+            >
+              bring the ai you already pay for.
+            </h2>
+
+            {/* Tilted moving marquee tape */}
+            <div className="-mx-4 mt-10 overflow-hidden py-4 sm:-mx-12">
+              <div
+                style={{ ["--color-ink" as string]: "#141413", ["--color-panel" as string]: "#FFFFFF" }}
+                className="-rotate-[2deg] border-y border-[#141413]/10 bg-[#DDD2FF] py-3.5 shadow-sm"
+              >
+                <div className={`grab-tape-track items-center gap-4 ${tapePaused ? "is-paused" : ""}`}>
+                  {[...TAPE_PROVIDERS, ...TAPE_PROVIDERS].map((item, idx) => (
+                    <span
+                      key={`${item.id}-${idx}`}
+                      className="inline-flex shrink-0 items-center gap-2.5 rounded-2xl border border-[#141413]/10 bg-white px-4 py-2 text-[15px] font-normal text-[#141413] shadow-2xs"
+                    >
+                      <ProviderBrandIcon id={item.id} size={18} />
+                      <span>{item.label}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 text-[13.5px] font-light leading-relaxed text-[#4A463F] sm:grid-cols-3">
+              <p>sign in once with the ai you like best, and every helper can use it.</p>
+              <p>a different model for each helper. swap any time and it keeps its chats, files, and memory.</p>
+              <div className="flex flex-col items-start gap-2">
+                <p>or bring an api key, or a local model you run yourself via ollama.</p>
+                <button
+                  type="button"
+                  onClick={() => setTapePaused((p) => !p)}
+                  className="cursor-pointer font-mono text-[12px] text-[#141413] underline decoration-dotted underline-offset-4 hover:opacity-70"
+                >
+                  {tapePaused ? "resume the tape" : "pause the tape"}
+                </button>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* ── Connectors & 60+ Apps ──────────────────────────────────────── */}
+          <motion.section
+            id="connectors"
+            className="mt-20 scroll-mt-12 sm:mt-28"
+            aria-labelledby="connectors-heading"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: EASE_OUT }}
+          >
+            <div
+              style={BLACK_CARD_VARS}
+              className="overflow-hidden rounded-[32px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-xl sm:p-8"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#16161A] px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#D4D4D8]">
+                    <Plug size={12} aria-hidden="true" />
+                    Connectors &amp; 60+ Apps
+                  </span>
+                  <h2
+                    id="connectors-heading"
+                    className="mt-3 text-[clamp(24px,3.8vw,38px)] font-light tracking-[-0.03em] text-white"
+                  >
+                    you can call them too. and they plug into 60+ apps.
+                  </h2>
+                </div>
+                <p className="max-w-sm text-[13px] font-light text-[#D4D4D8]">
+                  Connect Gmail, Google Calendar, Slack, Notion, GitHub, Linear, Figma, Stripe, and MCP servers with one click.
+                </p>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {CONNECTORS.map((app, index) => (
+                  <motion.div
+                    key={app.name}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -3 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.4, delay: index * 0.03, ease: EASE_OUT }}
+                    className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111114] px-3.5 py-3 transition-colors hover:bg-[#1A1A20]"
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-xs">
+                      {app.icon}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate text-[13.5px] font-normal text-white">{app.name}</div>
+                      <div className="truncate text-[11px] font-light text-[#9CA3AF]">{app.category}</div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111114] px-4 py-3 text-[12.5px] text-[#D4D4D8]">
+                <span>Powered by Composio &amp; Model Context Protocol (MCP)</span>
+                <span className="rounded-full bg-white px-3 py-1 text-[11.5px] font-normal text-[#0A0A0C]">
+                  +52 more apps
+                </span>
+              </div>
+            </div>
           </motion.section>
 
           {/* ── What GrabBots Can Actually Do ──────────────────────────────── */}
           <motion.section
             id="features"
-            className="mt-16 scroll-mt-24 sm:mt-20"
+            className="mt-20 scroll-mt-12 sm:mt-24"
             aria-labelledby="features-heading"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -702,89 +806,10 @@ export function DuskDownloadPage() {
             </div>
           </motion.section>
 
-          {/* ── Connectors & Bring Your Own AI ─────────────────────────────── */}
-          <motion.section
-            id="connectors"
-            className="mt-16 scroll-mt-24 sm:mt-20"
-            aria-labelledby="connectors-heading"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE_OUT }}
-          >
-            <div
-              style={BLACK_CARD_VARS}
-              className="overflow-hidden rounded-[32px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-xl sm:p-8"
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#16161A] px-3 py-1 text-[10.5px] font-normal uppercase tracking-[0.18em] text-[#D4D4D8]">
-                    <Plug size={12} aria-hidden="true" />
-                    Connectors &amp; Providers
-                  </span>
-                  <h2
-                    id="connectors-heading"
-                    className="mt-3 text-[clamp(24px,3.8vw,38px)] font-light tracking-[-0.03em] text-white"
-                  >
-                    Plug into 60+ apps. Bring the AI you already pay for.
-                  </h2>
-                </div>
-                <p className="max-w-sm text-[13px] font-light text-[#D4D4D8]">
-                  Connect Gmail, Calendar, Slack, Notion, GitHub, Linear, Figma, and MCP tools — plus every major AI plan.
-                </p>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {CONNECTORS.map((app, index) => (
-                  <motion.div
-                    key={app.name}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    whileHover={{ y: -2 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.4, delay: index * 0.03, ease: EASE_OUT }}
-                    className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111114] px-3.5 py-3 transition-colors hover:bg-[#1A1A20]"
-                  >
-                    <span
-                      className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#1A1A20]"
-                      style={{ color: app.color }}
-                    >
-                      {app.icon}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate text-[13.5px] font-normal text-white">{app.name}</div>
-                      <div className="truncate text-[11px] font-light text-[#9CA3AF]">{app.category}</div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="mt-6 rounded-2xl border border-white/10 bg-[#111114] p-4">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-normal uppercase tracking-[0.14em] text-[#9CA3AF]">
-                  <span>Supported AI Plans &amp; Local Models</span>
-                  <span className="text-white">Sign in once · Swap anytime</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {AI_PROVIDERS.map((provider) => (
-                    <span
-                      key={provider}
-                      className="rounded-full border border-white/15 bg-white px-3.5 py-1.5 text-[12.5px] font-normal text-[#0A0A0C] transition-colors duration-200 hover:bg-[#0A0A0C] hover:text-white"
-                    >
-                      {provider}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.section>
-
-          {/* ── Interactive Product Screens ────────────────────────────────── */}
-          <ProductShowcaseScreens />
-
           {/* ── Platform Downloads ─────────────────────────────────────────── */}
           <motion.section
             id="downloads"
-            className="mt-16 scroll-mt-24 sm:mt-20"
+            className="mt-20 scroll-mt-12 sm:mt-24"
             aria-labelledby="downloads-heading"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
