@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Show, SignInButton, UserButton } from "@clerk/react";
 import { Camera, Loader2, QrCode, X } from "lucide-react";
 import jsQR from "jsqr";
 import { QRCodeSVG } from "qrcode.react";
@@ -104,7 +103,6 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const parsedTargetRef = useRef<ParsedPairingTarget | null>(null);
-  const hasClerk = Boolean(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
   const [label, setLabel] = useState(defaultDeviceLabel());
   const [environment, setEnvironment] = useState<EnvironmentDescriptor | null>(null);
   const [session, setSession] = useState<SessionState | null>(null);
@@ -535,23 +533,6 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
                 t("pair.connect")
               )}
             </button>
-            {hasClerk && !isCapacitorLocal && (
-              <div className="mt-3 flex items-center justify-center gap-2 border-t border-hairline/40 pt-3">
-                <Show when="signed-out">
-                  <SignInButton mode="modal">
-                    <button
-                      type="button"
-                      className="w-full cursor-pointer rounded-full border border-hairline/50 bg-inset px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-card"
-                    >
-                      Sign in with Email OTP (Clerk)
-                    </button>
-                  </SignInButton>
-                </Show>
-                <Show when="signed-in">
-                  <UserButton />
-                </Show>
-              </div>
-            )}
             {where?.origin && !isCapacitorLocal ? (
               <div className="mt-4 flex flex-col items-center gap-2.5 rounded-2xl border border-hairline/40 bg-inset/60 p-4 text-center">
                 <div data-pair-qr="" className="rounded-xl bg-white p-2.5 shadow-sm">

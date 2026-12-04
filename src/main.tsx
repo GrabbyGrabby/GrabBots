@@ -1,4 +1,3 @@
-import { ClerkProvider } from "@clerk/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { bootstrapBrand, productName } from "./lib/brand";
@@ -93,18 +92,9 @@ async function chooseRoot(): Promise<React.ReactNode> {
 }
 
 document.title = productName();
-const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
 void Promise.all([bootstrapBrand(), chooseRoot(), pageLanguage]).then(([, root]) => {
   const content = <PageBoundary>{root}</PageBoundary>;
   createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-      {clerkPublishableKey ? (
-        <ClerkProvider publishableKey={clerkPublishableKey} afterSignOutUrl="/">
-          {content}
-        </ClerkProvider>
-      ) : (
-        content
-      )}
-    </StrictMode>,
+    <StrictMode>{content}</StrictMode>,
   );
 });
