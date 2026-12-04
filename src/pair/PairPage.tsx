@@ -158,8 +158,7 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
         setServerAddress(targetOrigin);
       }
       if (extractedCode) setCode(extractedCode);
-      if (targetOrigin && /^https?:\/\//i.test(targetOrigin) && extractedCode) {
-        location.href = `${targetOrigin}/pair?code=${encodeURIComponent(extractedCode)}`;
+      if (extractedCode || (targetOrigin && /^https?:\/\//i.test(targetOrigin))) {
         return true;
       }
     } catch {
@@ -223,18 +222,17 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
   async function submitCode(e: React.FormEvent) {
     e.preventDefault();
     const targetOrigin = serverAddress.trim();
-    if (targetOrigin && /^https?:\/\//i.test(targetOrigin)) {
-      const clean = targetOrigin.replace(/\/+$/, "");
-      const codeParam = code.trim() ? `?code=${encodeURIComponent(code.trim())}` : "";
-      location.href = `${clean}/pair${codeParam}`;
-      return;
-    }
+    const cleanOrigin = targetOrigin && /^https?:\/\//i.test(targetOrigin) ? targetOrigin.replace(/\/+$/, "") : null;
     setBusy(true);
     setError(null);
-    const result = await pairWithCode({ code, label, attemptId });
+    const remoteFetch: typeof serverFetch = cleanOrigin
+      ? (path, init) => fetch(path.startsWith("/") ? `${cleanOrigin}${path}` : path, init)
+      : serverFetch;
+    const result = await pairWithCode({ code, label, attemptId }, remoteFetch);
     setBusy(false);
     if (result.ok) {
-      location.replace(pairedDestination(location.search));
+      const dest = pairedDestination(location.search);
+      location.replace(cleanOrigin ? `${cleanOrigin}${dest}` : dest);
       return;
     }
     setError(result.error);

@@ -59,8 +59,8 @@ async function chooseRoot(): Promise<React.ReactNode> {
     return <DesktopViewer />;
   }
 
-  // ── Desktop / local PC / explicit /app or /home: load full app ──────────
-  if (isLocalPcHost() || location.pathname === "/app" || location.pathname === "/home") {
+  // ── Desktop / local PC: load full app (web /app and /home are disabled) ──
+  if (isLocalPcHost()) {
     const { default: App } = await (appPage ?? loadApp());
     void loadTheme();
     return <App />;
