@@ -334,14 +334,17 @@ export function DuskDownloadPage() {
       <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12">
         {/* ── Hero section ─────────────────────────────────────────────────── */}
         <section className="relative flex flex-col items-center rounded-[36px] border border-[var(--color-hairline)]/40 bg-[var(--color-card)] px-5 py-12 text-center shadow-sm sm:px-10 sm:py-16">
-          <span className="inline-flex items-center rounded-full border border-[var(--color-hairline)]/50 bg-[var(--color-raised)]/60 px-3.5 py-1.5 text-[10px] font-normal uppercase tracking-[0.2em] text-[var(--color-ink-secondary)] sm:px-4 sm:text-[11px]">
-            Windows · Linux · Android APK · Free &amp; Open Source
-          </span>
+          <h1
+            className="text-[clamp(48px,9vw,92px)] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--color-ink)]"
+            style={{ fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
+          >
+            GrabBots
+          </h1>
 
-          <h1 className="mt-6 max-w-3xl text-[clamp(38px,7vw,74px)] font-light leading-[1.02] tracking-[-0.04em] text-[var(--color-ink)]">
+          <p className="mt-4 max-w-3xl text-[clamp(24px,4.2vw,42px)] font-light leading-[1.15] tracking-[-0.03em] text-[var(--color-ink)]">
             The free Grok Bot alternative{" "}
             <span className="text-[var(--color-ink-secondary)]">— on your own AI.</span>
-          </h1>
+          </p>
 
           <p className="mx-auto mt-5 max-w-2xl text-[clamp(15px,2vw,18px)] font-light leading-[1.6] text-[var(--color-ink-secondary)]">
             Run a squad of AI contacts on your own Windows or Linux machine and pair your Android APK in one QR scan.
