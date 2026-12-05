@@ -1,13 +1,13 @@
 // A skill folder brought in from outside: SKILL.md and every file beside it, written once into a fresh folder and
 // checked by hash whenever it is used, never read or written through a link.
 import { createHash } from "node:crypto";
-import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { z } from "zod";
 
 import type { SkillImportSummary, SkippedSkillFile, SkippedSkillFileReason } from "../shared/skill-import.ts";
 export type { GitHubSkillOrigin } from "../shared/skill-import.ts";
-import { parseSkillMd, scanSkillText, SKILL_FILE_MAX_BYTES, type ParsedSkill } from "../shared/skill-md.ts";
+import { isSkillName, parseSkillMd, scanSkillText, SKILL_FILE_MAX_BYTES, type ParsedSkill } from "../shared/skill-md.ts";
 import { directoryEntryState } from "./skill-storage.ts";
 
 /** `depth` counts path segments, file name included. */
@@ -265,3 +265,59 @@ export const skillFolderRecordSchema = {
   files: z.array(z.string()).max(SKILL_FOLDER_LIMITS.files).optional(),
   filesSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 };
+
+export const FOLDER_SKILL_SOURCE = "folder";
+const FOLDER_SKILLS_PER_SCAN = 20;
+
+export interface FolderSkill {
+  name: string;
+  text: string;
+  /** Files beside SKILL.md, named so the person sees what was left out. */
+  otherFiles: string[];
+}
+
+function readPlainSkillFile(path: string): string | null {
+  let descriptor: number | null = null;
+  try {
+    const before = lstatSync(path);
+    if (!before.isFile() || before.size > SKILL_FILE_MAX_BYTES) return null;
+    descriptor = openSync(path, constants.O_RDONLY | (process.platform === "win32" ? 0 : constants.O_NOFOLLOW ?? 0));
+    const opened = fstatSync(descriptor);
+    if (!opened.isFile() || opened.size > SKILL_FILE_MAX_BYTES || opened.dev !== before.dev || opened.ino !== before.ino) return null;
+    return readFileSync(descriptor, "utf8");
+  } catch {
+    return null;
+  } finally {
+    if (descriptor !== null) {
+      try {
+        closeSync(descriptor);
+      } catch {}
+    }
+  }
+}
+
+/** Valid skill folders under `root` that `known` does not name yet: a real folder named as its SKILL.md's frontmatter names it. */
+export function folderSkills(root: string, known: ReadonlySet<string>): FolderSkill[] {
+  let names: string[];
+  try {
+    names = readdirSync(root).filter((name) => isSkillName(name) && !known.has(name)).sort();
+  } catch {
+    return [];
+  }
+  const found: FolderSkill[] = [];
+  for (const name of names) {
+    if (found.length >= FOLDER_SKILLS_PER_SCAN) break;
+    const folder = join(root, name);
+    if (directoryEntryState(folder) !== "directory") continue;
+    const text = readPlainSkillFile(join(folder, "SKILL.md"));
+    if (text === null) continue;
+    const parsed = parseSkillMd(text);
+    if ("error" in parsed || parsed.name !== name) continue;
+    let otherFiles: string[] = [];
+    try {
+      otherFiles = readdirSync(folder).filter((entry) => entry !== "SKILL.md").sort().slice(0, SKIPPED_LIST_MAX);
+    } catch {}
+    found.push({ name, text, otherFiles });
+  }
+  return found;
+}

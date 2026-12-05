@@ -14,6 +14,7 @@ import type {
 } from "../contracts.ts";
 import { createAcpDriver, type AcpConfig, type AcpSupport } from "./acp/core.ts";
 import {
+  ANTIGRAVITY_BOX_ALLOW_ENV,
   antigravityClientInfo,
   antigravityProfileAuthenticated,
   antigravityProfileDirectory,
@@ -103,6 +104,7 @@ const launchedVersions = new Map<string, string | null>();
 
 const support: AcpSupport = {
   driverKind: "antigravityAgent",
+  boxAllowEnv: ANTIGRAVITY_BOX_ALLOW_ENV,
   // Named for what people look for: Google moved personal Gemini subscriptions (free, AI Pro, AI Ultra) from Gemini CLI to Antigravity on 2026-06-18.
   displayName: "Google Gemini (Antigravity)",
   get models() { return currentEngineCatalog("antigravity"); },

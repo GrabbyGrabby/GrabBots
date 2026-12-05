@@ -9,6 +9,8 @@ const OFFICIAL = [
   "https://ai.google.dev/",
   "https://platform.minimax.io/",
   "https://openrouter.ai/",
+  "https://api-docs.deepseek.com/",
+  "https://cursor.com/",
 ];
 
 describe("built-in list prices", () => {

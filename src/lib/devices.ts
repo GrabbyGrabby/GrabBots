@@ -61,7 +61,7 @@ export function formatBotComputerLocation(row?: BotComputerRow): {
     case "local":
       return { label: "On this PC", tone: "local", details: row.name || "Local computer" };
     case "cloud":
-      return { label: "Cloud desktop", tone: "cloud", details: row.name || "Cloud VM" };
+      return { label: "Cloud desktop", tone: "cloud", details: row.name || "Cloud desktop" };
     case "vps":
       return { label: "VPS desktop", tone: "cloud", details: row.vps?.alias ? `VPS: ${row.vps.alias}` : undefined };
     case "vm":

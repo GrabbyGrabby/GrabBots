@@ -42,6 +42,9 @@ import {
 
 // Printed on stderr by Google's server, not stdout.
 export const ANTIGRAVITY_AUTH_PREFIX = "Open the following link to authenticate the ACP server: ";
+/** The bot box keeps only an allow-list of names, and Antigravity CLI 1.5.13-1.5.15 picks per-profile file token storage
+ * (the only storage on a server with no keyring) from SSH_CONNECTION, so every boxed Antigravity spawn vouches for it. */
+export const ANTIGRAVITY_BOX_ALLOW_ENV: readonly string[] = ["SSH_CONNECTION"];
 // Google's packaged server can take tens of seconds to cold-start, especially on Windows.
 export const STARTUP_TIMEOUT_MS = 90_000;
 // The Windows runtime is silent while it unpacks ~1 GB into TEMP, which antivirus scanning can stretch past one window:
@@ -343,7 +346,7 @@ export class AntigravityAcpClient {
     this.child = spawnCli(
       runtime.executablePath,
       process.platform === "linux" ? ["--uid="] : [],
-      { cwd, env: profile.environment, stdio: ["pipe", "pipe", "pipe"], box: { ro: [join(profile.directory, "omb-skills")], ...(relay ? { relay: relay.socketPath } : {}) } },
+      { cwd, env: profile.environment, stdio: ["pipe", "pipe", "pipe"], box: { allowEnv: [...ANTIGRAVITY_BOX_ALLOW_ENV], ro: [join(profile.directory, "omb-skills")], ...(relay ? { relay: relay.socketPath } : {}) } },
       "bot",
     );
     this.child.stdout!.setEncoding("utf8");

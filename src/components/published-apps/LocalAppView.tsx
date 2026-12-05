@@ -7,6 +7,7 @@ import { AppFrame, type AppFrameHandle } from "@/components/app/AppFrame";
 import type { AppDocument } from "../../../shared/app";
 import { saveToDevice } from "@/lib/save-to-device";
 import { pinLocalAppRev } from "@/lib/local-apps";
+import { Select } from "@/components/Select";
 
 export function LocalAppView({
   app,
@@ -83,17 +84,18 @@ export function LocalAppView({
 
         <div className="flex items-center gap-2">
           {app.versions && app.versions.length > 1 && (
-            <select
+            <Select
+              size="sm"
               value={activeRev}
               onChange={(e) => setActiveRev(Number(e.target.value))}
-              className="rounded-lg border border-hairline/40 bg-inset px-2 py-1 text-[13px] text-ink outline-none"
+              aria-label="App version"
             >
               {app.versions.map((v) => (
                 <option key={v.rev} value={v.rev}>
                   rev {v.rev}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
 
           <button

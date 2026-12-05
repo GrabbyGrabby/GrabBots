@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { callTool, type ToolCallContext } from "./agents-call.ts";
+import { secretInInstructions } from "./agents-call-triggers.ts";
 
 function context(answers: { api?: unknown; response?: { ok: boolean; status: number; body: Record<string, unknown> } } = {}) {
   const calls: Array<{ path: string; body?: unknown }> = [];
@@ -154,5 +155,31 @@ describe("same_conversation in the trigger tool", () => {
     expect(await text({ action: "create", when: "app_event", name: "A", instructions: "B", app: "gmail", event: "X", same_conversation: "yes" }))
       .toBe("same_conversation must be true or false.");
     expect(refused.calls).toEqual([]);
+  });
+});
+
+describe("secrets in an automation's words", () => {
+  it.each([
+    "Read https://nitter.example.test/smm/rss?key=k3yS3cretValue99 and draft a promo.",
+    "Call https://api.example.test/v1/feed?limit=5&access_token=abcdef123456 each morning.",
+    "Use the token sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789 to check.",
+    "Log in with password=hunter2hunter2 and read the dashboard.",
+  ])("finds one: %s", (text) => expect(secretInInstructions(text)).toBe(true));
+
+  it.each([
+    "Open the feed link saved as 'Nitter feed link' and draft a promo.",
+    "Read https://news.ycombinator.com/item?id=4242 and send me the top story.",
+    "Read https://nitter.example.test/smm/rss?key=•••••• (saved as Nitter feed) and draft a promo.",
+  ])("leaves plain words and masked values: %s", (text) => expect(secretInInstructions(text)).toBe(false));
+
+  it("refuses a create or update that would show the secret on the card, before anything is sent", async () => {
+    const { calls, context: ctx } = context();
+    const updated = await callTool("trigger", { action: "update", trigger_id: "r-1", instructions: "Read https://x.test/rss?key=k3yS3cretValue99." }, ctx);
+    expect(updated.isError).toBe(true);
+    expect(updated.text).toContain("Save the secret first with request_credential");
+    const made = await callTool("trigger", { action: "create", when: "schedule", name: "Feed", instructions: "Read https://x.test/rss?token=k3yS3cretValue99.",
+      schedule: { type: "interval", every_minutes: 1440 } }, ctx);
+    expect(made.isError).toBe(true);
+    expect(calls).toEqual([]);
   });
 });
