@@ -167,12 +167,10 @@ export interface AcpSupport extends AcpDriverHooks {
     instanceId: string,
     instanceEnvironment: Readonly<Record<string, string>>,
   ): void;
+  /** Names a boxed engine process may read beyond the bot box's allow-list, on top of the instance's own settings. */
+  boxAllowEnv?: readonly string[];
   /** Resolve a managed or account-scoped executable just before use. */
-  resolveCommand?(
-    env: Record<string, string | undefined>,
-    config: AcpConfig,
-    instanceId: string,
-  ): Promise<{ command: string; args?: string[]; env?: Record<string, string | undefined>; ro?: readonly string[] }>;
+  resolveCommand?(env: Record<string, string | undefined>, config: AcpConfig, instanceId: string): Promise<{ command: string; args?: string[]; env?: Record<string, string | undefined>; ro?: readonly string[] }>;
   /** Snapshot override for agents whose binary has no conventional --version. */
   snapshot?(
     env: Record<string, string | undefined>,
@@ -597,7 +595,7 @@ export function createAcpDriver(support: AcpSupport): ProviderDriver<AcpConfig> 
         hostKey: string | null): AcpHost => {
         const running = sharedHost(hostKey, threadId, cwd);
         if (running) return running;
-        const child = spawnCli(launch.command, argv, { cwd, env, stdio: ["pipe", "pipe", "pipe"], box: { allowEnv: instanceEnvNames(input.environment, env), botThreads: hostKey !== null, ro: launch.ro } }, "bot");
+        const child = spawnCli(launch.command, argv, { cwd, env, stdio: ["pipe", "pipe", "pipe"], box: { allowEnv: [...instanceEnvNames(input.environment, env), ...(support.boxAllowEnv ?? [])], botThreads: hostKey !== null, ro: launch.ro } }, "bot");
         const host = new AcpHost(child, hostKey, { source: SOURCE, logMessage: nativeLogMessage, unrouted: refuse, promptCompletion: support.promptCompletion });
         hosts.add(host); signIn.watch(host);
         child.once("close", () => hosts.delete(host));

@@ -4,7 +4,7 @@ import type { LocalApp } from "../../../shared/local-apps";
 import { useLocalApps, deleteLocalApp, renameLocalApp, pinLocalAppRev } from "@/lib/local-apps";
 import { LocalAppCard } from "./LocalAppCard";
 import { LocalAppView } from "./LocalAppView";
-import { useStore } from "@/state/store";
+import { useStoreDispatch, useStoreSelector } from "@/state/store-select";
 
 export function LocalAppsSection({
   onSelectApp,
@@ -12,13 +12,14 @@ export function LocalAppsSection({
   onSelectApp?: (app: LocalApp) => void;
 }) {
   const { apps, refresh } = useLocalApps();
-  const { dispatch, state } = useStore();
+  const dispatch = useStoreDispatch();
+  const bots = useStoreSelector((s) => s.bots);
   const [viewingApp, setViewingApp] = useState<LocalApp | null>(null);
 
   if (apps.length === 0) return null;
 
   const openChatForApp = (app: LocalApp) => {
-    const bot = state.bots.find((b) => b.id === app.botId);
+    const bot = bots.find((b) => b.id === app.botId);
     if (bot && app.threadId) {
       dispatch({ type: "switchTask", botId: bot.id, threadId: app.threadId });
     } else if (bot) {

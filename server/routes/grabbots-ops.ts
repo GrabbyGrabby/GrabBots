@@ -4,6 +4,7 @@ import type { ApprovalMode } from "../../shared/approval-mode.ts";
 import type { Coordinator } from "../coordinator.ts";
 import type { DesktopComputer } from "../desktop-computer.ts";
 import { collectGrabBotsArchitecture } from "../grabbots-architecture.ts";
+import { serverLine } from "../server-lines.ts";
 import type { BotRecord, Store } from "../store.ts";
 import { createGrabBotsWorkspaceRoutes } from "./grabbots-workspace.ts";
 import { PASS, type RouteHandler } from "./table.ts";
@@ -126,8 +127,15 @@ export function createGrabBotsOpsRoutes(deps: GrabBotsOpsDeps): RouteHandler {
           color: root.color,
         },
         text: targets.length > 0
-          ? `ACP DAG dispatched (${generation.slice(0, 8)}): "${objective}" → ${targets.map((target: BotRecord) => target.name).join(", ")}.`
-          : `Objective queued on ${root.name}: "${objective}".`,
+          ? serverLine(undefined, "server.grabbots.dagDispatched", {
+            generation: generation.slice(0, 8),
+            objective,
+            targets: targets.map((target: BotRecord) => target.name).join(", "),
+          })
+          : serverLine(undefined, "server.grabbots.objectiveQueued", {
+            target: root.name,
+            objective,
+          }),
       });
 
       deps.onDispatch?.({ groupId: group?.id, generation });

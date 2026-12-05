@@ -6,6 +6,7 @@ import { PassThrough } from "node:stream";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DATA_DIR } from "../config.ts";
+import { boxEnvironment } from "../bot-box/env.ts";
 import { killCliTree, spawnCli } from "../procs.ts";
 import { AntigravityAcpClient, validateAntigravityRuntime } from "./antigravity-acp.ts";
 import type { AntigravityRuntime } from "./antigravity-runtime.ts";
@@ -372,5 +373,18 @@ describe("Antigravity validation shutdown", () => {
     await expect(validateAntigravityRuntime(runtime, "1.1.1")).resolves.toBeUndefined();
     expect(rm).toHaveBeenCalledWith(scratch[0], { recursive: true, force: true, maxRetries: 4, retryDelay: 250 });
     expect(console.warn).toHaveBeenCalledWith(expect.stringContaining(`verification files ${scratch[0]}: cleanup EPERM`));
+  });
+
+  it("vouches for SSH_CONNECTION inside the bot box for AntigravityAcpClient spawns", () => {
+    fakeChild();
+    const acp = new AntigravityAcpClient(
+      runtime,
+      { directory: "/fixture", tokenPath: "/fixture/token", environment: { SSH_CONNECTION: "127.0.0.1 0 127.0.0.1 0" } },
+      "/fixture",
+    );
+    const options = vi.mocked(spawnCli).mock.calls[0]![2];
+    const allowEnv = typeof options.box === "object" ? options.box.allowEnv ?? [] : [];
+    expect(boxEnvironment(options.env ?? {}, new Set(), new Set(allowEnv)).SSH_CONNECTION).toBe("127.0.0.1 0 127.0.0.1 0");
+    acp.close();
   });
 });

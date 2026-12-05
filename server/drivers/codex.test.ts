@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
 import { createConnection, type AddressInfo } from "node:net";
@@ -28,6 +28,21 @@ import { removeTempDir } from "../testing/cleanup.ts";
 import { TEAM_TOOLS_FAILED } from "./team-tools.ts";
 import { unsupportedCallsNotice } from "./codex-unsupported-calls.ts";
 import { rebuiltSessionNotice } from "../resume-recovery.ts";
+
+const canSymlinkFile = (() => {
+  const dir = mkdtempSync(join(tmpdir(), "omb-codex-test-symlink-probe-"));
+  const target = join(dir, "target"), link = join(dir, "link");
+  try {
+    writeFileSync(target, "");
+    symlinkSync(target, link);
+    unlinkSync(link);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+})();
 import { startFakeHttpMcp, type FakeHttpMcp } from "../testing/fake-http-mcp-server.ts";
 import { OWN_MCP_HTTP_ENV } from "./own-mcp-http.ts";
 import { ownMcpHttpRoutes } from "../routes/own-mcp-http.ts";
@@ -1267,7 +1282,7 @@ process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:m.id,result})+'\\n');});`)
     await recorder.until((event) => event.type === "turn.completed");
   });
 
-  it("uses the instance environment for the Codex process", async () => {
+  it.skipIf(!canSymlinkFile)("uses the instance environment for the Codex process", async () => {
     const codexHome = join(scratch, "custom-codex-home");
     // Signed in with a login file: GrabBots keeps the person's home when it has none (the login may be in the keyring).
     mkdirSync(codexHome, { recursive: true });
@@ -2351,12 +2366,7 @@ process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:m.id,result})+'\\n');});`)
     });
   });
 
-  it.each([
-    { name: "native", opts: {}, selections: [
-      ["fixture::local-model", "local-model", "fixture"],
-      ["gpt-6.1-sol", "gpt-6.1-sol", "openai"],
-      ["fixture::other-model", "other-model", "fixture"],
-    ] },
+  const restartCases: Array<{ name: string; opts: { authMode?: "chatgpt-plan"; endpoint?: boolean; managed?: boolean }; selections: Array<[string, string, string]> }> = [
     { name: "ChatGPT plan", opts: { authMode: "chatgpt-plan" as const }, selections: [
       ["gpt-5.6-sol", "gpt-5.6-sol", "openai_chatgpt_plan"],
       ["gpt-6.1-sol", "gpt-6.1-sol", "openai_chatgpt_plan"],
@@ -2369,7 +2379,8 @@ process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:m.id,result})+'\\n');});`)
       ["company-codex-model", "company-codex-model", "openmaus_company"],
       ["company-codex-model", "company-codex-model", "openmaus_company"],
     ] },
-  ])("reasserts the selected model and provider after $name app-server restarts", async ({ opts, selections }) => {
+  ];
+  const runRestartCase = async ({ opts, selections }: { opts: { authMode?: "chatgpt-plan"; endpoint?: boolean; managed?: boolean }; selections: Array<[string, string, string]> }) => {
     vi.stubEnv("OMB_CODEX_SESSION_KEEP", "0");
     const token = vi.spyOn(ChatGptPlanAuthController.prototype, "accessToken").mockResolvedValue("synthetic-chatgpt-token");
     const catalog = vi.spyOn(ChatGptPlanAuthController.prototype, "models").mockResolvedValue({
@@ -2433,7 +2444,16 @@ process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:m.id,result})+'\\n');});`)
     expect(pids.size).toBe(selections.length);
     expect(token).toHaveBeenCalledTimes("authMode" in opts ? selections.length : 0);
     expect(catalog).toHaveBeenCalledTimes("authMode" in opts ? 1 : 0);
-  });
+  };
+  it.skipIf(!canSymlinkFile)("reasserts the selected model and provider after native app-server restarts", () => runRestartCase({
+    opts: {},
+    selections: [
+      ["fixture::local-model", "local-model", "fixture"],
+      ["gpt-6.1-sol", "gpt-6.1-sol", "openai"],
+      ["fixture::other-model", "other-model", "fixture"],
+    ],
+  }));
+  it.each(restartCases)("reasserts the selected model and provider after $name app-server restarts", runRestartCase);
 
   it.each([
     ["Cloud home", "OMB_CLOUD_ROLE", "home"],

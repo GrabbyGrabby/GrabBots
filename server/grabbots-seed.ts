@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { writeFileAtomic } from "./atomic.ts";
+import { serverLine } from "./server-lines.ts";
 import type { BotRecord, GroupRecord, Store } from "./store.ts";
 
 const SQUAD_LEDGER = "grabbots-squad.json";
@@ -166,7 +167,7 @@ export function ensureGrabBotsSquad(
         name: hubSpeaker.name,
         color: hubSpeaker.color,
       },
-      text: "GrabBots Command Hub ready. Zeus (Bunny) coordinates tasks across Kraken (Egg), Knull (Cat), and Xerxes (Controller).",
+      text: serverLine(undefined, "server.grabbots.squadReady"),
     });
   }
 

@@ -4084,7 +4084,7 @@ describe("routine paths that cannot exist where the routine runs", () => {
 });
 
 describe("turning a schedule back on, and a deleted bot's schedules", () => {
-  const start = new Date(2026, 7, 17, 8, 0, 0).getTime();
+  const start = Date.UTC(2026, 7, 17, 8, 0, 0);
   const once = (at: number) => ({ name: "Reminder", prompt: "Remind me", botId: "maus-1", schedule: { type: "once" as const, at } });
 
   it("turns a paused schedule back on with its next occurrence", () => {

@@ -1,10 +1,25 @@
 import { createHash } from "node:crypto";
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { keepChatsOutOfCodexHistory, linkSharedCodexHome } from "./codex-shared-home.ts";
+
+const canSymlinkFile = (() => {
+  const probeDir = mkdtempSync(join(tmpdir(), "omb-codex-symlink-probe-"));
+  const target = join(probeDir, "target"), link = join(probeDir, "link");
+  try {
+    writeFileSync(target, "");
+    symlinkSync(target, link);
+    unlinkSync(link);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    rmSync(probeDir, { recursive: true, force: true });
+  }
+})();
 
 let root: string;
 let shared: string;
@@ -31,7 +46,7 @@ afterEach(() => {
 });
 
 describe("linkSharedCodexHome", () => {
-  it("links the person's Codex home into the plan's, but never its sign-in, chats, local folders or SQLite journals", () => {
+  it.skipIf(!canSymlinkFile)("links the person's Codex home into the plan's, but never its sign-in, chats, local folders or SQLite journals", () => {
     write(join(shared, "config.toml"), '[mcp_servers.notes]\ncommand = "notes"\n');
     write(join(shared, "skills", "review", "SKILL.md"));
     write(join(shared, "history.jsonl"));
@@ -61,7 +76,7 @@ describe("linkSharedCodexHome", () => {
     }
   });
 
-  it("leaves the person's own AGENTS.md out of the plan's home, and keeps their sign-in, config and skills linked", () => {
+  it.skipIf(!canSymlinkFile)("leaves the person's own AGENTS.md out of the plan's home, and keeps their sign-in, config and skills linked", () => {
     write(join(shared, "AGENTS.md"), "person's instructions");
     write(join(shared, "AGENTS.override.md"), "person's override");
     write(join(shared, "config.toml"));
@@ -75,7 +90,7 @@ describe("linkSharedCodexHome", () => {
     expect(readFileSync(join(shared, "AGENTS.md"), "utf8")).toBe("person's instructions");
   });
 
-  it("removes an AGENTS.md link from before, and leaves the person's file where it is", () => {
+  it.skipIf(!canSymlinkFile)("removes an AGENTS.md link from before, and leaves the person's file where it is", () => {
     write(join(shared, "AGENTS.md"), "person's instructions");
     write(join(shared, "config.toml"));
     mkdirSync(plan, { recursive: true });
@@ -88,7 +103,7 @@ describe("linkSharedCodexHome", () => {
     expect(readFileSync(join(shared, "AGENTS.md"), "utf8")).toBe("person's instructions");
   });
 
-  it("removes links to the person's chats from before, and leaves the chats themselves where they are", () => {
+  it.skipIf(!canSymlinkFile)("removes links to the person's chats from before, and leaves the chats themselves where they are", () => {
     write(join(shared, "sessions", "2026", "rollout-person.jsonl"), "person's chat");
     write(join(shared, "history.jsonl"), "person's history");
     write(join(shared, "state_5.sqlite"), "person's chat list");
@@ -106,7 +121,7 @@ describe("linkSharedCodexHome", () => {
     expect(readFileSync(join(shared, "state_5.sqlite"), "utf8")).toBe("person's chat list");
   });
 
-  it("removes links to the person's chats even when their home cannot be shared", () => {
+  it.skipIf(!canSymlinkFile)("removes links to the person's chats even when their home cannot be shared", () => {
     write(join(shared, "sessions", "2026", "rollout-person.jsonl"), "person's chat");
     write(join(shared, "mcp-oauth-locks"), "a file where a shared folder should be");
     mkdirSync(plan, { recursive: true });
@@ -118,7 +133,7 @@ describe("linkSharedCodexHome", () => {
     expect(readFileSync(join(shared, "sessions", "2026", "rollout-person.jsonl"), "utf8")).toBe("person's chat");
   });
 
-  it("links the person's own login into a home that uses it, and says when it cannot", () => {
+  it.skipIf(!canSymlinkFile)("links the person's own login into a home that uses it, and says when it cannot", () => {
     write(join(shared, "auth.json"), "person's sign-in");
     write(join(shared, "models_cache.json"), "person's models");
     write(join(shared, "history.jsonl"));
@@ -140,7 +155,7 @@ describe("linkSharedCodexHome", () => {
     expect(linkSharedCodexHome(signedOut, join(root, "fresh", "codex"), "person")).toBe(true);
   });
 
-  it("keeps the plan's own sign-in real and removes a link that stands in its place", () => {
+  it.skipIf(!canSymlinkFile)("keeps the plan's own sign-in real and removes a link that stands in its place", () => {
     write(join(shared, "auth.json"), "person's sign-in");
     write(join(shared, "models_cache.json"), "person's models");
     write(join(plan, "auth.json"), "plan sign-in");
@@ -156,7 +171,7 @@ describe("linkSharedCodexHome", () => {
     expect(readFileSync(join(shared, "models_cache.json"), "utf8")).toBe("person's models");
   });
 
-  it("keeps what earlier plan turns made, and lets only folders Codex rebuilds itself give way", () => {
+  it.skipIf(!canSymlinkFile)("keeps what earlier plan turns made, and lets only folders Codex rebuilds itself give way", () => {
     write(join(shared, "history.jsonl"), "person");
     write(join(shared, "skills", "review", "SKILL.md"));
     write(join(plan, "sessions", "2026", "11", "rollout-plan.jsonl"), "plan session");
@@ -191,7 +206,7 @@ describe("linkSharedCodexHome", () => {
     expect(console.error).toHaveBeenCalledTimes(1);
   });
 
-  it("changes nothing on a second run, and repoints a link the person's home moved away from", () => {
+  it.skipIf(!canSymlinkFile)("changes nothing on a second run, and repoints a link the person's home moved away from", () => {
     write(join(shared, "config.toml"));
     write(join(shared, "skills", "review", "SKILL.md"));
     linkSharedCodexHome(shared, plan);
@@ -228,7 +243,7 @@ describe("keepChatsOutOfCodexHistory", () => {
     return env;
   };
 
-  it("runs a turn on the person's own login in GrabBots's Codex home, with their login and setup linked in", () => {
+  it.skipIf(!canSymlinkFile)("runs a turn on the person's own login in GrabBots's Codex home, with their login and setup linked in", () => {
     write(join(shared, "auth.json"), "person's sign-in");
     write(join(shared, "config.toml"), 'model = "gpt-5"\n');
     expect(turnEnv()).toMatchObject({ CODEX_HOME: mausHome("codex"), CODEX_SQLITE_HOME: mausHome("codex") });
@@ -237,7 +252,7 @@ describe("keepChatsOutOfCodexHistory", () => {
     expect(turnEnv({ CODEX_HOME: shared, CODEX_SQLITE_HOME: join(root, "elsewhere") }).CODEX_SQLITE_HOME).toBe(mausHome("codex"));
   });
 
-  it("keeps the person's AGENTS.md out of GrabBots's Codex home for a turn on their own login", () => {
+  it.skipIf(!canSymlinkFile)("keeps the person's AGENTS.md out of GrabBots's Codex home for a turn on their own login", () => {
     write(join(shared, "auth.json"), "person's sign-in");
     write(join(shared, "AGENTS.md"), "person's instructions");
     write(join(shared, "config.toml"));
@@ -248,7 +263,7 @@ describe("keepChatsOutOfCodexHistory", () => {
     expect(linksTo(join(mausHome("codex"), "config.toml"), join(shared, "config.toml"))).toBe(true);
   });
 
-  it("keeps the person's home when the login may be in the keyring, cannot be linked, or the home is GrabBots's already", () => {
+  it.skipIf(!canSymlinkFile)("keeps the person's home when the login may be in the keyring, cannot be linked, or the home is GrabBots's already", () => {
     write(join(shared, "auth.json"), "person's sign-in");
     write(join(shared, "config.toml"), 'cli_auth_credentials_store = "keyring"\n');
     expect(turnEnv().CODEX_HOME).toBeUndefined();
@@ -268,7 +283,7 @@ describe("keepChatsOutOfCodexHistory", () => {
     expect(turnEnv().CODEX_HOME).toBeUndefined();
   });
 
-  it("keeps the person's home when it has no login file or a system-wide setting may put the login in the keyring", () => {
+  it.skipIf(!canSymlinkFile)("keeps the person's home when it has no login file or a system-wide setting may put the login in the keyring", () => {
     write(join(shared, "config.toml"), 'model = "gpt-5"\n');
     expect(turnEnv().CODEX_HOME).toBeUndefined();
     expect(existsSync(mausHome("codex"))).toBe(false);

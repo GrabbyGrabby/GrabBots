@@ -8,7 +8,7 @@ import { activeLocale, t } from "@/lib/i18n";
 import type { LocaleKey } from "@/locales";
 import { serverFetch } from "@/lib/relay-server";
 import type { GrabBotsWorkspaceFilesPayload, WorkspaceFileEntry, WorkspaceFolderSummary, WorkspaceRootKey } from "@/features/grabbots";
-import { useStore } from "@/state/store";
+import { useStoreDispatch, useStoreSelector } from "@/state/store-select";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { useCaptionChrome } from "./DesktopCapabilities";
 import { Switch } from "./SettingsPrimitives";
@@ -91,7 +91,7 @@ function isAbortError(cause: unknown): boolean {
 }
 
 function HostWorkspaceFiles() {
-  const { state } = useStore();
+  const botCount = useStoreSelector((s) => s.bots.length);
   const [payload, setPayload] = useState<GrabBotsWorkspaceFilesPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -159,7 +159,7 @@ function HostWorkspaceFiles() {
           <p className="mt-0.5 text-[12px] text-ink-secondary">
             {payload
               ? `${payload.activeBotIds.length} active squad bot${payload.activeBotIds.length === 1 ? "" : "s"} on this host. ${t("files.unavailable")}`
-              : `${state.bots.length} active squad workspace${state.bots.length === 1 ? "" : "s"} on this host. ${t("files.unavailable")}`}
+              : `${botCount} active squad workspace${botCount === 1 ? "" : "s"} on this host. ${t("files.unavailable")}`}
           </p>
         </div>
         <button
@@ -304,7 +304,8 @@ function HostWorkspaceFiles() {
 }
 
 function Unavailable() {
-  const { state, dispatch } = useStore();
+  const botCount = useStoreSelector((s) => s.bots.length);
+  const dispatch = useStoreDispatch();
   return (
     <div className="relative overflow-hidden rounded-[26px] border border-hairline/40 bg-card p-6 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
@@ -313,7 +314,7 @@ function Unavailable() {
       <div className="rounded-[20px] border border-hairline/40 bg-panel/80 p-5 backdrop-blur-md">
         <p className="text-[14px] leading-relaxed text-ink">{t("files.unavailable")}</p>
         <p className="mt-1.5 text-[12px] text-ink-secondary">
-          {state.bots.length} active squad workspace{state.bots.length === 1 ? "" : "s"} managed locally on this host.
+          {botCount} active squad workspace{botCount === 1 ? "" : "s"} managed locally on this host.
         </p>
         <button type="button" className="ui-button ui-button-pill mt-4" onClick={() => dispatch(SETTINGS)}>
           {t("files.openSettings")}
@@ -324,12 +325,12 @@ function Unavailable() {
 }
 
 function FilesPage({ bridge }: { bridge: CloudFilesBridge }) {
-  const { state: app, dispatch } = useStore();
+  const suggest = useStoreSelector((s) => s.filesSuggest);
+  const dispatch = useStoreDispatch();
   const [state, setState] = useCloudFiles(bridge);
   const [ask, setAsk] = useState<Ask | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
-  const suggest = app.filesSuggest;
   const ready = state !== null && state.phase !== "unavailable";
   useEffect(() => {
     if (!ready || !suggest) return;

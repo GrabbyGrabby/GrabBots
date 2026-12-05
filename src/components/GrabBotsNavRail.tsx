@@ -2,7 +2,7 @@ import { Cpu, FolderOpen, Home, MessageSquare, Puzzle, Settings, Zap } from "luc
 
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import { useStore } from "@/state/store";
+import { sameFields, useStoreDispatch, useStoreSelector } from "@/state/store-select";
 import { BotAvatar } from "./Avatar";
 
 interface RailItem {
@@ -15,7 +15,18 @@ interface RailItem {
 
 /** Outer navigation strip framing the rounded GrabBots app surface. */
 export function GrabBotsNavRail() {
-  const { state, dispatch } = useStore();
+  const dispatch = useStoreDispatch();
+  const state = useStoreSelector(
+    (s) => ({
+      bots: s.bots,
+      selectedId: s.selectedId,
+      activeView: s.activeView,
+      pluginsOpen: s.pluginsOpen,
+      appSettingsOpen: s.appSettingsOpen,
+      appSettingsSection: s.appSettingsSection,
+    }),
+    sameFields,
+  );
   const activeBot = state.bots.find((b) => b.id === state.selectedId) ?? state.bots[0];
   const onOverview = state.activeView === "overview" && !state.pluginsOpen && !state.appSettingsOpen;
   const onChat = state.activeView === "chat" && !state.pluginsOpen && !state.appSettingsOpen;
