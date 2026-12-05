@@ -445,6 +445,21 @@ describe("Apps pop-up", () => {
     expect(page.location.replace).not.toHaveBeenCalled();
   });
 
+  it("connects immediately on first Connect without showing an empty account-label box", async () => {
+    fixture.overrides.set(STATUS, {});
+    vi.mocked(api).mockClear();
+    vi.mocked(api).mockResolvedValueOnce({ url: "https://auth.example.test/first" });
+    const page = { opener: {}, closed: false, location: { replace: vi.fn() }, close: vi.fn() };
+    vi.stubGlobal("window", { open: () => page });
+    const { nodes: tree } = render();
+    const tile = tree.find((node) => node.props["data-app-tile"] === "gmail")!;
+    expect(nodes(tile).some((node) => node.type === "form")).toBe(false);
+    nodes(tile).find((node) => node.type === "button")!.props.onClick!();
+    expect(api).toHaveBeenCalledWith("/api/connectors/gmail/authorize", { method: "POST" });
+    await Promise.resolve();
+    expect(page.location.replace).toHaveBeenCalledWith("https://auth.example.test/first");
+  });
+
   it("focuses and wraps through visible controls in a narrow window", () => {
     let active: Control;
     const focusElement = (element: Control) => { active = element; };

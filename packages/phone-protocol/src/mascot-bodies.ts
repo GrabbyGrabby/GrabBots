@@ -137,8 +137,8 @@ export const MASCOT_BODIES: Record<MascotBodyId, MascotBody> = {
     id: "bull",
     name: "Bull",
     fit: "translate(0 0) scale(1)",
-    body: "<path fill=\"{{GRADIENT}}\" d=\"M40 28L60 28C70 28 76 36 76 48L76 62C76 74 66 84 50 84C34 84 24 74 24 62L24 48C24 36 30 28 40 28Z\"/>",
-    clip: "<path d=\"M40 28L60 28C70 28 76 36 76 48L76 62C76 74 66 84 50 84C34 84 24 74 24 62L24 48C24 36 30 28 40 28Z\"/>",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M40 28C40 28 60 28 60 28C70 28 76 36 76 48C76 48 76 62 76 62C76 74 66 84 50 84C34 84 24 74 24 62C24 62 24 48 24 48C24 36 30 28 40 28Z\"/>",
+    clip: "<path d=\"M40 28C40 28 60 28 60 28C70 28 76 36 76 48C76 48 76 62 76 62C76 74 66 84 50 84C34 84 24 74 24 62C24 62 24 48 24 48C24 36 30 28 40 28Z\"/>",
     anchor: { x: 50, y: 52, scale: 1.15 },
   },
   bunny: {
@@ -153,8 +153,8 @@ export const MASCOT_BODIES: Record<MascotBodyId, MascotBody> = {
     id: "cow",
     name: "Cow",
     fit: "translate(0 0) scale(1)",
-    body: "<path fill=\"{{GRADIENT}}\" d=\"M40 28L60 28C70 28 76 36 76 48L76 62C76 74 66 84 50 84C34 84 24 74 24 62L24 48C24 36 30 28 40 28Z\"/>",
-    clip: "<path d=\"M40 28L60 28C70 28 76 36 76 48L76 62C76 74 66 84 50 84C34 84 24 74 24 62L24 48C24 36 30 28 40 28Z\"/>",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M40 28C40 28 60 28 60 28C70 28 76 36 76 48C76 48 76 62 76 62C76 74 66 84 50 84C34 84 24 74 24 62C24 62 24 48 24 48C24 36 30 28 40 28Z\"/>",
+    clip: "<path d=\"M40 28C40 28 60 28 60 28C70 28 76 36 76 48C76 48 76 62 76 62C76 74 66 84 50 84C34 84 24 74 24 62C24 62 24 48 24 48C24 36 30 28 40 28Z\"/>",
     anchor: { x: 50, y: 50, scale: 1.15 },
   },
   controller: {

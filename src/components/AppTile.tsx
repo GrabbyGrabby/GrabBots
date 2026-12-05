@@ -147,8 +147,10 @@ export function AppTileView({ card, serviceStatus, pendingUrl, aliasDraft, busy,
               }
             } else if (reconnect) {
               actions.connect(card.slug, reconnect.alias, reconnect);
-            } else {
+            } else if (accounts.length > 0) {
               actions.toggleAlias(card.slug);
+            } else {
+              actions.connect(card.slug);
             }
           }}
           className="inline-flex h-7 min-w-[64px] shrink-0 items-center justify-center gap-2 rounded-full bg-control/80 px-3 text-[13px] font-medium leading-5 text-ink transition-colors hover:bg-raised-hover disabled:opacity-40"
@@ -262,7 +264,7 @@ export function AppTileView({ card, serviceStatus, pendingUrl, aliasDraft, busy,
         })()}
         {addingAccount && (
           <form
-            className="mt-2 flex items-center gap-2"
+            className="mt-2 flex flex-col gap-1.5"
             onSubmit={(event) => {
               event.preventDefault();
               const alias = (aliasDraft ?? "").trim();
@@ -273,24 +275,35 @@ export function AppTileView({ card, serviceStatus, pendingUrl, aliasDraft, busy,
               actions.connect(card.slug, alias);
             }}
           >
-            <input
-              autoFocus
-              value={aliasDraft ?? ""}
-              maxLength={64}
-              onChange={(event) => actions.setAliasDraft(event.target.value)}
-              placeholder={t("connectors.aliasPlaceholder")}
-              aria-label={accounts.length > 0
-                ? t("connectors.aliasAriaAnother", { service: card.label })
-                : t("connectors.aliasAriaNew", { service: card.label })}
-              className="h-8 min-w-0 flex-1 rounded-full bg-inset px-3 text-[13px] text-ink placeholder:text-ink-secondary focus:outline-none focus:ring-1 focus:ring-accent"
-            />
-            <button
-              type="submit"
-              disabled={busy || !(aliasDraft ?? "").trim()}
-              className="inline-flex h-7 shrink-0 items-center rounded-full bg-accent px-3 text-[13px] font-medium leading-5 text-accent-ink disabled:opacity-40"
-            >
-              {t("connectors.action.continue")}
-            </button>
+            <p className="text-[12px] text-ink-secondary">{t("connectors.aliasRequired")}</p>
+            <div className="flex items-center gap-2">
+              <input
+                autoFocus
+                value={aliasDraft ?? ""}
+                maxLength={64}
+                onChange={(event) => actions.setAliasDraft(event.target.value)}
+                placeholder={t("connectors.aliasPlaceholder")}
+                aria-label={accounts.length > 0
+                  ? t("connectors.aliasAriaAnother", { service: card.label })
+                  : t("connectors.aliasAriaNew", { service: card.label })}
+                className="h-8 min-w-0 flex-1 rounded-full bg-inset px-3 text-[13px] text-ink placeholder:text-ink-secondary focus:outline-none focus:ring-1 focus:ring-accent"
+              />
+              <button
+                type="submit"
+                disabled={busy || !(aliasDraft ?? "").trim()}
+                className="inline-flex h-7 shrink-0 items-center rounded-full bg-accent px-3 text-[13px] font-medium leading-5 text-accent-ink disabled:opacity-40"
+              >
+                {t("connectors.action.continue")}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => actions.toggleAlias(card.slug)}
+                className="inline-flex h-7 shrink-0 items-center rounded-full px-2.5 text-[12px] font-medium leading-5 text-ink-secondary transition-colors hover:bg-raised-hover hover:text-ink disabled:opacity-40"
+              >
+                {t("connectedWorkspaces.cancel")}
+              </button>
+            </div>
           </form>
         )}
       </div>

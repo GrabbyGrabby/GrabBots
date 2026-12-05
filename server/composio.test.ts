@@ -1592,3 +1592,14 @@ describe("toolkitCategories", () => {
     expect(toolkitCategories(["a", "b", "c", "d", "e"])).toHaveLength(4);
   });
 });
+
+describe("responseError", () => {
+  it("never leaks raw HTML error pages into user-facing messages", async () => {
+    const { responseError } = await import("./composio-project.ts");
+    const htmlRes = new Response('<!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie"><body>Cloudflare 502</body></html>', {
+      status: 502,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+    await expect(responseError(htmlRes, "Composio authorization: HTTP 502")).resolves.toBe("Composio authorization: HTTP 502");
+  });
+});

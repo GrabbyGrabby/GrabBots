@@ -10,6 +10,7 @@ import {
   canonicalToolkitSlug,
   forgetProjectAuthConfigs,
   listConnectedAccounts,
+  parseJsonResponse,
   projectAuthConfigs,
   projectHeaders,
   responseError,
@@ -108,7 +109,7 @@ async function getProjectSession(apiKey: string, sessionId: string): Promise<Ses
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(await responseError(res, `Composio session: HTTP ${res.status}`));
-  return parseSessionResponse(sessionResponseSchema.parse(await res.json()));
+  return parseSessionResponse(sessionResponseSchema.parse(await parseJsonResponse(res, `Composio session: invalid JSON (HTTP ${res.status})`)));
 }
 
 function sessionCoversAuthConfigs(session: SessionResponse, wanted: AuthConfigMap): boolean {
@@ -156,7 +157,7 @@ async function createProjectSession(apiKey: string, userId: string, authConfigs:
     res = await post(named);
   }
   if (!res.ok) throw new Error(await responseError(res, `Composio rejected this key (HTTP ${res.status})`));
-  const session = parseSessionResponse(sessionResponseSchema.parse(await res.json()));
+  const session = parseSessionResponse(sessionResponseSchema.parse(await parseJsonResponse(res, `Composio session: invalid JSON (HTTP ${res.status})`)));
   authConfigUpgradeAttempted.add(authConfigsKey(session.session_id, authConfigs));
   return session.session_id;
 }

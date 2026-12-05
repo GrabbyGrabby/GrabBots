@@ -14,6 +14,7 @@ import {
   listConnectedAccounts,
   MAX_CONNECTED_ACCOUNT_PAGES,
   noAuthConfigReason,
+  parseJsonResponse,
   projectHeaders,
   refusedAuthConfigReason,
   responseError,
@@ -39,7 +40,7 @@ export { applyManagedBrokerMessage, brokerAccess, setManagedBrokerAccess, type B
 export { prepareProjectSession, trustedSessionMcpUrl } from "./composio-session.ts";
 import { catalogFor, type CatalogPagination, type ToolkitCard } from "./composio-catalog.ts";
 import { forgetInventory, inventoryDiffers, sharedInventory } from "./composio-inventory-cache.ts";
-export { onCatalogChange, rememberCatalogIn, toolkitCategories, type CatalogPagination, type CatalogStopReason, type ToolkitCard } from "./composio-catalog.ts";
+export { announceChange as announceCatalogChange, onCatalogChange, rememberCatalogIn, toolkitCategories, type CatalogPagination, type CatalogStopReason, type ToolkitCard } from "./composio-catalog.ts";
 
 function toolkitBase() {
   return (process.env.OMB_COMPOSIO_TOOLKITS_API ?? `${DEFAULT_BACKEND_ORIGIN}/api/v3`).replace(/\/$/, "");
@@ -334,7 +335,7 @@ async function listSessionToolkits(
       { headers: projectHeaders(apiKey), signal: AbortSignal.timeout(15_000) },
     );
     if (!response.ok) throw new Error(await responseError(response, `Composio toolkits: HTTP ${response.status}`));
-    const raw: unknown = await response.json();
+    const raw: unknown = await parseJsonResponse(response, `Composio toolkits: invalid JSON (HTTP ${response.status})`);
     const body = toolkitPageSchema.parse(raw);
     items.push(...(body.items ?? []));
     complete &&= toolkitInventoryPageSchema.safeParse(raw).success;
@@ -427,7 +428,7 @@ export async function connectedServicesInventory(cfg: AppConfig, as?: BrokerAcce
   if (!apiKey) {
     const response = await brokerRequest("/v1/connectors/connected", undefined, as);
     if (!response.ok) await throwBrokerError(response, `Connected apps: HTTP ${response.status}`);
-    const body = connectorServicesResponseSchema.required({ services: true }).parse(await response.json());
+    const body = connectorServicesResponseSchema.required({ services: true }).parse(await parseJsonResponse(response, `Connected apps: invalid JSON (HTTP ${response.status})`));
     const services = canonicalServiceRecord(body.services);
     return {
       services: Object.fromEntries(
@@ -709,7 +710,7 @@ async function readConnectionStatus(cfg: AppConfig, slugs: string[]) {
   if (!apiKey) {
     const response = await brokerRequest(`/v1/connectors?${new URLSearchParams({ services: canonicalSlugs.join(",") })}`);
     if (!response.ok) await throwBrokerError(response, `Connected apps: HTTP ${response.status}`);
-    const body = connectorServicesResponseSchema.parse(await response.json());
+    const body = connectorServicesResponseSchema.parse(await parseJsonResponse(response, `Connected apps: invalid JSON (HTTP ${response.status})`));
     return requestedServiceRecord(body.services ?? {}, slugs);
   }
   const session = await ensureProjectSession(cfg);
@@ -727,7 +728,7 @@ async function readConnectionStatus(cfg: AppConfig, slugs: string[]) {
       : Promise.resolve([]),
   ]);
   if (!res.ok) throw new Error(await responseError(res, `Composio toolkits: HTTP ${res.status}`));
-  const body = toolkitPageSchema.parse(await res.json());
+  const body = toolkitPageSchema.parse(await parseJsonResponse(res, `Composio toolkits: invalid JSON (HTTP ${res.status})`));
   const bySlug = new Map(
     (body.items ?? []).flatMap((item) => item.slug ? [[canonicalToolkitSlug(item.slug), item] as const] : []),
   );
@@ -762,7 +763,7 @@ export async function removeService(cfg: AppConfig, slug: string, as?: BrokerAcc
     const response = await brokerRequest(`/v1/connectors/${encodeURIComponent(toolkit)}`, { method: "DELETE" }, as);
     connectionsChanged(cfg, as);
     if (!response.ok) await throwBrokerError(response, `Connected apps: HTTP ${response.status}`);
-    return removalResponseSchema.parse(await response.json());
+    return removalResponseSchema.parse(await parseJsonResponse(response, `Connected apps: invalid JSON (HTTP ${response.status})`));
   }
   const session = await ensureProjectSession(cfg);
   const params = new URLSearchParams({ limit: "50", toolkits: toolkit });
@@ -771,7 +772,7 @@ export async function removeService(cfg: AppConfig, slug: string, as?: BrokerAcc
     { headers: projectHeaders(apiKey), signal: AbortSignal.timeout(15_000) },
   );
   if (!list.ok) throw new Error(await responseError(list, `Composio toolkits: HTTP ${list.status}`));
-  const body = toolkitPageSchema.parse(await list.json());
+  const body = toolkitPageSchema.parse(await parseJsonResponse(list, `Composio toolkits: invalid JSON (HTTP ${list.status})`));
   const id = body.items?.find((item) => item.slug && canonicalToolkitSlug(item.slug) === toolkit)?.connected_account?.id;
   if (!id) return { removed: 0 };
   connectionsChanged(cfg);
@@ -791,7 +792,7 @@ export async function removeAccount(cfg: AppConfig, slug: string, accountId: str
     );
     connectionsChanged(cfg);
     if (!response.ok) await throwBrokerError(response, `Connected apps: HTTP ${response.status}`);
-    return removalResponseSchema.parse(await response.json());
+    return removalResponseSchema.parse(await parseJsonResponse(response, `Connected apps: invalid JSON (HTTP ${response.status})`));
   }
   const session = await ensureProjectSession(cfg);
   const userId = session.config?.user_id ?? cfg.composio?.userId;
@@ -846,7 +847,7 @@ export async function authorizeService(cfg: AppConfig, slug: string, requestedAl
       throw inputError(managedCustomAuthReason(toolkit), 409);
     }
     if (!response.ok) await throwBrokerError(response, `Connected apps: HTTP ${response.status}`);
-    const body = authUrlResponseSchema.parse(await response.json());
+    const body = authUrlResponseSchema.parse(await parseJsonResponse(response, `Connected apps: invalid JSON (HTTP ${response.status})`));
     return { url: trustedAuthUrl(body.url, toolkit) };
   }
   const { session } = await sessionForToolkit(cfg, toolkit);
@@ -871,20 +872,27 @@ export async function authorizeService(cfg: AppConfig, slug: string, requestedAl
   let res = await link(session.session_id);
   if (!res.ok) {
     const message = await responseError(res, `Composio authorization: HTTP ${res.status}`);
-    if (!NEEDS_AUTH_CONFIG.test(message)) throw new Error(message);
-    const fresh = await sessionForToolkit(cfg, toolkit, { fresh: true });
-    if (!fresh.choice) {
-      if (fresh.readError) throw new Error(`Composio auth configs: ${fresh.readError}`);
-      throw inputError(noAuthConfigReason(toolkit));
-    }
-    res = await link(fresh.session.session_id);
-    if (!res.ok) {
-      const again = await responseError(res, `Composio authorization: HTTP ${res.status}`);
-      if (!NEEDS_AUTH_CONFIG.test(again)) throw new Error(again);
-      throw inputError(refusedAuthConfigReason(toolkit, authConfigRefusal(fresh.choice.id) ?? again));
+    if (res.status === 404 || res.status === 410) {
+      if (cfg.composio) delete cfg.composio.sessionId;
+      const rebuilt = await sessionForToolkit(cfg, toolkit, { fresh: true });
+      res = await link(rebuilt.session.session_id);
+      if (!res.ok) throw new Error(await responseError(res, `Composio authorization: HTTP ${res.status}`));
+    } else {
+      if (!NEEDS_AUTH_CONFIG.test(message)) throw new Error(message);
+      const fresh = await sessionForToolkit(cfg, toolkit, { fresh: true });
+      if (!fresh.choice) {
+        if (fresh.readError) throw new Error(`Composio auth configs: ${fresh.readError}`);
+        throw inputError(noAuthConfigReason(toolkit));
+      }
+      res = await link(fresh.session.session_id);
+      if (!res.ok) {
+        const again = await responseError(res, `Composio authorization: HTTP ${res.status}`);
+        if (!NEEDS_AUTH_CONFIG.test(again)) throw new Error(again);
+        throw inputError(refusedAuthConfigReason(toolkit, authConfigRefusal(fresh.choice.id) ?? again));
+      }
     }
   }
-  const body = linkResponseSchema.parse(await res.json());
+  const body = linkResponseSchema.parse(await parseJsonResponse(res, `Composio authorization: invalid JSON (HTTP ${res.status})`));
   return { url: trustedAuthUrl(body.redirect_url, toolkit) };
 }
 
