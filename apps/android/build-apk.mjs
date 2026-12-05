@@ -154,6 +154,19 @@ async function main() {
     }
   }
 
+  // GitHub-hosted runners share IPs that Maven Central rate-limits (HTTP 429); prefer Google's official Maven Central mirror.
+  const rootGradlePath = path.join(capacitorProjectDir, "build.gradle");
+  if (existsSync(rootGradlePath)) {
+    let rootGradle = readFileSync(rootGradlePath, "utf8");
+    if (!rootGradle.includes("maven-central.storage-download.googleapis.com") && rootGradle.includes("mavenCentral()")) {
+      rootGradle = rootGradle.replaceAll(
+        "mavenCentral()",
+        'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }\n        mavenCentral()',
+      );
+      writeFileSync(rootGradlePath, rootGradle, "utf8");
+    }
+  }
+
   const manifestPath = path.join(capacitorProjectDir, "app", "src", "main", "AndroidManifest.xml");
   if (existsSync(manifestPath)) {
     let manifest = readFileSync(manifestPath, "utf8");
