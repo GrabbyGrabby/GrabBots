@@ -200,7 +200,9 @@ async function main() {
       }
       if (entry.startsWith("drawable")) {
         const splashTarget = path.join(dir, "splash.png");
-        if (existsSync(splashTarget)) copyFileSync(iconSource, splashTarget);
+        const isLand = entry.includes("land");
+        const splashSource = path.join(repoRoot, "build", isLand ? "android-splash-land.png" : "android-splash.png");
+        if (existsSync(splashTarget) && existsSync(splashSource)) copyFileSync(splashSource, splashTarget);
       }
     }
   }

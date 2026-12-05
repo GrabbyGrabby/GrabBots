@@ -320,7 +320,7 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
       }}
       className="flex min-h-screen w-full flex-col overflow-y-auto overflow-x-hidden bg-[#F0E7D5] text-[#141413]"
     >
-      <main className="relative flex flex-1 flex-col items-center justify-center px-5 py-8 sm:px-6 sm:py-12">
+      <main className="relative flex flex-1 flex-col items-center justify-start px-5 py-8 sm:justify-center sm:px-6 sm:py-12">
         <div className="absolute left-3 top-12 max-w-[280px]"><DesktopWorkspaceSwitcher /></div>
 
         {isCapacitorLocal && (
@@ -348,7 +348,7 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
             }}
           >
             <div className="relative z-10 flex flex-col items-center gap-3 text-center">
-              <div className="flex size-16 items-center justify-center rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/25 shadow-sm">
+              <div className="flex size-16 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25 shadow-sm">
                 <EyeTracker size={44} shape="Cube" eyes="Slant" follow={70} bounce={35} />
               </div>
               {opening ? (
