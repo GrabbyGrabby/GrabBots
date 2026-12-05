@@ -27,13 +27,30 @@ export function projectHeaders(apiKey: string, json = false) {
   return headers;
 }
 
+function looksLikeHtml(res: Response, raw: string): boolean {
+  const ct = res.headers.get("content-type")?.toLowerCase() ?? "";
+  return ct.includes("text/html") || /^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)/i.test(raw);
+}
+
 export async function responseError(res: Response, fallback: string) {
   const raw = await res.text().catch(() => "");
+  if (!raw.trim()) return fallback;
+  if (looksLikeHtml(res, raw)) return fallback;
   try {
     const body = JSON.parse(raw);
     return String(body?.message ?? body?.error?.message ?? body?.error ?? fallback);
   } catch {
     return raw.trim().slice(0, 300) || fallback;
+  }
+}
+
+export async function parseJsonResponse(res: Response, fallback: string): Promise<unknown> {
+  const raw = await res.text().catch(() => "");
+  if (!raw.trim() || looksLikeHtml(res, raw)) throw new Error(fallback);
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new Error(fallback);
   }
 }
 
@@ -121,7 +138,7 @@ async function readListing(apiKey: string): Promise<AuthConfigListing> {
       signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) throw new Error(await responseError(res, `HTTP ${res.status}`));
-    const body = authConfigsPageSchema.parse(await res.json());
+    const body = authConfigsPageSchema.parse(await parseJsonResponse(res, `Composio auth configs: invalid JSON (HTTP ${res.status})`));
     for (const item of body.items ?? []) {
       const slug = item.toolkit?.slug ? canonicalToolkitSlug(item.toolkit.slug) : "";
       if (!slug || !item.id || !usableConfig(item)) continue;
@@ -264,7 +281,7 @@ async function checkAuthConfigPick(apiKey: string, toolkit: string, id: string):
     throw inputError(`Composio has no auth config ${id} in the project GrabBots uses. Copy the id from Auth Configs in that Composio project.`);
   }
   if (!res.ok) throw new Error(await responseError(res, `Composio auth config: HTTP ${res.status}`));
-  const item = authConfigItemSchema.parse(await res.json());
+  const item = authConfigItemSchema.parse(await parseJsonResponse(res, `Composio auth config: invalid JSON (HTTP ${res.status})`));
   const owner = item.toolkit?.slug ? canonicalToolkitSlug(item.toolkit.slug) : toolkit;
   if (owner !== toolkit) throw inputError(`Auth config ${id} is for ${owner}, not ${toolkit}.`);
   if (item.is_composio_managed === true) {
@@ -327,7 +344,7 @@ export async function listConnectedAccounts(
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) throw new Error(await responseError(response, `Composio accounts: HTTP ${response.status}`));
-    const body = connectedAccountsPageSchema.parse(await response.json());
+    const body = connectedAccountsPageSchema.parse(await parseJsonResponse(response, `Composio accounts: invalid JSON (HTTP ${response.status})`));
     accounts.push(...body.items);
     if (stop?.(body.items)) return accounts;
     const next = body.next_cursor || undefined;
@@ -344,6 +361,7 @@ export async function deleteConnectedAccount(apiKey: string, id: string) {
     `${apiBase()}/connected_accounts/${encodeURIComponent(id)}?revoke_on_delete=true`,
     { method: "DELETE", headers: projectHeaders(apiKey), signal: AbortSignal.timeout(30_000) },
   );
+  if (removed.status === 404 || removed.status === 410) return;
   if (!removed.ok) throw new Error(await responseError(removed, `Composio disconnect: HTTP ${removed.status}`));
 }
 

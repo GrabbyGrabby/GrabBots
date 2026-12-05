@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
 import { ArrowRight, FolderOpen } from "lucide-react";
 
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
@@ -61,21 +60,13 @@ export function GrabBotsOverviewPage({ onOpenChat, onOpenFiles }: GrabBotsOvervi
           ) : (
             /* Web nav */
             <>
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <button type="button" className="ui-button ui-button-sm">
-                    Sign in
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button type="button" className="ui-button ui-button-sm ui-button-primary">
-                    Get started
-                  </button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
+              <button
+                type="button"
+                onClick={jumpToDownloads}
+                className="ui-button ui-button-sm ui-button-primary"
+              >
+                Download GrabBots
+              </button>
             </>
           )}
         </nav>

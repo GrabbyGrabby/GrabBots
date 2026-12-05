@@ -86,7 +86,6 @@ export function connectorSetupNotice(state: {
   setup: ConnectorSetup | undefined;
   remoteClient: boolean;
 }): { key: LocaleKey; tone: "info" | "warning" } | null {
-  if (!window.ogb) return null;
   if (state.configured || state.stale) return null;
   if (state.setup === "needs-setup") {
     return { key: state.remoteClient ? "connectors.setupNeededRemote" : "connectors.setupNeeded", tone: "info" };
@@ -195,8 +194,9 @@ export function PluginsPanel() {
     const requestGenerations = new Map(statusGenerations.current);
     setRefreshing(true);
     return preloadConnectedApps(force)
-      .then(({ services, authoritative, refused }) => {
+      .then(({ services, authoritative, staleReason: reason, refused }) => {
         setStale(!authoritative);
+        setStaleReason(authoritative ? undefined : reason);
         if (refused) setError({ key: "connectors.adminOnly" });
         setStatus((current) => mergeCompleteConnectorStatus(
           current,
@@ -234,11 +234,6 @@ export function PluginsPanel() {
     polls.current.clear();
   }, []);
   const appGrants = useAppGrants({ status, emailConnected, inventoryReady: inventoryPhase === "ready" && !stale });
-
-  useEffect(() => {
-    if (inventoryPhase !== "ready") return;
-    rememberConnectorStatus(status, !stale);
-  }, [inventoryPhase, stale, status]);
 
   useEffect(() => {
     let alive = true;
@@ -311,6 +306,13 @@ export function PluginsPanel() {
 
   const { suggestions, picking, pick } = useSuggestedApps(cards !== null && configured && inventoryPhase === "ready", `${cardsRefresh}:${Object.keys(status).filter((slug) => status[slug]?.connected).sort().join()}`);
   const [disconnecting, setDisconnecting] = useState<{ slug: string; label: string; account: ConnectorAccount } | null>(null); disconnectingRef.current = disconnecting;
+  const [staleReason, setStaleReason] = useState<"credentialStore" | "inventory" | undefined>(
+    () => connectorStatusMemory()?.staleReason,
+  );
+  useEffect(() => {
+    if (inventoryPhase !== "ready") return;
+    rememberConnectorStatus(status, !stale, staleReason);
+  }, [inventoryPhase, stale, staleReason, status]);
 
   const openConnectUrl = async (url: string) => {
     if (opening.current) return;
@@ -608,8 +610,24 @@ export function PluginsPanel() {
             <div className="mb-3 flex items-start gap-2 rounded-xl bg-warning/10 px-3 py-2 text-[13px] text-warning">
               <TriangleAlert size={14} className="mt-px shrink-0" />
               <span>
-                {t("connectors.stale")}
-                <SavedKeysReset />
+                {staleReason === "inventory" ? (
+                  <>
+                    Showing cached connections — live status could not be verified from Composio right now.
+                    <button
+                      type="button"
+                      disabled={refreshing}
+                      onClick={() => { setCardsRefresh((value) => value + 1); void loadConnectionInventory(true); }}
+                      className="ms-2 font-medium underline underline-offset-2 hover:opacity-80 disabled:opacity-60"
+                    >
+                      {t("connectors.action.retry")}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {t("connectors.stale")}
+                    <SavedKeysReset />
+                  </>
+                )}
               </span>
             </div>
           ) : (

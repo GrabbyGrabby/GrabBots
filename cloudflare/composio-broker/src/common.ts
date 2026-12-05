@@ -119,14 +119,30 @@ const upstreamErrorSchema = z.object({
   ]).optional(),
 });
 
+function looksLikeHtml(response: Response, raw: string): boolean {
+  const ct = response.headers.get("content-type")?.toLowerCase() ?? "";
+  return ct.includes("text/html") || /^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)/i.test(raw);
+}
+
 export async function upstreamError(response: Response, fallback: string) {
   const text = await response.text().catch(() => "");
+  if (!text.trim() || looksLikeHtml(response, text)) return fallback;
   try {
     const body = upstreamErrorSchema.parse(JSON.parse(text));
     const nested = body.error instanceof Object ? body.error.message ?? body.error.error : body.error;
     return String(body.message ?? nested ?? fallback).slice(0, 240);
   } catch {
     return text.trim().slice(0, 240) || fallback;
+  }
+}
+
+export async function safeJson(response: Response, fallback: string): Promise<unknown> {
+  const text = await response.text().catch(() => "");
+  if (!text.trim() || looksLikeHtml(response, text)) throw new Error(fallback);
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(fallback);
   }
 }
 
@@ -171,7 +187,7 @@ export async function listConnectedAccounts(env: Env, userId: string, slugs: str
     if (cursor) params.set("cursor", cursor);
     const response = await composioRequest(env, `/connected_accounts?${params}`);
     if (!response.ok) throw new Error(await upstreamError(response, `Account lookup failed (${response.status})`));
-    const body = connectedAccountsPageSchema.parse(await response.json());
+    const body = connectedAccountsPageSchema.parse(await safeJson(response, `Account lookup failed (${response.status})`));
     accounts.push(...body.items);
     const next = body.next_cursor || undefined;
     if (!next || seenCursors.has(next)) return accounts;

@@ -11,6 +11,7 @@ import {
   JSON_HEADERS,
   listConnectedAccounts,
   readBoundedBody,
+  safeJson,
   sha256,
   upstreamError,
   type ConnectedAccountResponse,
@@ -177,7 +178,7 @@ async function getSession(env: Env, sessionId: string) {
   const response = await composioRequest(env, `/tool_router/session/${encodeURIComponent(sessionId)}`);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(await upstreamError(response, `Session lookup failed (${response.status})`));
-  return parseSession(sessionWireSchema.parse(await response.json()));
+  return parseSession(sessionWireSchema.parse(await safeJson(response, `Session lookup failed (${response.status})`)));
 }
 
 async function createSession(env: Env, userId: string, authConfigs: AuthConfigMap = {}) {
@@ -195,7 +196,7 @@ async function createSession(env: Env, userId: string, authConfigs: AuthConfigMa
     }),
   });
   if (!response.ok) throw new Error(await upstreamError(response, `Session creation failed (${response.status})`));
-  const session = parseSession(sessionWireSchema.parse(await response.json()));
+  const session = parseSession(sessionWireSchema.parse(await safeJson(response, `Session creation failed (${response.status})`)));
   if (session.userId && session.userId !== userId) throw new Error("Composio created a Session for another user");
   return { ...session, userId };
 }
@@ -210,7 +211,7 @@ async function listCustomAuthConfigs(env: Env): Promise<AuthConfigMap> {
     if (cursor) params.set("cursor", cursor);
     const response = await composioRequest(env, `/auth_configs?${params}`);
     if (!response.ok) throw new Error(await upstreamError(response, `Auth config lookup failed (${response.status})`));
-    const body = authConfigsPageSchema.parse(await response.json());
+    const body = authConfigsPageSchema.parse(await safeJson(response, `Auth config lookup failed (${response.status})`));
     for (const item of body.items ?? []) {
       const slug = item.toolkit?.slug ? canonicalToolkitSlug(item.toolkit.slug) : "";
       if (!slug || !item.id || item.is_composio_managed === true) continue;
@@ -580,7 +581,7 @@ async function listSessionToolkits(
     if (cursor) params.set("cursor", cursor);
     const response = await request((sessionId) => `/tool_router/session/${encodeURIComponent(sessionId)}/toolkits?${params}`);
     if (!response.ok) throw new Error(await upstreamError(response, "Toolkit inventory unavailable"));
-    const body = toolkitPageSchema.parse(await response.json());
+    const body = toolkitPageSchema.parse(await safeJson(response, "Toolkit inventory unavailable"));
     toolkits.push(...(body.items ?? []));
     const next = body.next_cursor || undefined;
     if (!next || seenCursors.has(next)) return toolkits;
@@ -683,7 +684,7 @@ async function connectionStatus(url: URL, installation: InstallationRow, env: En
     listConnectedAccounts(env, actingUser(installation), slugs).catch(() => []),
   ]);
   if (!response.ok) return json({ error: await upstreamError(response, "Connection status unavailable") }, 502);
-  const body = toolkitPageSchema.parse(await response.json());
+  const body = toolkitPageSchema.parse(await safeJson(response, "Connection status unavailable"));
   const items = new Map((body.items ?? []).map((item) => [item.slug?.toLowerCase(), item]));
   const accountsBySlug = summarizeAccounts(accounts, slugs);
   return json({ services: Object.fromEntries(slugs.map((slug) => {
@@ -722,6 +723,7 @@ async function authorize(
   if (!plan.ok) return json({ error: plan.error }, plan.status);
   for (const id of plan.replace) {
     const removed = await composioRequest(env, `/connected_accounts/${encodeURIComponent(id)}?revoke_on_delete=true`, { method: "DELETE" });
+    if (removed.status === 404 || removed.status === 410) continue;
     if (!removed.ok) return json({ error: await upstreamError(removed, "Removing the earlier sign-in failed") }, 502);
   }
   await raiseAccountCap(held.session, env);
@@ -732,7 +734,7 @@ async function authorize(
     body: JSON.stringify(linkRequest),
   });
   if (!response.ok) return json({ error: await upstreamError(response, "Authorization unavailable") }, 502);
-  const body = linkResponseSchema.parse(await response.json());
+  const body = linkResponseSchema.parse(await safeJson(response, "Authorization unavailable"));
   if (!body.redirect_url) return json({ error: "Composio returned no authorization link" }, 502);
   const redirect = new URL(body.redirect_url);
   if (redirect.protocol !== "https:" || (redirect.hostname !== "composio.dev" && !redirect.hostname.endsWith(".composio.dev"))) {
@@ -746,10 +748,11 @@ async function disconnect(slug: string, installation: InstallationRow, env: Env,
   const list = await sessionRequest(held, installation, env, ctx,
     (sessionId) => `/tool_router/session/${encodeURIComponent(sessionId)}/toolkits?${new URLSearchParams({ limit: "50", toolkits: slug })}`);
   if (!list.ok) return json({ error: await upstreamError(list, "Connection lookup unavailable") }, 502);
-  const body = toolkitPageSchema.parse(await list.json());
+  const body = toolkitPageSchema.parse(await safeJson(list, "Connection lookup unavailable"));
   const id = body.items?.find((item) => item.slug?.toLowerCase() === slug)?.connected_account?.id;
   if (!id) return json({ removed: 0 });
   const response = await composioRequest(env, `/connected_accounts/${encodeURIComponent(id)}?revoke_on_delete=true`, { method: "DELETE" });
+  if (response.status === 404 || response.status === 410) return json({ removed: 0 });
   if (!response.ok) return json({ error: await upstreamError(response, "Disconnect failed") }, 502);
   return json({ removed: 1 });
 }
@@ -773,6 +776,7 @@ async function disconnectAccount(
     `/connected_accounts/${encodeURIComponent(accountId)}?revoke_on_delete=true`,
     { method: "DELETE" },
   );
+  if (response.status === 404 || response.status === 410) return json({ removed: 0 });
   if (!response.ok) return json({ error: await upstreamError(response, "Disconnect failed") }, 502);
   return json({ removed: 1 });
 }

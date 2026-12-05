@@ -161,7 +161,7 @@ export function onCatalogChange(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-function announceChange(): void {
+export function announceChange(): void {
   for (const listener of listeners) {
     try {
       listener();

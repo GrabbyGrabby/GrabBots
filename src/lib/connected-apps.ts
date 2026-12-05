@@ -9,22 +9,33 @@ import type { ConnectorStatus } from "@/lib/connector-status";
 let cachedConnectorStatus: Record<string, ConnectorStatus> | null = null;
 let cachedConnectorStatusAt = 0;
 let cachedConnectorStatusAuthoritative = true;
+let cachedConnectorStaleReason: "credentialStore" | "inventory" | undefined;
 let connectorStatusRequest: Promise<ConnectorInventory> | null = null;
 const CONNECTOR_STATUS_CACHE_MS = 30_000;
 
 export interface ConnectorInventory {
   services: Record<string, ConnectorStatus>;
-  /** false when the server could not read the credential store: nothing may be cleared on the strength of it. */
+  /** false when live connection inventory could not be verified: nothing may be cleared on the strength of it. */
   authoritative: boolean;
+  /** Distinguishes an OS credential store error from an incomplete/unreachable upstream inventory check. */
+  staleReason?: "credentialStore" | "inventory";
   /** This session may not see the connected apps: its role, not the credential store. */
   refused?: true;
 }
 
 const REFUSED_INVENTORY: ConnectorInventory = { services: {}, authoritative: true, refused: true };
 
-function unavailableInventory(fallback: Record<string, ConnectorStatus> = {}): ConnectorInventory {
+function unavailableInventory(
+  fallback: Record<string, ConnectorStatus> = {},
+  reason: "credentialStore" | "inventory" = "inventory",
+): ConnectorInventory {
   cachedConnectorStatusAuthoritative = false;
-  return { services: cachedConnectorStatus ?? readCachedInventory()?.services ?? fallback, authoritative: false };
+  cachedConnectorStaleReason = reason;
+  return {
+    services: cachedConnectorStatus ?? readCachedInventory()?.services ?? fallback,
+    authoritative: false,
+    staleReason: reason,
+  };
 }
 
 export function preloadConnectedApps(force = false, background = false): Promise<ConnectorInventory> { // background: src/state/api.ts
@@ -32,6 +43,7 @@ export function preloadConnectedApps(force = false, background = false): Promise
     return Promise.resolve({
       services: cachedConnectorStatus,
       authoritative: cachedConnectorStatusAuthoritative,
+      ...(cachedConnectorStaleReason ? { staleReason: cachedConnectorStaleReason } : {}),
     });
   }
   if (connectorStatusRequest) return connectorStatusRequest;
@@ -40,16 +52,20 @@ export function preloadConnectedApps(force = false, background = false): Promise
     .then((response): ConnectorInventory => {
       if (!response) return REFUSED_INVENTORY;
       const services: Record<string, ConnectorStatus> = response.services ?? {};
-      if (response.credentialStore === "unavailable" || response.inventoryComplete === false) {
-        return unavailableInventory(services);
+      if (response.credentialStore === "unavailable") {
+        return unavailableInventory(services, "credentialStore");
+      }
+      if (response.inventoryComplete === false) {
+        return unavailableInventory(services, "inventory");
       }
       cachedConnectorStatus = services;
       cachedConnectorStatusAt = Date.now();
       cachedConnectorStatusAuthoritative = true;
+      cachedConnectorStaleReason = undefined;
       writeCachedInventory(services, Date.now());
       return { services, authoritative: true };
     })
-    .catch(() => unavailableInventory())
+    .catch(() => unavailableInventory({}, "inventory"))
     .finally(() => {
       connectorStatusRequest = null;
     });
@@ -57,13 +73,18 @@ export function preloadConnectedApps(force = false, background = false): Promise
 }
 
 /** What the Apps panel starts from: the last answer this page holds, if any. */
-export function connectorStatusMemory(): { services: Record<string, ConnectorStatus>; authoritative: boolean } | null {
-  return cachedConnectorStatus === null ? null : { services: cachedConnectorStatus, authoritative: cachedConnectorStatusAuthoritative };
+export function connectorStatusMemory(): { services: Record<string, ConnectorStatus>; authoritative: boolean; staleReason?: "credentialStore" | "inventory" } | null {
+  return cachedConnectorStatus === null ? null : {
+    services: cachedConnectorStatus,
+    authoritative: cachedConnectorStatusAuthoritative,
+    ...(cachedConnectorStaleReason ? { staleReason: cachedConnectorStaleReason } : {}),
+  };
 }
 
 /** The Apps panel's own reads land here, so the next preload within 30 s reuses them. */
-export function rememberConnectorStatus(services: Record<string, ConnectorStatus>, authoritative: boolean): void {
+export function rememberConnectorStatus(services: Record<string, ConnectorStatus>, authoritative: boolean, staleReason?: "credentialStore" | "inventory"): void {
   cachedConnectorStatus = services;
   cachedConnectorStatusAt = Date.now();
   cachedConnectorStatusAuthoritative = authoritative;
+  cachedConnectorStaleReason = authoritative ? undefined : staleReason;
 }

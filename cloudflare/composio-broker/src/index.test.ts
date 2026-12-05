@@ -1032,4 +1032,13 @@ describe("project auth configs", () => {
     expect(harness.creations().at(-1)).toEqual(expect.objectContaining({ user_id: "omb_stable", auth_configs: { zoho_crm: "ac_new", twitter: "ac_x" } }));
     errors.mockRestore();
   });
+
+  it("never leaks raw HTML error pages from upstreamError", async () => {
+    const { upstreamError } = await import("./common.ts");
+    const htmlRes = new Response('<!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie"><body>502 Bad Gateway</body></html>', {
+      status: 502,
+      headers: { "content-type": "text/html" },
+    });
+    await expect(upstreamError(htmlRes, "Authorization unavailable")).resolves.toBe("Authorization unavailable");
+  });
 });
