@@ -3,8 +3,10 @@ changelog:
     labels:
       - ignore-for-release
   categories:
-    - title: New features
+    - title: Features
       labels:
+        - features
+        - feature
         - enhancement
     - title: Fixes
       labels:
