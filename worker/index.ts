@@ -231,10 +231,57 @@ function toDownloadArtifacts(assets: GitHubReleaseAsset[], matchers: RegExp[]) {
     }));
 }
 
+const BLOCKED_BOT_UA =
+  /CoinCreatorSiteGen|sitewatch|Nx-zDHub|apidomains|Go-http-client|HTTrack|WebCopier|SiteSucker|Scrapy|python-requests|\bwget\b|CCBot|Bytespider|GPTBot|ClaudeBot|meta-externalagent/i;
+
+const BLOCKED_SCANNER_PATH =
+  /\/(wp-login\.php|wp-admin|wp-content|xmlrpc\.php|index\.php|phpmyadmin|\.env|\.git|cgi-bin)|(\.(php|sql|bak|tar|gz|zip))$/i;
+
+function withSecurityHeaders(res: Response, pathname: string): Response {
+  const headers = new Headers(res.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()");
+  if (pathname.startsWith("/assets/")) {
+    headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
+    const ua = request.headers.get("user-agent") ?? "";
+
+    if (BLOCKED_BOT_UA.test(ua)) {
+      return new Response("Forbidden", {
+        status: 403,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex, noarchive",
+          "Cache-Control": "public, max-age=3600",
+        },
+      });
+    }
+
+    if (
+      pathname === "/app" ||
+      pathname.startsWith("/app/") ||
+      (!pathname.startsWith("/api/grabbots/downloads/file/") &&
+        !pathname.startsWith("/assets/") &&
+        BLOCKED_SCANNER_PATH.test(pathname))
+    ) {
+      return new Response("Not Found", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex, noarchive",
+          "Cache-Control": "public, max-age=3600",
+        },
+      });
+    }
 
     if (pathname === "/.well-known/grabbots/environment" || pathname === "/.well-known/duskbot/environment") {
       return json({
@@ -505,6 +552,6 @@ export default {
       return json({ ok: true });
     }
 
-    return env.ASSETS.fetch(request);
+    return withSecurityHeaders(await env.ASSETS.fetch(request), pathname);
   },
 };

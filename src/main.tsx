@@ -65,8 +65,10 @@ async function chooseRoot(): Promise<React.ReactNode> {
     return <IntegrationsPage />;
   }
 
+  const forceWeb = new URLSearchParams(location.search).has("web");
+
   // ── Desktop / local PC: load full app (web /app and /home are disabled) ──
-  if (isLocalPcHost()) {
+  if (isLocalPcHost() && !forceWeb) {
     const { default: App } = await (appPage ?? loadApp());
     void loadTheme();
     return <App />;
@@ -83,12 +85,10 @@ async function chooseRoot(): Promise<React.ReactNode> {
     return <PairPage initialCode={takePairingCodeFromLocation()} initialEmail={takeInvitedEmailFromLocation()} />;
   }
 
-  // ── Web: single modern homepage (DuskDownloadPage) ─────────────────────────
-  // This is the marketing/download landing page shown at grabots.fun.
-  // No separate /download route — the homepage IS the download page.
+  // ── Web: fast SPA marketing & download router ─────────────────────────────
   void loadTheme();
-  const { DuskDownloadPage } = await import("./features/grabbots/components/DuskDownloadPage");
-  return <DuskDownloadPage />;
+  const { WebMarketingRouter } = await import("./features/grabbots/components/WebMarketingRouter");
+  return <WebMarketingRouter />;
 }
 
 document.title = productName();

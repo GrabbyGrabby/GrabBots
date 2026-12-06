@@ -3,9 +3,10 @@
   "appName": "GrabBots",
   "webDir": "../../dist",
   "bundledWebRuntime": false,
+  "loggingBehavior": "none",
   "android": {
     "allowMixedContent": true,
-    "backgroundColor": "#070707"
+    "backgroundColor": "#0A0A0C"
   },
   "server": {
     "androidScheme": "https",
@@ -15,9 +16,14 @@
     "CapacitorHttp": {
       "enabled": true
     },
+    "Keyboard": {
+      "resize": "none",
+      "resizeOnFullScreen": false
+    },
     "SplashScreen": {
       "launchShowDuration": 0,
-      "backgroundColor": "#F0E7D5",
+      "launchAutoHide": true,
+      "backgroundColor": "#0A0A0C",
       "showSpinner": false
     }
   }

@@ -167,4 +167,24 @@ describe("trimResultText with a held result", () => {
     const kept = JSON.parse(out.text.slice(out.text.indexOf("\n\n") + 2, out.text.lastIndexOf("\n\n⚠️")));
     expect(kept.products[0]).toEqual(product(0));
   });
+
+  it("minifies oversized pretty-printed JSON so the full payload fits with zero data loss", () => {
+    const data = { items: Array.from({ length: 40 }, (_, i) => ({ id: i, tag: "t" })) };
+    const pretty = JSON.stringify(data, null, 2);
+    expect(pretty.length).toBeGreaterThan(1500);
+    const out = trimResultText({ text: pretty, budget: 1500 });
+    expect(out.text).toBe(JSON.stringify(data));
+    expect(out.text.length).toBeLessThan(1500);
+    expect(JSON.parse(out.text)).toEqual(data);
+  });
+
+  it("collapses trailing spaces and blank-line runs in plain text before cutting", () => {
+    const dense = Array.from({ length: 50 }, (_, i) => `line ${i}   \n\n\n\n`).join("");
+    expect(dense.length).toBeGreaterThan(600);
+    const out = trimResultText({ text: dense, budget: 600 });
+    expect(out.trimmed).toBe(false);
+    expect(out.text).not.toContain("\n\n\n");
+    expect(out.text.length).toBeLessThan(600);
+    expect(out.text).toContain("line 49");
+  });
 });
