@@ -1,4 +1,4 @@
-name: Release Windows, Linux & Android APK
+name: GrabBots — Features & Releases
 
 on:
   push:
@@ -214,4 +214,10 @@ jobs:
           draft: false
           prerelease: false
           generate_release_notes: true
+          body: |
+            ## Features & Highlights
+            - **Bring Your Own AI (0% Markup)**: ChatGPT, Claude, Gemini, Grok, OpenRouter, Ollama & LM Studio
+            - **Own PC & Sandboxed Browser (CUA)**: Isolated workspaces with live browser & approval gates
+            - **Android APK & Mobile QR Pairing**: Local Wi-Fi + encrypted Relay, WebView polyfills & WakeLock voice dictation
+            - **300+ Connectors & Headroom Token Optimization**: Built-in OAuth integrations and compact tool outputs
           files: release-files/*
