@@ -1,0 +1,19 @@
+# GrabBots
+
+> GrabBots (https://grabots.fun) is a free, open-source (Apache-2.0), local-first multi-bot AI workspace for Windows, Linux, and Android. Run a team of specialized AI agents (Zeus, Kraken, Knull, Xerxes) powered by your own AI subscriptions, API keys, or local Ollama/LM Studio models with 0% token markup.
+
+## Key Capabilities
+- **Bring Your Own AI Plans**: ChatGPT / Codex, Claude, Gemini, Grok, Cursor, Copilot, DeepSeek, Kimi, Qwen, OpenCode, OpenRouter, Ollama, LM Studio.
+- **Own PC & Sandboxed Browser (CUA)**: Isolated workspace, terminal, file diffs, live browser streaming, human-in-the-loop approval gates.
+- **Persistent Memory**: Editable markdown `SOUL.md` & workspace memory stored locally.
+- **Shared Multi-Agent Rooms**: Collaborate with Zeus, Kraken, Knull, and Xerxes via `@mentions` and live handoffs.
+- **300+ Connectors**: OAuth integrations (Gmail, Google Calendar, Slack, Notion, GitHub, Linear, Figma, Stripe) and MCP servers.
+- **Mobile Android APK**: QR pairing over local Wi-Fi or encrypted Cloudflare Relay (`grabbots.grabbymark.workers.dev`).
+
+## Canonical Links
+- Website & Downloads: https://grabots.fun/
+- Integrations Catalog: https://grabots.fun/integrations
+- What's New: https://grabots.fun/whats-new
+- License & Credits: https://grabots.fun/license
+- GitHub Repository: https://github.com/GrabbyGrabby/GrabBots
+- Upstream Foundations: OpenMausBot (https://mausbot.com/) and DuskBot (https://dusk.bot/)

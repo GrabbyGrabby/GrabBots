@@ -37,6 +37,11 @@ export function useComposerDictation({ draftId, text, onText }: {
     }
     setSpeechError(null);
     const base = session.current.base;
+    let wakeLock: { release(): Promise<void> } | null = null;
+    void navigator?.wakeLock?.request("screen").then((sentinel) => {
+      if (!active) { void sentinel.release().catch(() => {}); return; }
+      wakeLock = sentinel;
+    }).catch(() => {});
     let lastText = base;
     let active = true;
     const cancelSession = () => {
@@ -80,6 +85,7 @@ export function useComposerDictation({ draftId, text, onText }: {
       finish.current = null;
       offTranscript();
       offEnd();
+      if (wakeLock) { void wakeLock.release().catch(() => {}); wakeLock = null; }
       if (active) {
         active = false;
         void bridge.speechStop();

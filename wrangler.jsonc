@@ -14,7 +14,8 @@
       "!/apple-touch-icon.png",
       "!/manifest.webmanifest",
       "!/og-image.png",
-      "!/sitemap.xml"
+      "!/sitemap.xml",
+      "!/llms.txt"
     ]
   },
   "routes": [

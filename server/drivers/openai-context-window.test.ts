@@ -7,7 +7,7 @@ const KEY = "fixture-key";
 const MODEL = "local-qwen";
 afterEach(() => { vi.unstubAllGlobals(); });
 
-it.each(["context_length", "context_window", "max_model_len", "max_context_length", "contextWindow"])("accepts advertised %s but ignores output budgets and malformed limits", key => {
+it.each(["context_length", "context_window", "max_model_len", "max_context_length", "max_input_tokens", "contextWindow"])("accepts advertised %s but ignores output budgets and malformed limits", key => {
   expect(advertisedContextWindow({ [key]: 262144 })).toBe(262144);
   for (const value of [0, -1, 3.2, "262144", null, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
     expect(advertisedContextWindow({ [key]: value, max_tokens: 1000 })).toBeUndefined();
