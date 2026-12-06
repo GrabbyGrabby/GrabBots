@@ -163,16 +163,36 @@ export function trimStructured(parsed: unknown, budget: number): { value: unknow
   return json !== null && json.length <= room ? { value, dropped } : null;
 }
 
+/** Headroom-style whitespace trim: drop trailing spaces and collapse 3+ blank lines without altering tokens. */
+function trimBoilerplate(text: string): string {
+  return text.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n");
+}
+
 export function trimResultText(input: TrimInput): TrimOutcome {
   const { text } = input;
   const budget = Math.max(MIN_BUDGET, input.budget ?? DEFAULT_RESULT_BUDGET);
-  if (text.length <= budget) return { text, trimmed: false, originalChars: text.length };
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
     parsed = undefined;
+  }
+
+  // Minify pretty-printed JSON when it saves substantial tokens (e.g. >15% whitespace overhead).
+  const minified = parsed !== undefined ? serialize(parsed) : null;
+  if (minified !== null && minified.length <= budget) {
+    if (text.length > budget || (text.length > MIN_BUDGET && minified.length < text.length * 0.85)) {
+      return { text: minified, trimmed: text.length > budget, originalChars: text.length, ...(parsed !== undefined ? { value: parsed } : {}) };
+    }
+    return { text, trimmed: false, originalChars: text.length };
+  }
+
+  if (text.length <= budget) return { text, trimmed: false, originalChars: text.length };
+
+  const compactText = parsed === undefined ? trimBoilerplate(text) : text;
+  if (parsed === undefined && compactText.length <= budget) {
+    return { text: compactText, trimmed: false, originalChars: text.length };
   }
 
   const fields = parsed === undefined ? [] : arrayFields(parsed);
@@ -223,7 +243,7 @@ export function trimResultText(input: TrimInput): TrimOutcome {
     }
   }
 
-  const cut = cutAt(text, room);
+  const cut = cutAt(compactText, room);
   return {
     text: wrap(cut, banner({ keptChars: cut.length, dropped: [], structural: false, short }), banner({ keptChars: cut.length, dropped: [], structural: false, short, footer: Boolean(held) })),
     trimmed: true,

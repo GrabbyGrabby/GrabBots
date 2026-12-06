@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { WebDirectoryFooter } from "./WebDirectoryFooter";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -238,13 +239,27 @@ function PackageCard({ card }: { card: PkgCard }) {
   );
 }
 
-export function DuskDownloadPage() {
+export function DuskDownloadPage({
+  onNavigate,
+  returnToFooter = false,
+}: {
+  onNavigate?: (path: string) => void;
+  returnToFooter?: boolean;
+} = {}) {
   const [data, setData] = useState<Payload | null>(null);
   const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
   const [tapePaused, setTapePaused] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const scrollContentRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!returnToFooter) return;
+    const footer = scrollContainerRef.current?.querySelector("#web-footer");
+    if (footer) {
+      requestAnimationFrame(() => footer.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "end" }));
+    }
+  }, [returnToFooter]);
 
   useEffect(() => {
     let alive = true;
@@ -462,6 +477,12 @@ export function DuskDownloadPage() {
             </a>
             <a
               href="/integrations"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate("/integrations");
+                }
+              }}
               className="hidden rounded-full px-3 py-1.5 text-[13px] font-normal text-[#141413] no-underline transition-colors hover:bg-[#0A0A0C] hover:text-white sm:inline-block"
             >
               connectors
@@ -484,9 +505,9 @@ export function DuskDownloadPage() {
         <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-8">
           {/* ── Open Hero on Vanilla Cream (NOT inside a card) ─────────────── */}
           <motion.section
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE_OUT }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
             className="relative flex min-h-[calc(100svh-190px)] max-h-[760px] flex-col items-center justify-center pb-10 pt-6 text-center sm:pb-14 sm:pt-10"
           >
             <p className="inline-flex flex-wrap items-center justify-center gap-2 text-[12.5px] font-normal text-[#4A463F]">
@@ -780,30 +801,55 @@ export function DuskDownloadPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {CAPABILITY_CARDS.map((card) => (
-                <article
-                  key={card.title}
-                  data-gsap-card=""
-                  style={BLACK_CARD_VARS}
-                  className="flex flex-col gap-4 rounded-[28px] border border-white/10 bg-[#0A0A0C] p-6 text-white shadow-md transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex size-10 items-center justify-center rounded-2xl border border-white/15 bg-[#18181D] text-white">
-                      {card.icon}
-                    </span>
-                    <span className="rounded-full bg-[#18181D] px-3 py-1 text-[11px] font-normal text-[#D4D4D8]">
-                      {card.badge}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-[17px] font-normal tracking-tight text-white">{card.title}</h3>
-                    <p className="mt-1.5 text-[13px] font-light leading-relaxed text-[#D4D4D8]">
-                      {card.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
+              {CAPABILITY_CARDS.map((card, idx) => {
+                const spanCls = idx === 0 || idx === 3 || idx === 4 ? "md:col-span-3" : "md:col-span-3";
+                const variant =
+                  idx === 0
+                    ? "bg-[#0A0A0C] text-[#F0E7D5] border-white/10"
+                    : idx === 1
+                      ? "bg-[#D9EFE4] text-[#0D3B26] border-[#0D3B26]/10"
+                      : idx === 2
+                        ? "bg-[#F3EFE6] text-[#141413] border-black/10"
+                        : idx === 3
+                          ? "bg-[#E8DCE3] text-[#141413] border-black/10"
+                          : idx === 4
+                            ? "bg-[#F3EFE6] text-[#141413] border-black/10"
+                            : "bg-[#0A0A0C] text-[#F0E7D5] border-white/10";
+                const isDark = idx === 0 || idx === 5;
+                const iconCls = isDark
+                  ? "border-white/15 bg-white/10 text-[#F0E7D5]"
+                  : "border-black/10 bg-black/5 text-current";
+                const badgeCls = isDark
+                  ? "bg-white/10 text-[#D4BCC8]"
+                  : "bg-black/5 text-current opacity-80";
+                const descCls = isDark ? "text-[#D4BCC8]/85" : "opacity-80";
+
+                return (
+                  <motion.article
+                    key={card.title}
+                    data-gsap-card=""
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className={`flex flex-col justify-between gap-6 rounded-[28px] border p-7 shadow-[0_12px_36px_-20px_rgba(0,0,0,0.22)] ${spanCls} ${variant}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`flex size-10 items-center justify-center rounded-2xl border ${iconCls}`}>
+                        {card.icon}
+                      </span>
+                      <span className={`rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.04em] ${badgeCls}`}>
+                        {card.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-[19px] font-normal tracking-[-0.02em]">{card.title}</h3>
+                      <p className={`mt-2 text-[14px] font-light leading-relaxed ${descCls}`}>
+                        {card.description}
+                      </p>
+                    </div>
+                  </motion.article>
+                );
+              })}
             </div>
           </section>
 
@@ -881,6 +927,7 @@ export function DuskDownloadPage() {
             },
           ]}
         />
+        <WebDirectoryFooter onNavigate={onNavigate ?? ((p) => { window.location.href = p; })} />
       </div>
     </div>
   );
