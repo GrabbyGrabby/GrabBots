@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { EyeTracker } from "@/components/EyeTracker";
 import { WebDirectoryFooter } from "./WebDirectoryFooter";
@@ -165,6 +166,13 @@ export function WebMarketingPage({
   onNavigate: (path: string) => void;
 }) {
   const spec = MARKETING_PAGES[path] ?? MARKETING_PAGES["/whats-new"];
+
+  useEffect(() => {
+    document.title = `${spec.eyebrow === "Legal & Credits" ? "License & Credits" : spec.title.replace(/\.$/, "")} — GrabBots`;
+    return () => {
+      document.title = "GrabBots — Free Local-First AI Bot Team on Your Own AI";
+    };
+  }, [spec]);
 
   return (
     <div

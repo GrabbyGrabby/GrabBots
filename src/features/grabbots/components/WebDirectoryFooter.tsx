@@ -62,13 +62,13 @@ export function WebDirectoryFooter({ onNavigate }: WebDirectoryFooterProps) {
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-2.5 md:justify-end">
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
           {FOOTER_LINKS.map((link) => (
             <a
               key={link.path}
               href={link.path}
               onClick={(e) => handleLink(e, link.path)}
-              className="rounded-full border border-white/15 bg-[#18181D] px-4 py-2 text-[13px] font-normal text-[#F0E7D5] no-underline transition-colors hover:border-white/30 hover:bg-white hover:text-[#0A0A0C]"
+              className="text-[13px] font-light text-white/85 no-underline transition-colors hover:text-[#8CE8B2]"
             >
               {link.label}
             </a>
