@@ -108,8 +108,8 @@ describe("desktop companion endpoint", () => {
 
   it("accepts one c-<32 hex> label under each listed domain, and only those", () => {
     // The third domain is a one-line change; until the owner names it, nothing new is accepted.
-    expect(NEXT_MANAGED_COMPANION_HOST_SUFFIX).toBe("");
-    expect(MANAGED_COMPANION_HOST_SUFFIXES).toEqual(["grabbots.com", "grabbots.si"]);
+    expect(NEXT_MANAGED_COMPANION_HOST_SUFFIX).toBe("grabots.fun");
+    expect(MANAGED_COMPANION_HOST_SUFFIXES).toEqual(["grabbots.com", "grabbots.si", "grabots.fun"]);
     expect(Object.isFrozen(MANAGED_COMPANION_HOST_SUFFIXES)).toBe(true);
     for (const suffix of MANAGED_COMPANION_HOST_SUFFIXES) {
       expect(suffix).toMatch(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/);
@@ -127,7 +127,7 @@ describe("desktop companion endpoint", () => {
         expect(normalizeDesktopCompanionEndpoint(near), near).toBe("");
       }
     }
-    for (const unlisted of ["example.net", "grabbots.net", "grabbots.com", "si", "com", ""]) {
+    for (const unlisted of ["example.net", "grabbots.net", "grabots.com", "si", "com", ""]) {
       expect(normalizeDesktopCompanionEndpoint(`https://${LABEL}.${unlisted}`), unlisted).toBe("");
     }
   });

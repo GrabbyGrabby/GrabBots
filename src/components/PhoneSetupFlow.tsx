@@ -891,7 +891,7 @@ export function PhoneSetupFlowView({ controller }: { controller: PhoneSetupContr
         <button onClick={c.cancel} className="mb-4 flex w-fit items-center gap-1.5 text-[12px] text-ink-secondary hover:text-ink">
           <ArrowLeft size={13} /> {t("phone.back")}
         </button>
-        <div className="flex size-11 items-center justify-center rounded-xl bg-accent/12 text-accent">
+        <div className="flex size-11 items-center justify-center rounded-2xl bg-ink/[0.08] text-ink">
           <Mail size={20} />
         </div>
         <h2 className="mt-3 text-[18px] font-semibold text-ink">
@@ -947,7 +947,7 @@ export function PhoneSetupFlowView({ controller }: { controller: PhoneSetupContr
             <button
               disabled={c.accountBusy || (!c.codeSent && !canSubmitEmail) || (c.codeSent && c.code.length !== 8)}
               onClick={c.codeSent ? c.verifyCode : c.requestCode}
-              className="rounded-lg bg-accent py-2.5 text-[14px] font-medium text-white hover:opacity-90 disabled:opacity-40"
+              className="rounded-full bg-ink py-2.5 text-[14px] font-medium text-app hover:opacity-90 disabled:opacity-40"
             >
               {c.accountBusy ? t("phone.signIn.working") : c.codeSent ? t("phone.signIn.verify") : t("phone.signIn.sendCode")}
             </button>
@@ -970,7 +970,7 @@ export function PhoneSetupFlowView({ controller }: { controller: PhoneSetupContr
           <button
             disabled={c.accountBusy}
             onClick={c.retryAccount}
-            className="mt-5 rounded-lg bg-accent py-2.5 text-[14px] font-medium text-white disabled:opacity-40"
+            className="mt-5 rounded-full bg-ink py-2.5 text-[14px] font-medium text-app hover:opacity-90 disabled:opacity-40"
           >
             {c.accountBusy ? t("remote.account.retrying") : t("phone.signIn.retry")}
           </button>
@@ -984,7 +984,7 @@ export function PhoneSetupFlowView({ controller }: { controller: PhoneSetupContr
   if (c.phase === "verifying") {
     return (
       <div className="flex flex-col items-center py-8 text-center">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-accent/12 text-accent">
+        <div className="flex size-14 items-center justify-center rounded-2xl bg-ink/[0.08] text-ink">
           <Loader2 size={25} className="animate-spin" />
         </div>
         <h2 className="mt-4 text-[18px] font-semibold text-ink">

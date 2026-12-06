@@ -1,0 +1,15 @@
+{
+  "name": "@grabbots/relay",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20260825.1",
+    "typescript": "7.0.2",
+    "wrangler": "4.125.0"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "dry-run": "wrangler deploy --dry-run --config wrangler.jsonc"
+  }
+}

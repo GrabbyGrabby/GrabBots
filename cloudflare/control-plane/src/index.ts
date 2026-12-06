@@ -14,7 +14,7 @@ import {
 } from "./endpoints";
 import { registerPushDevice, sendPush, unregisterPushDevice } from "./push";
 import { sendActivityPush } from "./push-activity";
-import { issueRelayToken, relayAdoption } from "./relay";
+import { issueRelayToken, relayAdoption, relayPublicKeys } from "./relay";
 import { releaseTunnels, tunnelReleaseHealth } from "./tunnel-release";
 import { capacityHealth, reportEndpointAccountProblems, scanTunnelCapacity } from "./tunnel-capacity";
 import {
@@ -185,6 +185,11 @@ export function createWorker(
     async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
       const requestId = crypto.randomUUID();
       const url = new URL(request.url);
+      if (request.method === "GET" && url.pathname === "/v1/relay/keys") {
+        const keys = relayPublicKeys(env);
+        if (!keys) return secureResponse(errorResponse(503, "relay_unavailable"), request, null, requestId);
+        return secureResponse(json(keys), request, null, requestId);
+      }
       if (request.method === "GET" && url.pathname === "/healthz") {
         let healthConfig: ControlPlaneConfig;
         try {

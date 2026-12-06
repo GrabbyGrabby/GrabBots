@@ -38,15 +38,29 @@ class HttpServerLink implements ServerLink {
     path: string,
     request?: { method?: string; headers?: Headers | Record<string, string>; body?: Uint8Array | null; signal?: AbortSignal },
   ): Promise<Response> {
-    const headers = new Headers(request?.headers);
-    if (!headers.has("authorization")) {
-      headers.set("authorization", `Bearer ${this.#token}`);
+    const plainHeaders: Record<string, string> = {};
+    if (request?.headers) {
+      const iter = request.headers instanceof Headers ? request.headers.entries() : Object.entries(request.headers);
+      for (const [k, v] of iter) plainHeaders[k.toLowerCase()] = v;
+    }
+    if (!plainHeaders.authorization) {
+      plainHeaders.authorization = `Bearer ${this.#token}`;
     }
     const url = path.startsWith("/") ? `${this.#origin}${path}` : path;
-    const body = request?.body ? new Blob([new Uint8Array(request.body)]) : undefined;
+    const contentType = plainHeaders["content-type"] ?? "";
+    const isBinary = /^(?:multipart\/|application\/octet-stream|image\/|audio\/|video\/)/i.test(contentType);
+    // CapacitorHttp drops bodies with no Content-Type and serializes untyped Blobs as {}.
+    const body = !request?.body
+      ? undefined
+      : isBinary
+        ? new Blob([new Uint8Array(request.body)], contentType ? { type: contentType } : undefined)
+        : new TextDecoder().decode(request.body);
+    if (typeof body === "string" && !contentType) {
+      plainHeaders["content-type"] = "application/json";
+    }
     return fetch(url, {
       method: request?.method ?? "GET",
-      headers,
+      headers: plainHeaders,
       body,
       signal: request?.signal,
     });

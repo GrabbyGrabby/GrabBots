@@ -6,19 +6,29 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Bot,
   CalendarClock,
+  CheckCircle2,
   ChevronDown,
-  Cpu,
+  Clock,
   Download,
+  Eye,
   FileText,
+  Globe,
+  KeyRound,
   Laptop,
+  Lock,
   Monitor,
+  Pencil,
   Plug,
+  QrCode,
+  RefreshCw,
   ShieldCheck,
   Smartphone,
   Star,
   Terminal,
+  Users,
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -77,53 +87,116 @@ interface PkgCard {
 
 interface FeatureCard {
   title: string;
-  badge: string;
-  description: string;
-  icon: React.ReactNode;
+  eyecatcher: string;
+  subline: string;
+  screenBg: string;
+  screenDark?: boolean;
+  topVisual: React.ReactNode;
+  leftAction: { icon: React.ReactNode; label: string };
+  rightAction: { icon: React.ReactNode; label: string };
 }
 
 const CAPABILITY_CARDS: FeatureCard[] = [
   {
-    title: "Bring Your Own AI Plans",
-    badge: "0% Token Markup",
-    description:
-      "Connect Claude, ChatGPT, Grok, Gemini, OpenRouter, or local Ollama & LM Studio models you already pay for — no metered cloud fees.",
-    icon: <Cpu size={19} aria-hidden="true" />,
+    title: "Bring Your Own AI",
+    eyecatcher: "0% Markup",
+    subline: "+ Claude · GPT · Grok · Ollama",
+    screenBg: "bg-[#8AF87E]",
+    topVisual: (
+      <div className="flex items-center justify-center -space-x-2">
+        {(["claude", "chatgpt", "grok", "gemini"] as const).map((id) => (
+          <span
+            key={id}
+            className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white shadow-xs"
+          >
+            <ProviderBrandIcon id={id} size={18} />
+          </span>
+        ))}
+      </div>
+    ),
+    leftAction: { icon: <KeyRound size={15} aria-hidden="true" />, label: "Your Key" },
+    rightAction: { icon: <ShieldCheck size={15} aria-hidden="true" />, label: "OAuth" },
   },
   {
-    title: "Own PC & Sandboxed Browser",
-    badge: "CUA Control",
-    description:
-      "Every agent gets its own workspace, shell, and live browser with screen streaming, file diffs, and human-in-the-loop approvals.",
-    icon: <Terminal size={19} aria-hidden="true" />,
+    title: "Own PC & Browser",
+    eyecatcher: "Live VM",
+    subline: "+ Shell · Browser · Diffs",
+    screenBg: "bg-[#C8F5DF]",
+    topVisual: (
+      <div className="flex items-center justify-center -space-x-2">
+        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+          <Terminal size={17} aria-hidden="true" />
+        </span>
+        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white">
+          <Globe size={17} aria-hidden="true" />
+        </span>
+      </div>
+    ),
+    leftAction: { icon: <Eye size={15} aria-hidden="true" />, label: "Watch Live" },
+    rightAction: { icon: <CheckCircle2 size={15} aria-hidden="true" />, label: "Approve" },
   },
   {
-    title: "Persistent Editable Memory",
-    badge: "SOUL.md & Context",
-    description:
-      "Agents remember preferences, codebases, and past decisions in plain readable markdown files stored directly on your machine.",
-    icon: <FileText size={19} aria-hidden="true" />,
+    title: "Editable Memory",
+    eyecatcher: "SOUL.md",
+    subline: "+ Saved On Your Machine",
+    screenBg: "bg-[#FAF6EE]",
+    topVisual: (
+      <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+        <FileText size={17} aria-hidden="true" />
+      </span>
+    ),
+    leftAction: { icon: <Eye size={15} aria-hidden="true" />, label: "Inspect" },
+    rightAction: { icon: <Pencil size={15} aria-hidden="true" />, label: "Edit Local" },
   },
   {
-    title: "Autonomous Schedules & Cron",
-    badge: "24/7 Routines",
-    description:
-      "Schedule morning digests, PR monitors, release checks, and recurring tasks that run automatically on time.",
-    icon: <CalendarClock size={19} aria-hidden="true" />,
+    title: "Autonomous Schedules",
+    eyecatcher: "24/7 Cron",
+    subline: "+ Digests · PR Checks",
+    screenBg: "bg-[#18181D]",
+    screenDark: true,
+    topVisual: (
+      <span className="flex size-10 items-center justify-center rounded-full border-2 border-white/80 bg-[#0A0A0C] text-white">
+        <CalendarClock size={17} aria-hidden="true" />
+      </span>
+    ),
+    leftAction: { icon: <Clock size={15} aria-hidden="true" />, label: "Auto-Run" },
+    rightAction: { icon: <RefreshCw size={15} aria-hidden="true" />, label: "On Time" },
   },
   {
-    title: "Shared Multi-Agent Rooms",
-    badge: "Live Handoffs",
-    description:
-      "Pull specialized assistants into one room to split work, review diffs, and coordinate tasks together.",
-    icon: <Bot size={19} aria-hidden="true" />,
+    title: "Shared Agent Rooms",
+    eyecatcher: "Team Room",
+    subline: "+ Multi-Bot Handoffs",
+    screenBg: "bg-[#E4DBFF]",
+    topVisual: (
+      <div className="flex items-center justify-center -space-x-2">
+        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+          <Bot size={17} aria-hidden="true" />
+        </span>
+        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white">
+          <Users size={17} aria-hidden="true" />
+        </span>
+      </div>
+    ),
+    leftAction: { icon: <Users size={15} aria-hidden="true" />, label: "Split Work" },
+    rightAction: { icon: <ArrowUpRight size={15} aria-hidden="true" />, label: "Handoff" },
   },
   {
-    title: "Native Apps & Mobile APK",
-    badge: "Windows · Linux · APK",
-    description:
-      "Runs natively on Windows, Linux, and Android APK with instant QR pairing over LAN or encrypted relay — never exposed as an open web app.",
-    icon: <ShieldCheck size={19} aria-hidden="true" />,
+    title: "Desktop & Mobile APK",
+    eyecatcher: "QR Pair",
+    subline: "+ Win · Linux · Android",
+    screenBg: "bg-[#FFFFFF]",
+    topVisual: (
+      <div className="flex items-center justify-center -space-x-2">
+        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+          <Monitor size={17} aria-hidden="true" />
+        </span>
+        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white">
+          <Smartphone size={17} aria-hidden="true" />
+        </span>
+      </div>
+    ),
+    leftAction: { icon: <QrCode size={15} aria-hidden="true" />, label: "LAN Scan" },
+    rightAction: { icon: <Lock size={15} aria-hidden="true" />, label: "E2E Relay" },
   },
 ];
 
@@ -308,7 +381,7 @@ export function DuskDownloadPage({
       cards.forEach((el, idx) => {
         gsap.fromTo(
           el,
-          { y: 32, opacity: 0, scale: 0.98 },
+          { y: 26, opacity: 1, scale: 0.97 },
           {
             y: 0,
             opacity: 1,
@@ -334,8 +407,8 @@ export function DuskDownloadPage({
         const nextCard = stackCards[idx + 1];
         if (!nextCard) return;
         gsap.to(el, {
-          scale: 0.94,
-          opacity: 0.88,
+          scale: 0.96,
+          opacity: 1,
           ease: "none",
           scrollTrigger: {
             trigger: nextCard,
@@ -835,24 +908,10 @@ export function DuskDownloadPage({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CAPABILITY_CARDS.map((card, idx) => {
-                const spanCls = idx === 0 || idx === 3 || idx === 4 ? "md:col-span-3" : "md:col-span-3";
-                const isDark = idx === 0 || idx === 3 || idx === 4;
-                const variant = isDark
-                  ? "bg-[#0A0A0C] text-[#F0E7D5] border-white/10"
-                  : idx === 1
-                    ? "bg-[#D9EFE4] text-[#0D3B26] border-[#0D3B26]/10"
-                    : idx === 2
-                      ? "bg-[#F3EFE6] text-[#141413] border-black/10"
-                      : "bg-[#E8DCE3] text-[#141413] border-black/10";
-                const iconCls = isDark
-                  ? "border-white/15 bg-white/10 text-[#F0E7D5]"
-                  : "border-black/10 bg-black/5 text-current";
-                const badgeCls = isDark
-                  ? "bg-white/10 text-[#D4BCC8]"
-                  : "bg-black/5 text-current opacity-80";
-                const descCls = isDark ? "text-[#D4BCC8]/85" : "opacity-80";
+                const screenInk = card.screenDark ? "text-[#FFFFFF]" : "text-[#0A0A0C]";
+                const rivetCls = card.screenDark ? "bg-white" : "bg-[#0A0A0C]";
 
                 return (
                   <motion.article
@@ -865,21 +924,40 @@ export function DuskDownloadPage({
                     }}
                     whileHover={{ y: -4, scale: 1.01 }}
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className={`grab-stack-card flex flex-col justify-between gap-6 rounded-[28px] border p-7 shadow-[0_14px_40px_-18px_rgba(0,0,0,0.28)] max-md:mb-6 ${spanCls} ${variant}`}
+                    className="grab-stack-card flex flex-col overflow-hidden rounded-[34px] bg-[#0A0A0C] p-3 pb-0 text-white opacity-100 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.45)] max-md:mb-6"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`flex size-10 items-center justify-center rounded-2xl border ${iconCls}`}>
-                        {card.icon}
-                      </span>
-                      <span className={`rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.04em] ${badgeCls}`}>
-                        {card.badge}
-                      </span>
+                    <div
+                      className={`relative flex min-h-[214px] flex-col items-center justify-center gap-3 rounded-[24px] px-6 py-7 text-center ${card.screenBg} ${screenInk}`}
+                    >
+                      <span aria-hidden="true" className={`absolute left-4 top-4 size-1.5 rounded-full ${rivetCls}`} />
+                      <span aria-hidden="true" className={`absolute right-4 top-4 size-1.5 rounded-full ${rivetCls}`} />
+                      <span aria-hidden="true" className={`absolute bottom-4 left-4 size-1.5 rounded-full ${rivetCls}`} />
+                      <span aria-hidden="true" className={`absolute bottom-4 right-4 size-1.5 rounded-full ${rivetCls}`} />
+
+                      {card.topVisual}
+
+                      <div className="space-y-1">
+                        <h3 className={`text-[13px] font-semibold tracking-tight ${screenInk}`}>
+                          {card.title}
+                        </h3>
+                        <div className={`text-[clamp(28px,3.1vw,36px)] font-bold leading-none tracking-[-0.04em] ${screenInk}`}>
+                          {card.eyecatcher}
+                        </div>
+                        <p className={`pt-0.5 text-[14px] font-medium ${screenInk}`}>
+                          {card.subline}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-[19px] font-normal tracking-[-0.02em]">{card.title}</h3>
-                      <p className={`mt-2 text-[14px] font-light leading-relaxed ${descCls}`}>
-                        {card.description}
-                      </p>
+
+                    <div className="grid grid-cols-2 divide-x divide-white/20 bg-[#0A0A0C] py-4 text-[14px] font-medium text-white">
+                      <div className="flex items-center justify-center gap-2 px-3">
+                        {card.leftAction.icon}
+                        <span>{card.leftAction.label}</span>
+                      </div>
+                      <div className="flex items-center justify-center gap-2 px-3">
+                        {card.rightAction.icon}
+                        <span>{card.rightAction.label}</span>
+                      </div>
                     </div>
                   </motion.article>
                 );

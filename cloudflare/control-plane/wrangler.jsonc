@@ -16,6 +16,8 @@
     "EMAIL_FROM": "noreply@grabots.fun",
     "ALLOWED_ORIGINS": "https://grabots.fun,https://www.grabots.fun",
     "COMPANION_HOST_SUFFIX": "grabots.fun",
+    "CLOUDFLARE_ACCOUNT_ID": "1f2b312655427e6431eea4ea2c3ce88c",
+    "CLOUDFLARE_ZONE_ID": "551f756142a2467f6c15e6436d820e7f",
     "OMB_TUNNEL_LIMIT": "1000",
     "OMB_DNS_RECORD_LIMIT": "200",
     "OMB_TUNNEL_RECLAIM": "on",

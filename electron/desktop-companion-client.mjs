@@ -43,7 +43,7 @@ const cleanLabel = (value, fallback) => {
 
 /** The third Cloudflare account's zone apex, "" until the owner names it. Set it, ship that release, and only then
  * add the control-plane entry with that release as its minAppVersion. */
-export const NEXT_MANAGED_COMPANION_HOST_SUFFIX = "";
+export const NEXT_MANAGED_COMPANION_HOST_SUFFIX = "grabots.fun";
 
 /** Every zone the control plane makes addresses in, lowercase apex names. Ship a new domain here first. */
 export const MANAGED_COMPANION_HOST_SUFFIXES = Object.freeze(

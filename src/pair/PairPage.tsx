@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, Loader2, QrCode, X } from "lucide-react";
+import { ArrowRight, Camera, CheckCircle2, Loader2, Mail, QrCode, X } from "lucide-react";
 import jsQR from "jsqr";
 import { QRCodeSVG } from "qrcode.react";
 import { DesktopWorkspaceSwitcher } from "../components/DesktopWorkspaceSwitcher";
-import { EyeTracker } from "../components/EyeTracker";
-import { InteractiveBotAvatar } from "../components/InteractiveBotAvatar";
 import FuzzyCritterFooter from "../components/ui/fuzzy-critter-footer";
 import { productName } from "../lib/brand";
 import {
@@ -33,9 +31,12 @@ import { formatPairingCode, PAIRING_INPUT_PROBLEM_KEY, readPairingInput } from "
 import { isPrivateHost } from "../../shared/private-host";
 import { serverFetch } from "../lib/relay-server";
 
-const input = "mt-1.5 w-full rounded-2xl border border-[#141413]/15 bg-[#F4F4F5] px-4 py-2.5 text-[14px] text-[#141413] outline-none transition-colors focus:border-[#141413]/40 focus:bg-white";
-const button = "mt-5 w-full cursor-pointer rounded-full bg-[#0A0A0C] px-4 py-3 text-[14px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-45";
-const fieldLabel = "mt-4 block text-[12px] font-medium text-[#4A463F]";
+const darkInput =
+  "w-full rounded-full border border-white/12 bg-[#16161B] px-4 py-2.5 text-[14px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/35 focus:bg-[#1B1B22]";
+const milkyConnectPill =
+  "w-full cursor-pointer rounded-full bg-[#F4ECE0] px-5 py-2.5 text-[14px] font-semibold text-[#0A0A0C] shadow-md transition-all duration-200 active:scale-[0.98] hover:bg-[#FFF9F0] disabled:cursor-not-allowed disabled:bg-[#E7DED0]/85 disabled:text-[#0A0A0C]/55";
+const creamyQrButton =
+  "inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F4ECE0] px-5 py-2.5 text-[13.5px] font-semibold text-[#0A0A0C] shadow-md transition-all duration-200 active:scale-[0.97] hover:bg-[#FFF9F0]";
 
 /** Only the desktop app pairs from a link at once; a browser asks, so a sent link cannot sign it in unseen. */
 export function pairsAutomatically(initialCode: string | null, desktop = typeof window !== "undefined" && Boolean(window.ogb?.workspaces)): boolean {
@@ -79,7 +80,9 @@ export function teamPage(environment: EnvironmentDescriptor | null, remembered: 
     const url = new URL(remembered);
     const loopback = url.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
     return (url.protocol === "https:" || loopback) && !url.username && !url.password && !url.hash ? url.href : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 export function pairTitle(environment: EnvironmentDescriptor | null, mode: "email" | "code" | null): string {
@@ -90,20 +93,76 @@ export function pairTitle(environment: EnvironmentDescriptor | null, mode: "emai
 
 /** A team's page whose session ended because its person is no longer in the team: one sentence, nothing that can't work. */
 export function TeamLeftPage({ team }: { team: string | null }) {
-  return <main data-team-left className="flex min-h-screen items-center justify-center bg-app px-6 text-ink">
-    <p role="status" className="max-w-[420px] text-[16px]">{t("homeLine.left", { name: team ?? t("pair.thisGrabBots", { app: productName() }) })}</p>
-  </main>;
+  return (
+    <main data-team-left className="flex min-h-screen items-center justify-center bg-[#0A0A0C] px-6 text-white">
+      <p role="status" className="max-w-[420px] text-[16px]">
+        {t("homeLine.left", { name: team ?? t("pair.thisGrabBots", { app: productName() }) })}
+      </p>
+    </main>
+  );
+}
+
+function BezelDots({ activeIndex }: { activeIndex: number }) {
+  return (
+    <div className="flex items-center gap-1.5" aria-hidden="true">
+      {[0, 1, 2, 3].map((dot) => (
+        <span
+          key={dot}
+          className={`size-1.5 rounded-full transition-colors ${dot === activeIndex ? "bg-[#F4ECE0]" : "bg-white/30"}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+function EdgeToEdgeScanner({
+  videoRef,
+  scanError,
+}: {
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  scanError: string | null;
+}) {
+  return (
+    <div
+      style={{ animation: "gbCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both" }}
+      className="relative flex min-h-0 flex-1 w-full items-center justify-center overflow-hidden rounded-[22px] bg-[#0A0A0C]"
+    >
+      <video ref={videoRef} playsInline muted className="h-full w-full object-cover" />
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between p-3">
+        <span className="rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-[#F4ECE0] backdrop-blur-md">
+          Align QR inside square
+        </span>
+        <div className="relative aspect-square w-36 max-w-[62%]">
+          <span className="absolute left-0 top-0 h-6 w-6 rounded-tl-2xl border-l-2 border-t-2 border-[#F4ECE0]" />
+          <span className="absolute right-0 top-0 h-6 w-6 rounded-tr-2xl border-r-2 border-t-2 border-[#F4ECE0]" />
+          <span className="absolute bottom-0 left-0 h-6 w-6 rounded-bl-2xl border-b-2 border-l-2 border-[#F4ECE0]" />
+          <span className="absolute bottom-0 right-0 h-6 w-6 rounded-br-2xl border-b-2 border-r-2 border-[#F4ECE0]" />
+          <span
+            style={{ animation: "gbScanSweep 2.1s ease-in-out infinite" }}
+            className="absolute inset-x-3 top-1/2 h-0.5 rounded-full bg-[#F4ECE0] shadow-[0_0_14px_#F4ECE0]"
+          />
+        </div>
+        <span className="text-[10.5px] font-medium text-white/80">Auto-connects on scan</span>
+      </div>
+      {scanError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/85 p-4 text-center text-[12px] leading-snug text-amber-200">
+          {scanError}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function PairPage({ initialCode, initialEmail = null, reason }: { initialCode: string | null; initialEmail?: string | null; reason?: string }) {
   const [code, setCode] = useState(initialCode ?? "");
   const [serverAddress, setServerAddress] = useState("");
   const [scanning, setScanning] = useState(false);
+  const [showQrCode, setShowQrCode] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const parsedTargetRef = useRef<ParsedPairingTarget | null>(null);
-  const [label, setLabel] = useState(defaultDeviceLabel());
+  const [label] = useState(defaultDeviceLabel());
   const [environment, setEnvironment] = useState<EnvironmentDescriptor | null>(null);
   const [session, setSession] = useState<SessionState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -120,11 +179,16 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
     let active = true;
     void pairWithCode({ code: initialCode, label, attemptId }).then((result) => {
       if (!active) return;
-      if (result.ok) { location.replace(pairedDestination(location.search)); return; }
+      if (result.ok) {
+        location.replace(pairedDestination(location.search));
+        return;
+      }
       setOpening(false);
       setError(result.error);
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -140,11 +204,14 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
     void readSessionState().then(setSession);
   }, []);
 
-  const isCapacitorLocal = typeof window !== "undefined" && Boolean((window as unknown as { Capacitor?: unknown }).Capacitor) && typeof location !== "undefined" && location.hostname === "localhost";
+  const isCapacitorLocal =
+    typeof window !== "undefined" &&
+    Boolean((window as unknown as { Capacitor?: unknown }).Capacitor) &&
+    typeof location !== "undefined" &&
+    location.hostname === "localhost";
   const connected = isCapacitorLocal ? false : isConnected(session);
   const emailOffered = environment?.capabilities?.emailSignIn === true;
   const cloudHome = environment?.capabilities?.cloudHome === true;
-  const ownServer = !cloudHome && environment?.capabilities?.cloudTeam !== true;
   const problem = codeProblem(code);
   const where = typeof location !== "undefined" && typeof location.protocol === "string" ? location : null;
 
@@ -241,7 +308,7 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
         };
         rafId = requestAnimationFrame(() => void tick());
       } catch {
-        if (active) setScanError("Camera permission denied — enable Camera in Android Settings or paste the pairing link below.");
+        if (active) setScanError("Camera access required — enable Camera or paste link below.");
       }
     }
 
@@ -303,293 +370,291 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
     setError(null);
   }
 
+  const canConnect =
+    !busy &&
+    (codeReady(code) || code.startsWith("omb_pair_") || /^\d{6}$/.test(code.trim()) || /^https?:\/\//i.test(serverAddress.trim()));
+  const activeDot = connected ? 3 : scanning ? 1 : mode === "email" ? 2 : 0;
+
   return (
     <div
       style={{
-        ["--color-app" as string]: "#F0E7D5",
-        ["--color-background" as string]: "#F0E7D5",
-        ["--color-card" as string]: "#FFFFFF",
-        ["--color-panel" as string]: "#FFFFFF",
-        ["--color-ink" as string]: "#141413",
-        ["--color-foreground" as string]: "#141413",
-        ["--color-ink-secondary" as string]: "#4A463F",
-        ["--color-muted-foreground" as string]: "#4A463F",
-        ["--color-hairline" as string]: "rgba(20, 20, 19, 0.22)",
-        ["--color-border" as string]: "rgba(20, 20, 19, 0.16)",
+        ["--color-app" as string]: "#0A0A0C",
+        ["--color-background" as string]: "#0A0A0C",
+        ["--color-card" as string]: "#141418",
+        ["--color-panel" as string]: "#141418",
+        ["--color-surface" as string]: "#1B1D24",
+        ["--color-inset" as string]: "#141418",
+        ["--color-ink" as string]: "#FFFFFF",
+        ["--color-foreground" as string]: "#FFFFFF",
+        ["--color-ink-secondary" as string]: "#9CA3AF",
+        ["--color-muted-foreground" as string]: "#9CA3AF",
+        ["--color-hairline" as string]: "rgba(255, 255, 255, 0.14)",
+        ["--color-border" as string]: "rgba(255, 255, 255, 0.12)",
         fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
-      className="flex h-full w-full flex-col overflow-y-auto overflow-x-hidden bg-[#F0E7D5] text-[#141413]"
+      className="fcf-pair-stage flex h-dvh w-full flex-col justify-between overflow-hidden bg-[#0A0A0C] text-white"
     >
-      <main className="relative flex flex-1 shrink-0 flex-col items-center justify-start px-5 py-8 sm:justify-center sm:px-6 sm:py-12">
-        <div className="absolute left-3 top-12 max-w-[280px]"><DesktopWorkspaceSwitcher /></div>
+      <style>{`
+        @keyframes gbCardIn {
+          from { opacity: 0; transform: translateY(10px) scale(0.985); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes gbScanSweep {
+          0%, 100% { transform: translateY(-48px); }
+          50% { transform: translateY(48px); }
+        }
+        .fcf-pair-stage .fcf-root {
+          padding: 4px 16px 0 !important;
+          border-top: 0 !important;
+          background: #0A0A0C !important;
+        }
+        .fcf-pair-stage .fcf-top,
+        .fcf-pair-stage .fcf-bottom,
+        .fcf-pair-stage .fcf-haze {
+          display: none !important;
+        }
+        .fcf-pair-stage .fcf-word {
+          margin: clamp(32px, 5vh, 48px) 0 0 !important;
+          opacity: 0.92;
+        }
+      `}</style>
 
-        {isCapacitorLocal && (
-          <div className="mb-6 flex flex-col items-center gap-3 text-center">
-            <div className="flex items-center gap-2.5">
-              <InteractiveBotAvatar type="controller" name="Xerxes" color="#377FE6" size={32} state="happy" trackPointer />
-              <InteractiveBotAvatar type="cat" name="Knull" color="#8057C8" size={32} state="happy" trackPointer />
-              <InteractiveBotAvatar type="bunny" name="Zeus" color="#E5634E" size={32} state="idle" trackPointer />
-              <InteractiveBotAvatar type="egg" name="Kraken" color="#14b3b0" size={32} state="happy" trackPointer />
-            </div>
-            <div className="text-[32px] font-medium leading-none tracking-[-0.04em] text-[#141413]">
-              GrabBots
-            </div>
-            <p className="text-[13px] font-light text-[#4A463F]">
-              The free Grok Bot alternative — pair your phone
-            </p>
-          </div>
-        )}
+      <main className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-4 pt-3 pb-1">
+        <div className="absolute left-3 top-3 z-20 max-w-[260px]">
+          <DesktopWorkspaceSwitcher />
+        </div>
 
-        <div className="w-full max-w-[420px] overflow-hidden rounded-[28px] border border-black/10 bg-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.22)]">
+        <div
+          style={{ animation: "gbCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both" }}
+          className="flex h-full max-h-[550px] w-full max-w-[392px] flex-col justify-between gap-2.5"
+        >
+          {/* ── Single Modern Curved Cobalt Card: switches cleanly between hero copy and edge-to-edge scanner ── */}
           <div
-            className="relative overflow-hidden px-7 pb-12 pt-8 text-white"
-            style={{
-              background: "linear-gradient(145deg, #141416 0%, #0A0A0C 100%)",
-            }}
+            className={`relative flex min-h-[240px] flex-1 flex-col justify-between overflow-hidden rounded-[28px] bg-[#1C47A6] text-white shadow-xl transition-all duration-200 ${
+              scanning ? "gap-2.5 p-2.5" : "gap-3 p-5"
+            }`}
           >
-            <div className="relative z-10 flex flex-col items-center gap-3 text-center">
-              <div className="eyt-white flex items-center justify-center">
-                <EyeTracker size={48} shape="Cube" eyes="Slant" follow={70} bounce={35} />
+            {scanning ? (
+              <EdgeToEdgeScanner videoRef={videoRef} scanError={scanError} />
+            ) : showQrCode && where?.origin ? (
+              <div
+                style={{ animation: "gbCardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both" }}
+                className="flex min-h-0 flex-1 items-center justify-center"
+              >
+                <div className="flex aspect-square h-full max-h-[196px] items-center justify-center rounded-[22px] bg-[#F4ECE0] p-3 shadow-md">
+                  <QRCodeSVG value={openInAppLink(where.origin, code)} size={156} level="M" bgColor="#F4ECE0" fgColor="#0A0A0C" />
+                </div>
               </div>
-              {opening ? (
-                <p role="status" className="text-[20px] font-normal tracking-[-0.02em] text-white">
-                  {cloudHome ? t("pair.openingCloud") : t("pair.connectingTo", { name: environment?.label ?? t("pair.thisGrabBots") })}
-                </p>
-              ) : (
-                <h1 className="text-[22px] font-normal tracking-[-0.02em] text-white">
-                  {pairTitle(environment, mode)}
-                </h1>
+            ) : (
+              <>
+                <div className="flex items-start justify-between gap-2">
+                  {opening ? (
+                    <p role="status" className="text-[18px] font-semibold leading-tight text-white">
+                      {cloudHome ? t("pair.openingCloud") : t("pair.connectingTo", { name: environment?.label ?? t("pair.thisGrabBots") })}
+                    </p>
+                  ) : connected ? (
+                    <div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F4ECE0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0C]">
+                        <CheckCircle2 size={12} />
+                        Paired
+                      </span>
+                      <h1 className="mt-2 text-[26px] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-white">
+                        READY TO
+                        <br />
+                        CONTROL.
+                      </h1>
+                    </div>
+                  ) : (
+                    <h1 className="text-[26px] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white">
+                      PAIR.
+                      <br />
+                      CONNECT.
+                      <br />
+                      CONTROL.
+                    </h1>
+                  )}
+                </div>
+
+                <div className="my-auto pt-1">
+                  <p className="max-w-[26ch] text-[12.5px] leading-snug text-white/90">
+                    {connected
+                      ? `${environment?.label ?? "GrabBots Squad"} is linked and synced.`
+                      : reasonWorthShowing(reason) ?? pairTitle(environment, mode)}
+                  </p>
+                  {where && unencryptedPublic(where) ? (
+                    <p role="alert" className="mt-1.5 rounded-xl bg-black/30 px-2.5 py-1 text-[11px] text-amber-200">
+                      {t("pair.notEncrypted")}
+                    </p>
+                  ) : null}
+                </div>
+              </>
+            )}
+
+            <div className={`flex shrink-0 flex-col gap-2 ${scanning ? "px-1 pb-0.5" : "pt-1"}`}>
+              {!opening && !connected && mode === "code" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setScanError(null);
+                    setShowQrCode(false);
+                    setScanning((s) => !s);
+                  }}
+                  className={creamyQrButton}
+                >
+                  {scanning ? <X size={15} /> : <Camera size={15} />}
+                  <span>{scanning ? "Close Scanner" : "Scan QR"}</span>
+                </button>
               )}
+              <div className="flex items-center justify-between text-[11px] text-white/75">
+                <BezelDots activeIndex={activeDot} />
+                {where?.origin && !connected && !opening && !scanning ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setScanning(false);
+                      setShowQrCode((v) => !v);
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1 text-[#F4ECE0] underline underline-offset-2 hover:text-white"
+                  >
+                    <QrCode size={12} />
+                    <span>{showQrCode ? "Hide QR" : "Show QR"}</span>
+                  </button>
+                ) : null}
+              </div>
             </div>
           </div>
-          <div className="relative z-10 -mt-6 rounded-t-[28px] bg-white px-7 pb-7 pt-6 text-[#141413]">
-          {where && unencryptedPublic(where) ? <p role="alert" className="mb-4 rounded-2xl border border-warning/30 bg-warning/10 px-3.5 py-2.5 text-[13px] text-warning">{t("pair.notEncrypted")}</p> : null}
-          {!opening && (
-            <>
-              <p className="text-[14px] leading-relaxed text-ink-secondary">
-                {environment && !cloudHome ? `${t("pair.version", { version: environment.version, platform: environment.platform })} ` : ""}
-                {pairIntro({ mode, sent, email, cloudHome })}
-              </p>
-              {reasonWorthShowing(reason) && !connected ? <p className="mt-3 text-[13px] text-ink-secondary">{reasonWorthShowing(reason)}</p> : null}
-              {error && cloudHome && initialCode ? <p className="mt-3 text-[13px] text-ink-secondary">{t("pair.expired", { app: productName(), open: t("cloudHome.connect"), section: t("settings.section.cloudAccount") })}</p> : null}
-              {!connected && teamPage(environment) ? <div data-team-sign-in className="mt-4 flex flex-col items-start gap-1.5">
-                <a href={teamPage(environment)!} className="rounded-full bg-[#09090b] dark:bg-white px-4 py-2 text-[14px] font-medium text-white dark:text-[#09090b]">{t("pair.team.open", { team: environment!.label })}</a>
-                <p className="text-[13px] text-ink-secondary">{t("pair.team.openHint")}</p>
-              </div> : null}
-            </>
-          )}
-        {opening ? null : connected ? (
-          <p className="mt-4 text-[14px]">
-            {t("pair.alreadyConnected")}{" "}
-            <a href="/" className="text-accent underline">
-              {t("pair.openApp")}
-            </a>
-          </p>
-        ) : mode === "email" ? (
-          <form onSubmit={submitEmail}>
-            <label className={fieldLabel} htmlFor="signin-email">
-              {t("cloudBuy.signIn.email")}
-            </label>
-            <input
-              id="signin-email"
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setSent(false);
-                setOtp("");
-              }}
-              autoComplete="email"
-              inputMode="email"
-              spellCheck={false}
-              className={input}
-            />
-            {sent ? (
-              <>
-                <label className={fieldLabel} htmlFor="signin-code">
-                  {t("pair.emailCode")}
-                </label>
+
+          {/* ── Minimal Lower Dark Controls ── */}
+          {opening ? null : connected ? (
+            <div className="shrink-0 space-y-2">
+              <a
+                href="/"
+                className="flex w-full items-center justify-between rounded-full bg-[#F4ECE0] p-1 pr-4 text-[14px] font-semibold text-[#0A0A0C] no-underline"
+              >
+                <span className="flex size-8 items-center justify-center rounded-full bg-[#0A0A0C] text-white">
+                  <ArrowRight size={15} />
+                </span>
+                <span className="flex-1 text-center">{t("pair.openApp")}</span>
+              </a>
+            </div>
+          ) : mode === "email" ? (
+            <form onSubmit={submitEmail} className="shrink-0 space-y-2">
+              <label className="sr-only" htmlFor="signin-email">
+                {t("cloudBuy.signIn.email")}
+              </label>
+              <input
+                id="signin-email"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setSent(false);
+                  setOtp("");
+                }}
+                placeholder="Email address"
+                autoComplete="email"
+                inputMode="email"
+                spellCheck={false}
+                className={darkInput}
+              />
+              {sent && (
                 <input
                   id="signin-code"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
-                  placeholder="12345678"
+                  placeholder="8-digit sign-in code"
                   autoComplete="one-time-code"
                   inputMode="numeric"
                   spellCheck={false}
-                  className={`${input} font-mono text-[15px] tracking-[0.12em]`}
+                  className={`${darkInput} font-mono tracking-[0.14em]`}
                 />
-                <label className={fieldLabel} htmlFor="signin-label">
-                  {t("pair.deviceLabel")}
-                </label>
-                <input id="signin-label" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={80} className={input} />
-              </>
-            ) : null}
-            {error ? <p className="mt-3 text-[13px] text-danger">{error}</p> : null}
-            <button type="submit" disabled={busy || !email.includes("@") || (sent && otp.replace(/\D/g, "").length < 8)} className={button}>
-              {t(busy ? (sent ? "pair.signingIn" : "pair.sending") : sent ? "pair.signIn" : "cloudBuy.signIn.send")}
-            </button>
-            {sent ? (
-              <button type="button" onClick={() => setSent(false)} className="mt-3 w-full text-[13px] text-ink-secondary underline">
-                {t("pair.resend")}
+              )}
+              {error && <p className="px-2 text-[12px] text-rose-400">{error}</p>}
+              <button
+                type="submit"
+                disabled={busy || !email.includes("@") || (sent && otp.replace(/\D/g, "").length < 8)}
+                className={milkyConnectPill}
+              >
+                {t(busy ? (sent ? "pair.signingIn" : "pair.sending") : sent ? "pair.signIn" : "cloudBuy.signIn.send")}
               </button>
-            ) : null}
-            <button type="button" onClick={() => switchMode("code")} className="mt-3 w-full text-[13px] text-ink-secondary underline">
-              {t("pair.useCode")}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={submitCode}>
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary">
-                <QrCode size={14} aria-hidden="true" />
-                Pair with Desktop or Server
-              </span>
               <button
                 type="button"
-                onClick={() => {
-                  setScanError(null);
-                  setScanning((s) => !s);
-                }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0A0A0C] px-3.5 py-1.5 text-[12px] font-medium text-[#F0E7D5] shadow-xs transition-opacity hover:opacity-90 active:scale-[0.98]"
+                onClick={() => switchMode("code")}
+                className="w-full py-0.5 text-center text-[11.5px] text-white/65 underline underline-offset-2 hover:text-white"
               >
-                {scanning ? <X size={13} /> : <Camera size={13} />}
-                {scanning ? "Close scanner" : "Scan QR"}
+                {t("pair.useCode")}
               </button>
-            </div>
-            {scanning && (
-              <div className="relative mb-4 overflow-hidden rounded-[26px] border border-white/15 bg-[#0A0A0C] shadow-lg">
-                <video ref={videoRef} playsInline muted className="aspect-square max-h-64 w-full object-cover" />
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between p-4">
-                  <span className="rounded-full bg-black/65 px-3 py-1 text-[11px] font-normal text-[#F0E7D5] backdrop-blur-md">
-                    Align desktop QR code inside frame
+            </form>
+          ) : (
+            <form onSubmit={submitCode} className="shrink-0 space-y-2">
+              {teamPage(environment) ? (
+                <div data-team-sign-in className="flex justify-center">
+                  <a href={teamPage(environment)!} className="rounded-full bg-[#1C47A6] px-4 py-1.5 text-[12.5px] font-medium text-white no-underline">
+                    {t("pair.team.open", { team: environment!.label })}
+                  </a>
+                </div>
+              ) : null}
+
+              <div className="flex items-center justify-between px-1 text-[11.5px] text-white/60">
+                <label htmlFor="pair-code">{t("pair.code")}</label>
+                {initialCode && code === initialCode ? (
+                  <span id="pair-code-from-link" className="text-[11px] text-[#F4ECE0]">{t("pair.fromLink")}</span>
+                ) : null}
+              </div>
+
+              <input
+                id="pair-code"
+                value={code}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (!applyPastedLinkOrCode(v)) {
+                    setCode(v);
+                    setAttemptId(newAttemptId());
+                  }
+                }}
+                placeholder="Code or grabbots:// link"
+                aria-describedby={initialCode && code === initialCode ? "pair-code-from-link" : undefined}
+                autoComplete="one-time-code"
+                spellCheck={false}
+                className={`${darkInput} font-mono tracking-[0.04em]`}
+              />
+
+              {problem && !code.startsWith("omb_pair_") ? (
+                <p role="alert" className="px-2 text-[11.5px] text-rose-400">{problem}</p>
+              ) : error ? (
+                <p className="px-2 text-[11.5px] text-rose-400">{error}</p>
+              ) : null}
+
+              <button type="submit" disabled={!canConnect} className={milkyConnectPill}>
+                {busy ? (
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                    {t("pair.connecting")}
                   </span>
-                  <div className="relative size-40">
-                    <span className="absolute left-0 top-0 h-5 w-5 rounded-tl-xl border-l-2 border-t-2 border-[#F0E7D5]" />
-                    <span className="absolute right-0 top-0 h-5 w-5 rounded-tr-xl border-r-2 border-t-2 border-[#F0E7D5]" />
-                    <span className="absolute bottom-0 left-0 h-5 w-5 rounded-bl-xl border-b-2 border-l-2 border-[#F0E7D5]" />
-                    <span className="absolute bottom-0 right-0 h-5 w-5 rounded-br-xl border-b-2 border-r-2 border-[#F0E7D5]" />
-                    <span className="absolute inset-x-2 top-1/2 h-0.5 -translate-y-1/2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
-                  </div>
-                  <span className="text-[10.5px] text-white/75">Auto-connects on scan</span>
+                ) : (
+                  t("pair.connect")
+                )}
+              </button>
+
+              {emailOffered ? (
+                <div className="flex justify-end px-1 text-[11px] text-white/65">
+                  <button
+                    type="button"
+                    onClick={() => switchMode("email")}
+                    className="inline-flex cursor-pointer items-center gap-1 underline underline-offset-2 hover:text-white"
+                  >
+                    <Mail size={11} />
+                    <span>Email sign-in</span>
+                  </button>
                 </div>
-                {scanError && <p className="bg-black/85 p-3 text-[12px] text-amber-300">{scanError}</p>}
-              </div>
-            )}
-            <label className={fieldLabel} htmlFor="pair-server-address">
-              Paste link or Server URL (from Desktop app)
-            </label>
-            <input
-              id="pair-server-address"
-              type="text"
-              value={serverAddress}
-              onChange={(e) => {
-                const v = e.target.value;
-                setServerAddress(v);
-                applyPastedLinkOrCode(v);
-              }}
-              placeholder="grabbots://pair?... or http://192.168.x.x:8799"
-              autoCapitalize="none"
-              spellCheck={false}
-              className={input}
-            />
-            <label className={fieldLabel} htmlFor="pair-code">
-              {t("pair.code")}
-            </label>
-            <input
-              id="pair-code"
-              value={code}
-              onChange={(e) => {
-                const v = e.target.value;
-                if (!applyPastedLinkOrCode(v)) {
-                  setCode(v);
-                  setAttemptId(newAttemptId());
-                }
-              }}
-              placeholder="XXXX-XXXX-XXXX"
-              aria-describedby={initialCode && code === initialCode ? "pair-code-from-link" : undefined}
-              autoComplete="one-time-code"
-              autoCapitalize="characters"
-              spellCheck={false}
-              className={`${input} font-mono text-[15px] tracking-[0.12em]`}
-            />
-            {initialCode && code === initialCode ? <p id="pair-code-from-link" className="mt-1 text-[12px] text-ink-secondary">{t("pair.fromLink")}</p> : null}
-            <label className={fieldLabel} htmlFor="pair-label">
-              {t("pair.deviceLabel")}
-            </label>
-            <input id="pair-label" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={80} className={input} />
-            {problem && !code.startsWith("omb_pair_") ? <p role="alert" className="mt-3 text-[13px] text-danger">{problem}</p> : error ? <p className="mt-3 text-[13px] text-danger">{error}</p> : null}
-            <button
-              type="submit"
-              disabled={busy || (!codeReady(code) && !code.startsWith("omb_pair_") && !/^\d{6}$/.test(code.trim()) && !/^https?:\/\//i.test(serverAddress.trim()))}
-              className={button}
-            >
-              {busy ? (
-                <span className="inline-flex items-center justify-center gap-2">
-                  <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                  {t("pair.connecting")}
-                </span>
-              ) : (
-                t("pair.connect")
-              )}
-            </button>
-            {where?.origin && !isCapacitorLocal ? (
-              <div className="mt-4 flex flex-col items-center gap-2.5 rounded-2xl border border-hairline/40 bg-inset/60 p-4 text-center">
-                <div data-pair-qr="" className="rounded-xl bg-white p-2.5 shadow-sm">
-                  <QRCodeSVG value={openInAppLink(where.origin, code)} size={140} level="M" bgColor="#ffffff" fgColor="#111111" />
-                </div>
-                <p className="text-[12px] text-ink-secondary">
-                  {t("pair.onPhone")}{" "}
-                  <a href={openInAppLink(where.origin, code)} className="text-accent underline">{t("pair.openInApp", { app: productName() })}</a>
-                </p>
-              </div>
-            ) : null}
-            {ownServer ? (
-              <p className="mt-3 text-[13px] text-ink-secondary">
-                {t("pair.noCode")} <code className="select-all rounded bg-inset px-1.5 py-0.5 text-[12px] text-ink">npx grabbots pair</code>
-              </p>
-            ) : null}
-            {emailOffered ? (
-              <p className="mt-5 border-t border-hairline/40 pt-4 text-[13px] text-ink-secondary">
-                {t("pair.invitedByEmail")}{" "}
-                <button type="button" onClick={() => switchMode("email")} className="text-accent underline">
-                  {t("pair.useEmail")}
-                </button>
-              </p>
-            ) : null}
-            <p className="mt-4 text-center">
-              <a href="/" className="text-[12px] text-ink-secondary underline underline-offset-2 hover:text-ink">
-                Back to This computer
-              </a>
-            </p>
-          </form>
-        )}
-        </div>
+              ) : null}
+            </form>
+          )}
         </div>
       </main>
-      <div className={isCapacitorLocal ? "shrink-0" : "shrink-0 md:hidden"}>
-        <FuzzyCritterFooter
-          wordmark="GrabBots"
-          name="GrabBots"
-          tagline="The free Grok Bot alternative — paired mobile companion."
-          copyright="© 2026 GrabBots Contributors"
-          columns={[
-            {
-              title: "Mobile",
-              links: [
-                { label: "Pair QR", href: "#pair-code" },
-                { label: "Releases", href: "https://github.com/GrabbyGrabby/GrabBots/releases" },
-              ],
-            },
-            {
-              title: "Open Source",
-              links: [
-                { label: "GitHub", href: "https://github.com/GrabbyGrabby/GrabBots" },
-                { label: "Apache 2.0", href: "https://github.com/GrabbyGrabby/GrabBots/blob/main/LICENSE" },
-              ],
-            },
-          ]}
-        />
+
+      <div className="shrink-0">
+        <FuzzyCritterFooter wordmark="GrabBots" dropLabel="" />
       </div>
     </div>
   );

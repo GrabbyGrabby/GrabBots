@@ -1,6 +1,7 @@
 // MausBot Relay host tokens: `POST /v1/installations/self/relay-token`. The relay checks them offline with the public
 // key only, so this Worker's secret is the one thing that can let a computer onto the relay. Wire format: the
 // companion's e2e README, section 9 ("Relay token" and "Control plane endpoint").
+import { createPrivateKey, createPublicKey } from "node:crypto";
 import { z } from "zod";
 
 import { errorResponse, HTTPError, json, readBoundedJSON } from "./http";
@@ -11,7 +12,7 @@ export const RELAY_TOKEN_TTL_S = 12 * 60 * 60;
 export const RELAY_REFRESH_AFTER_S = 60 * 60;
 export const RELAY_TOKEN_LIMIT = 60;
 const ADOPTION_WINDOW_MS = 30 * 24 * HOUR_MS;
-const RELAY_HOST = /^relay[1-9][0-9]?\.openmausbot\.com$/;
+const RELAY_HOST = /^relay[1-9][0-9]?\.(?:grabots\.fun|grabbots\.com|openmausbot\.com)$/;
 const KID = /^k[0-9]{1,3}$/;
 const VERSION = /^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,6}$/;
 const UUIDISH = /^[0-9a-f-]{36}$/;
@@ -63,6 +64,20 @@ export async function importSigningSeed(seed: Uint8Array): Promise<CryptoKey> {
   der.set([0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20]);
   der.set(seed, 16);
   return crypto.subtle.importKey("pkcs8", der, { name: "Ed25519" }, false, ["sign"]);
+}
+
+export function relayPublicKeys(env: Env): Record<string, string> | null {
+  const vars = env as unknown as Partial<Record<string, unknown>>;
+  const secret = vars.RELAY_TOKEN_SIGNING_KEY;
+  const kid = typeof vars.RELAY_TOKEN_KID === "string" ? vars.RELAY_TOKEN_KID : "k1";
+  const seed = typeof secret === "string" ? fromB64u(secret.trim()) : null;
+  if (!seed || seed.length !== 32 || !KID.test(kid)) return null;
+  const der = Buffer.alloc(48);
+  der.set([0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20]);
+  der.set(seed, 16);
+  const priv = createPrivateKey({ key: der, format: "der", type: "pkcs8" });
+  const jwk = createPublicKey(priv).export({ format: "jwk" }) as { x?: string };
+  return typeof jwk.x === "string" ? { [kid]: jwk.x } : null;
 }
 
 const listVar = (value: unknown): string[] =>
