@@ -214,9 +214,44 @@ async function main() {
     return;
   }
 
+  const initScriptPath = path.join(capacitorProjectDir, "maven-mirror.init.gradle");
+  writeFileSync(
+    initScriptPath,
+    `def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2"
+def rewriteRepo = { ArtifactRepository repo ->
+    if (repo instanceof MavenArtifactRepository) {
+        def url = repo.url.toString()
+        if (url.startsWith("https://repo.maven.apache.org/maven2") || url.startsWith("https://repo1.maven.org/maven2")) {
+            repo.url = uri(mirrorUrl)
+        }
+    }
+}
+
+beforeSettings { settings ->
+    settings.pluginManagement {
+        repositories {
+            all rewriteRepo
+        }
+    }
+}
+
+allprojects {
+    buildscript {
+        repositories {
+            all rewriteRepo
+        }
+    }
+    repositories {
+        all rewriteRepo
+    }
+}
+`,
+    "utf8",
+  );
+
   const gradleTask = releaseBuild ? "assembleRelease" : "assembleDebug";
   console.log(`\n[GrabBots APK] Building ${gradleTask}...`);
-  if (!runStep(gradlew, [gradleTask], capacitorProjectDir)) {
+  if (!runStep(gradlew, ["--init-script", initScriptPath, gradleTask], capacitorProjectDir)) {
     process.exitCode = 1;
     return;
   }
