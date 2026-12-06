@@ -804,19 +804,14 @@ export function DuskDownloadPage({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
               {CAPABILITY_CARDS.map((card, idx) => {
                 const spanCls = idx === 0 || idx === 3 || idx === 4 ? "md:col-span-3" : "md:col-span-3";
-                const variant =
-                  idx === 0
-                    ? "bg-[#0A0A0C] text-[#F0E7D5] border-white/10"
-                    : idx === 1
-                      ? "bg-[#D9EFE4] text-[#0D3B26] border-[#0D3B26]/10"
-                      : idx === 2
-                        ? "bg-[#F3EFE6] text-[#141413] border-black/10"
-                        : idx === 3
-                          ? "bg-[#E8DCE3] text-[#141413] border-black/10"
-                          : idx === 4
-                            ? "bg-[#F3EFE6] text-[#141413] border-black/10"
-                            : "bg-[#0A0A0C] text-[#F0E7D5] border-white/10";
-                const isDark = idx === 0 || idx === 5;
+                const isDark = idx === 0 || idx === 3 || idx === 4;
+                const variant = isDark
+                  ? "bg-[#0A0A0C] text-[#F0E7D5] border-white/10"
+                  : idx === 1
+                    ? "bg-[#D9EFE4] text-[#0D3B26] border-[#0D3B26]/10"
+                    : idx === 2
+                      ? "bg-[#F3EFE6] text-[#141413] border-black/10"
+                      : "bg-[#E8DCE3] text-[#141413] border-black/10";
                 const iconCls = isDark
                   ? "border-white/15 bg-white/10 text-[#F0E7D5]"
                   : "border-black/10 bg-black/5 text-current";
