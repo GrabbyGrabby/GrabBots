@@ -285,7 +285,10 @@ export function DuskDownloadPage({
     const lenis = new Lenis({
       wrapper: container,
       content,
-      duration: 1.1,
+      lerp: 0.08,
+      duration: 1.45,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.1,
       smoothWheel: true,
     });
 
@@ -298,12 +301,14 @@ export function DuskDownloadPage({
     };
     rafId = requestAnimationFrame(raf);
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-gsap-card]");
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-gsap-card]", content);
       cards.forEach((el, idx) => {
         gsap.fromTo(
           el,
-          { y: 38, opacity: 0, scale: 0.97 },
+          { y: 32, opacity: 0, scale: 0.98 },
           {
             y: 0,
             opacity: 1,
@@ -321,10 +326,30 @@ export function DuskDownloadPage({
           },
         );
       });
-    }, content);
+    });
+
+    mm.add("(max-width: 767px)", () => {
+      const stackCards = gsap.utils.toArray<HTMLElement>("[data-feature-stack-card]", content);
+      stackCards.forEach((el, idx) => {
+        const nextCard = stackCards[idx + 1];
+        if (!nextCard) return;
+        gsap.to(el, {
+          scale: 0.94,
+          opacity: 0.88,
+          ease: "none",
+          scrollTrigger: {
+            trigger: nextCard,
+            scroller: container,
+            start: "top 82%",
+            end: "top 24%",
+            scrub: true,
+          },
+        });
+      });
+    });
 
     return () => {
-      ctx.revert();
+      mm.revert();
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
@@ -437,9 +462,18 @@ export function DuskDownloadPage({
         ["--color-border" as string]: "rgba(20, 20, 19, 0.16)",
         fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
-      className="relative h-full w-full overflow-y-auto overflow-x-hidden bg-[#F0E7D5] text-[#141413]"
+      className="relative h-full w-full overflow-y-auto overflow-x-clip bg-[#F0E7D5] text-[#141413]"
     >
       <style>{`
+        @media (max-width: 767px) {
+          .grab-stack-card {
+            position: sticky;
+            top: var(--stack-top, 5rem);
+            z-index: var(--stack-z, 1);
+            transform-origin: center top;
+            will-change: transform;
+          }
+        }
         @keyframes grabTapeScroll {
           0% { transform: translate3d(0, 0, 0); }
           100% { transform: translate3d(-50%, 0, 0); }
@@ -824,9 +858,14 @@ export function DuskDownloadPage({
                   <motion.article
                     key={card.title}
                     data-gsap-card=""
+                    data-feature-stack-card=""
+                    style={{
+                      ["--stack-top" as string]: `${76 + idx * 14}px`,
+                      ["--stack-z" as string]: idx + 1,
+                    }}
                     whileHover={{ y: -4, scale: 1.01 }}
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className={`flex flex-col justify-between gap-6 rounded-[28px] border p-7 shadow-[0_12px_36px_-20px_rgba(0,0,0,0.22)] ${spanCls} ${variant}`}
+                    className={`grab-stack-card flex flex-col justify-between gap-6 rounded-[28px] border p-7 shadow-[0_14px_40px_-18px_rgba(0,0,0,0.28)] max-md:mb-6 ${spanCls} ${variant}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className={`flex size-10 items-center justify-center rounded-2xl border ${iconCls}`}>
