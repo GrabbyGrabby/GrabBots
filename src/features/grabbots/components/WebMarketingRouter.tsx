@@ -1,7 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { DuskDownloadPage } from "./DuskDownloadPage";
-import { IntegrationsPage } from "./IntegrationsPage";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { MARKETING_PAGES, WebMarketingPage } from "./WebMarketingPage";
+
+const IntegrationsPage = lazy(() =>
+  import("./IntegrationsPage").then((mod) => ({ default: mod.IntegrationsPage })),
+);
+const DuskDownloadPage = lazy(() =>
+  import("./DuskDownloadPage").then((mod) => ({ default: mod.DuskDownloadPage })),
+);
 
 function normalizePath(raw: string): string {
   const clean = raw.replace(/\/+$/, "") || "/";
@@ -35,12 +40,20 @@ export function WebMarketingRouter() {
   }, []);
 
   if (path === "/integrations") {
-    return <IntegrationsPage />;
+    return (
+      <Suspense fallback={null}>
+        <IntegrationsPage />
+      </Suspense>
+    );
   }
 
   if (path in MARKETING_PAGES) {
     return <WebMarketingPage path={path} onNavigate={navigate} />;
   }
 
-  return <DuskDownloadPage onNavigate={navigate} returnToFooter={returnToFooter} />;
+  return (
+    <Suspense fallback={null}>
+      <DuskDownloadPage onNavigate={navigate} returnToFooter={returnToFooter} />
+    </Suspense>
+  );
 }

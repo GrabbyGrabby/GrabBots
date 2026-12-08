@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, Loader2, Menu } from "lucide-react";
 import { CLOUD_LINK_SETTINGS, openBot, StoreProvider, useStore } from "@/state/store";
 import { sameFields, useStoreSelector } from "@/state/store-select";
@@ -20,10 +20,8 @@ import { cloudAccountBridge, openCloudOnWeb } from "@/lib/cloud-add-web";
 import { parseComputerHelp } from "@/lib/computer-control";
 import { viewerClosedRelease } from "@/components/computer-takeover";
 import { Sidebar } from "@/components/Sidebar";
-import { GrabBotsOverviewPage } from "@/features/grabbots";
 import { ChatView } from "@/components/ChatView";
 import { HandoffExchangeHost } from "@/components/HandoffExchange";
-import { GroupView } from "@/components/GroupView";
 import { ForkPanel } from "@/components/ForkPanel";
 import { SIDEBAR_AND_NARROW_PANEL_FIT, SIDEBAR_AND_PANEL_FIT, SIDEBAR_INLINE, TWO_SIDE_PANELS_FIT, useMediaQuery } from "@/lib/use-media-query";
 import { anySidePanel, sidebarFoldsForPanel, type OpenSidePanels } from "@/lib/sidebar-fold";
@@ -89,13 +87,22 @@ import { loadingLine } from "@/lib/app-loading";
 import { useAiSwitchKeeper } from "@/lib/ai-switch";
 import { useChiefStepOpen } from "@/lib/default-bot";
 import { useSessionEnded } from "@/lib/session-ended";
-import { PairPage } from "./pair/PairPage";
 import { clearMobileConnection } from "./lib/mobile-connection";
 import { WebPanelPage } from "@/components/WebPanelPage";
 import { AppPreviewPanel } from "@/components/published-apps/AppPreviewPanel";
 import { FilePreviewPanel } from "@/components/FilePreviewPanel";
 import { refreshPublishedApps } from "@/lib/own-published-apps";
 import { serverFetch } from "@/lib/relay-server";
+
+const LazyGrabBotsOverviewPage = lazy(() =>
+  import("@/features/grabbots/components/GrabBotsOverviewPage").then((mod) => ({ default: mod.GrabBotsOverviewPage })),
+);
+const LazyPairPage = lazy(() =>
+  import("./pair/PairPage").then((mod) => ({ default: mod.PairPage })),
+);
+const LazyGroupView = lazy(() =>
+  import("@/components/GroupView").then((mod) => ({ default: mod.GroupView })),
+);
 
 function Shell({ viewer }: { viewer: WelcomeViewer | null }) {
   const { state, dispatch } = useStore();
@@ -405,13 +412,15 @@ function Shell({ viewer }: { viewer: WelcomeViewer | null }) {
         onClose={closeDrawer}
       />}
       {state.activeView === "overview" ? (
-        <GrabBotsOverviewPage
-          onOpenChat={(botId) => {
-            if (botId) dispatch({ type: "select", id: botId });
-            else dispatch({ type: "showChat" });
-          }}
-          onOpenFiles={() => dispatch({ type: "showFiles" })}
-        />
+        <Suspense fallback={null}>
+          <LazyGrabBotsOverviewPage
+            onOpenChat={(botId) => {
+              if (botId) dispatch({ type: "select", id: botId });
+              else dispatch({ type: "showChat" });
+            }}
+            onOpenFiles={() => dispatch({ type: "showFiles" })}
+          />
+        </Suspense>
       ) : state.activeView === "team-map" ? (
         <TeamMapPage />
       ) : state.activeView === "files" ? (
@@ -444,7 +453,9 @@ function Shell({ viewer }: { viewer: WelcomeViewer | null }) {
       ) : chiefStep ? (
         <EmptyChatShell />
       ) : group ? (
-        <GroupView key={group.id} group={group} />
+        <Suspense fallback={null}>
+          <LazyGroupView key={group.id} group={group} />
+        </Suspense>
       ) : bot ? (
         <HandoffExchangeHost bot={chatBot ?? bot}><ChatView bot={chatBot ?? bot} /></HandoffExchangeHost>
       ) : noEngines ? (
@@ -566,7 +577,11 @@ export default function App() {
   const ended = useSessionEnded();
   if (ended) {
     clearMobileConnection();
-    return <PairPage initialCode={null} reason={t("pair.sessionEnded")} />;
+    return (
+      <Suspense fallback={null}>
+        <LazyPairPage initialCode={null} reason={t("pair.sessionEnded")} />
+      </Suspense>
+    );
   }
   return <WorkspaceBackupRecovery><Application /></WorkspaceBackupRecovery>;
 }

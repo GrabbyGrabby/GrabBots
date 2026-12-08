@@ -47,7 +47,26 @@ const include = [
 export default defineConfig({
   plugins: [react(), tailwindcss(), railPage()],
   build: {
-    rollupOptions: { input: { index: page("./index.html"), rail: page("./rail.html") } },
+    rollupOptions: {
+      input: { index: page("./index.html"), rail: page("./rail.html") },
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/.pnpm/react-dom@") || id.includes("node_modules/.pnpm/react@")) {
+            return "vendor-react";
+          }
+          if (
+            id.includes("react-markdown") || id.includes("remark-") || id.includes("rehype-")
+            || id.includes("unified") || id.includes("mdast-") || id.includes("micromark") || id.includes("hast-")
+          ) {
+            return "vendor-markdown";
+          }
+          if (id.includes("framer-motion") || id.includes("gsap") || id.includes("lenis")) {
+            return "vendor-motion";
+          }
+          return undefined;
+        },
+      },
+    },
   },
   define: {
     __APP_VERSION__: JSON.stringify(version),
@@ -84,7 +103,7 @@ export default defineConfig({
     // packager output lands inside the repo — its HTML files must never
     // trigger dev full-page reloads
     watch: {
-      ignored: ["**/release/**", "**/build/**", "**/dist/**", "**/electron/resources/**", "**/reference_repos/**", "**/.grabbots-data/**", "**/dist-native/**", "**/.agents/**"],
+      ignored: ["**/release/**", "**/build/**", "**/dist/**", "**/electron/resources/**", "**/reference_repos/**", "**/.grabbots-data/**", "**/.grabbots-preview/**", "**/.tools/**", "**/dist-native/**", "**/.agents/**"],
     },
     // the harness server owns every provider process; the app only ever
     // talks to /api — clients hold no transports

@@ -1,6 +1,4 @@
-@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
-@import "@ui-sdk/core/web.css" layer(components);
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";

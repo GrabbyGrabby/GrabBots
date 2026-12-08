@@ -3,7 +3,7 @@ import { ArrowRight, Camera, CheckCircle2, Loader2, Mail, QrCode, X } from "luci
 import jsQR from "jsqr";
 import { QRCodeSVG } from "qrcode.react";
 import { DesktopWorkspaceSwitcher } from "../components/DesktopWorkspaceSwitcher";
-import FuzzyCritterFooter from "../components/ui/fuzzy-critter-footer";
+import LazyFuzzyCritterFooter from "../components/ui/LazyFuzzyCritterFooter";
 import { productName } from "../lib/brand";
 import {
   isMarketingWebsiteOrigin,
@@ -654,7 +654,7 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
       </main>
 
       <div className="shrink-0">
-        <FuzzyCritterFooter wordmark="GrabBots" dropLabel="" />
+        <LazyFuzzyCritterFooter wordmark="GrabBots" dropLabel="" />
       </div>
     </div>
   );

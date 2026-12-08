@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ArrowRight, FolderOpen } from "lucide-react";
 
-import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
+import LazyFuzzyCritterFooter from "@/components/ui/LazyFuzzyCritterFooter";
 import { WindowDragStrip } from "@/components/DesktopCapabilities";
 import { DownloadsHub } from "./DownloadsHub";
 import { HeroSection } from "./HeroSection";
@@ -80,7 +80,7 @@ export function GrabBotsOverviewPage({ onOpenChat, onOpenFiles }: GrabBotsOvervi
         </div>
 
         {/* Footer sits outside the max-w container so it stretches full width */}
-        <FuzzyCritterFooter
+        <LazyFuzzyCritterFooter
           wordmark="GrabBots"
           name="GrabBots"
           tagline="Your AI squad with its own PC, memory, and live chat pages."

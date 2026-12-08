@@ -34,7 +34,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 import { EyeTracker } from "@/components/EyeTracker";
-import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
+import LazyFuzzyCritterFooter from "@/components/ui/LazyFuzzyCritterFooter";
 import {
   CalendarBrandIcon,
   FigmaBrandIcon,
@@ -1003,7 +1003,7 @@ export function DuskDownloadPage({
         </main>
 
         {/* ── Fixed FuzzyCritterFooter (black GrabBots wordmark) ──────────── */}
-        <FuzzyCritterFooter
+        <LazyFuzzyCritterFooter
           wordmark="GrabBots"
           name="GrabBots"
           tagline="The free Grok Bot alternative — your AI workspace on Windows, Linux, and Android APK."

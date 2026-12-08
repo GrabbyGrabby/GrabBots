@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, Search } from "lucide-react";
 
 import { EyeTracker } from "@/components/EyeTracker";
-import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
+import LazyFuzzyCritterFooter from "@/components/ui/LazyFuzzyCritterFooter";
 import {
   CalendarBrandIcon,
   FigmaBrandIcon,
@@ -352,7 +352,7 @@ export function IntegrationsPage() {
           )}
         </main>
 
-        <FuzzyCritterFooter
+        <LazyFuzzyCritterFooter
           wordmark="GrabBots"
           name="GrabBots"
           tagline="The free Grok Bot alternative — 60+ connectors on Windows, Linux, and Android APK."
