@@ -16,6 +16,7 @@ const sharedEnv = {
   OMB_PORT: process.env.OMB_PORT ?? "8799",
   OMB_UI_PORT: process.env.OMB_UI_PORT ?? "5199",
   OMB_DEV_TRUST_LOCAL_BROWSER: process.env.OMB_DEV_TRUST_LOCAL_BROWSER ?? "1",
+  OMB_CONTROL_PLANE_URL: process.env.OMB_CONTROL_PLANE_URL ?? "https://accounts.grabots.fun",
   GRABBOTS_ENABLE_DEFAULT_SQUAD: process.env.GRABBOTS_ENABLE_DEFAULT_SQUAD ?? "1",
 };
 

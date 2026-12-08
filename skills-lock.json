@@ -1,0 +1,2028 @@
+{
+  "skills": {
+    "0xwork": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "25c469de9be4bd532057f979adc6e933cf339677ce8ed7fc37dd294ded618ea9",
+      "skillPath": "0xwork/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "1claw": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f3410116bdc81cff63b0b9bd67f984b2b8de945d61dbb0da6fe7e7c24a62a499",
+      "skillPath": "1claw/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Base Account": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "800bbeb32aeaef3fe177cefe3186317811ae2a8260a16d3c675a2584661f14fe",
+      "skillPath": "base-account/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Base Deploy": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "96406f8fc1713d60462e33aab4e7b7a87bff9561da8d4ff129a4f19d8d82f318",
+      "skillPath": "base-deploy/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Base Network": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "4b6042626dc2b30d8eaf32ab249e32570541354e1eea14ed8e63ca35a294f263",
+      "skillPath": "base-network/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Base Node": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d7471f0d3f4bb81772afc6a5e71c8982539400ecc58d86acd091839a8b43f9f5",
+      "skillPath": "base-node/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Building Blocks": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6f3337ef967639b92c27f1dd722169674c3db4c4318c522c316ec373c3236d28",
+      "skillPath": "ethskills-building-blocks/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Contract Addresses": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f4150f0959a1e67d90d43d577954f444511b7842074789bb61d11c9dabf244b7",
+      "skillPath": "ethskills-addresses/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Frontend Playbook": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "8f4cf5d05025edc3e95e72887c2c2be4a8deee34a5addd728b123f6fced51282",
+      "skillPath": "ethskills-frontend-playbook/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Frontend UX": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f0390b4c884e4ab5e398adba9b4f815787903091f6d1eb21f9b57f5c5823bc16",
+      "skillPath": "ethskills-frontend-ux/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Gas & Costs": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "1834bf482b44a598f2cdf7ef70f9a15f4e5c4478febc4806b55122da8fc1f002",
+      "skillPath": "ethskills-gas/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Indexing": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "1c3c096731e48173d85d6a17be6ece89cb3051d9da36fb99dab79ff5fb28ede3",
+      "skillPath": "ethskills-indexing/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Layer 2s": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "06c66706f5d6000d4e627afa10b79b0cb859226b038face33e4484eff37d7b10",
+      "skillPath": "ethskills-l2s/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "MiniKit to Farcaster": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2ba43dbdcf39297815aa6447a74c57c7e0f248cdbcbb843b4365eb29cddf64d7",
+      "skillPath": "base-minikit/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Orchestration": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "4b0b6ada67abb5e1fcd0c06d579a806c5355d690895b074fd31b93b46228df25",
+      "skillPath": "ethskills-orchestration/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "QA Checklist": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d973271679966eabdbe496c476fadaf8071321a0c1a3452479e8720f09285f87",
+      "skillPath": "ethskills-qa/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Security": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b9495e3dc5d957c98c2cffa993d1c537ee9458b166fe056d8db78f1b313fae09",
+      "skillPath": "ethskills-security/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Smart Contract Audit": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "5fb8195ec14f378e1b0f304d8198ad6593782ea590c7f9c162f7d4436dbc62c0",
+      "skillPath": "ethskills-audit/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Standards": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "c15150c8d01958c8016837b371079d384d4929d045e5d04e303d6e3e0e1be752",
+      "skillPath": "ethskills-standards/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Testing": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "87a19efdf1ee5f452dd0890a4291de7fe490100512935b4c67143c89baec143b",
+      "skillPath": "ethskills-testing/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Tools": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "8a38444c0518a99c9869da2868bbb16b31462e71d6e8754d14edbf812414ba77",
+      "skillPath": "ethskills-tools/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Uniswap CCA": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "1b310f521353971344e6ac1f31442b4608e975ffc7b03ab225f81e15ef8b6dbc",
+      "skillPath": "uniswap-cca/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Uniswap Driver": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "ec563fb24c5ca915446d0abd3eb86401840f37c7d441ef875e76dcd4b9a1326d",
+      "skillPath": "uniswap-driver/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Uniswap Hooks": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b86b585e6618e057ea6f7781df89862192a08450f1bae0f542208dfbebd5a02d",
+      "skillPath": "uniswap-hooks/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Uniswap Trading": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "8dc059f1fdb5431da269125b918c732c82cfdc9f7f644113df3003612c28089c",
+      "skillPath": "uniswap-trading/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Uniswap Viem": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "124baa6b74a91e60bbda88b69cb55e45e2feea20a62e08703ad3932b5c7543ee",
+      "skillPath": "uniswap-viem/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Wallets": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "7c08c34b3358e84adfd66c21aab53a4a1d2a89b45bef093c7dc533b4d471f5b2",
+      "skillPath": "ethskills-wallets/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "Why Ethereum": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "05c017245fe99dd80bdea9e5d1713625b766467e04779324a6039c6141ac0cb6",
+      "skillPath": "ethskills-why/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "ab-testing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "56e4fd344bf686d5d3a083b2728a9fd65f173f047a6535eeb05712dd7ee10f13",
+      "skillPath": "skills/ab-testing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "academy-guide": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "cc7e2ace6f4953fc564189865fb5529ba557a322826bbc73f3599d6441ce741f",
+      "skillPath": "skills/academy-guide/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "accessibility-engineering": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "a707e1fa740914470fbc9544eb725e08e9c7816cafad6bd4ed5f4e0d44b23170",
+      "skillPath": "skills/accessibility-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "ad-creative": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "21f151626df70971bfe3c768f0d180eb063e877e00c66bd740e02cbc24324828",
+      "skillPath": "skills/ad-creative/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ads": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "e17bd2849ceed2e196a1988516f28f9b498334c2990a34be5d68ac1ee9877707",
+      "skillPath": "skills/ads/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "aeon-autoresearch": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "4c67031ab994240ac96a39ae2c375670fed5d4e5ed81263553d52485aacc5ca5",
+      "skillPath": "aeon-autoresearch/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-deal-flow": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b86bcd9a73a1ccf395dd4fc18b61051a668044095db53206364bb535b0d4c65a",
+      "skillPath": "aeon-deal-flow/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-deep-research": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "22bdcfed3f557a42fbca11f127e2b86fb4606c43f53a37a03cb289dcfca201a7",
+      "skillPath": "aeon-deep-research/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-defi-monitor": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "86766e34cb4f184072f854b42dfcc8787b92925054e004082bdba5ec7a7678b1",
+      "skillPath": "aeon-defi-monitor/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-defi-overview": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "bf3c91bad8cafaee0f7e67ef11c8f5e0cd6b893f34c67fd103b13ea13e6af51b",
+      "skillPath": "aeon-defi-overview/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-distribute-tokens": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "9edb050fa300ea652c0a07ba981f7fd07c17298c907185a3ba5a704dd4252bc3",
+      "skillPath": "aeon-distribute-tokens/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-hacker-news-digest": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d4ae012ade5f4a3226ea1699e9b40b8184cfc814c7db8989dd129e1b681f6e98",
+      "skillPath": "aeon-hacker-news-digest/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-huggingface-trending": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d65a51d34c2431d1ffaa03c4b24a8c1e2488c34c2d01f169fc41e88e3b84a6d0",
+      "skillPath": "aeon-huggingface-trending/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-last30": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "20735d7e80adda41d6fe2607deeeba650f58ac933fd88a61bf690033f36ac2e2",
+      "skillPath": "aeon-last30/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-monitor-kalshi": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "be4329c7f00f1e060d795b4c6f4ad340c6e528ed0fdee5174a529ecab0879ee4",
+      "skillPath": "aeon-monitor-kalshi/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-monitor-polymarket": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "fc80fbbc8030686b83bb76dacc59e83e579106e74882d7fbbcb2a3c1b4452e0a",
+      "skillPath": "aeon-monitor-polymarket/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-monitor-runners": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "636a0a754a125833ded5e37db8c4cd603d48511989e7f4ec48286feaa3df6070",
+      "skillPath": "aeon-monitor-runners/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-narrative-tracker": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6efe6d0cd842797191f7afe2eb4ad9559686e8e67e30fc0e44fac7f0eb548a5c",
+      "skillPath": "aeon-narrative-tracker/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-on-chain-monitor": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "71d9d09d09eb059b1fb21e3e6678923a6b14d882618f588a5fbcf530da2a3a6e",
+      "skillPath": "aeon-on-chain-monitor/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-paper-pick": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b8f70881209ffe63a29f71f940bb0574118d3ce54ab1431ed6877b3f3481e50b",
+      "skillPath": "aeon-paper-pick/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-reg-monitor": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b0f416c4fcfd2cd9922105a2bcd867853d94e18741131be4ded290e4953b7b3b",
+      "skillPath": "aeon-reg-monitor/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-rss-digest": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "af305f2ac7937cd575c14472b8995d57364891cd97815731f605fbf6f9384d86",
+      "skillPath": "aeon-rss-digest/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-skill-evals": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6249292bcb4040c7c339db855f5602808052ce027f06319489b70d2e1b9ef202",
+      "skillPath": "aeon-skill-evals/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-skill-repair": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6a6ddcd91941b9120b68b575ff8448d37dc78b0416c941b1f485333316e7bf76",
+      "skillPath": "aeon-skill-repair/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-skill-security-scan": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2f2ad1187c1af1c1136ee33b48b0ce14c0187baf4ca7435df60af4423390effb",
+      "skillPath": "aeon-skill-security-scan/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-token-movers": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b773740b15fb2df839bd528ce373f9c02f0cc4b9000c1b2c43b41fcb459676fd",
+      "skillPath": "aeon-token-movers/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-token-pick": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f90e925f5e50d91abcc4cf7b014b8d0eb40f68fe749999d7c6e7139d859f8054",
+      "skillPath": "aeon-token-pick/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-unlock-monitor": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "e38ede5c934787a69fbece1a68a3b25bdabefc38c49370dad4ae8c021b58b236",
+      "skillPath": "aeon-unlock-monitor/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aeon-vuln-scanner": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "170c7881c5c07722d51e32ddae91d335c6d55bd56755b256605caa0542af6df3",
+      "skillPath": "aeon-vuln-scanner/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "aero-stock-lp": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "cc98ac543eda98c4e53045f7c7741a475aa0a636a116ab03175bbf1345bcd60f",
+      "skillPath": "aero-stock-lp/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "agent-wormhole": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "9578f1fd615b6c0f0609077f7c7148bc6ae1b62a313d7a0bdeeaf7fa3f063f11",
+      "skillPath": "agent-wormhole/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "agentic-wallet": {
+      "commit": "57cc3494341a8924c7a144fdcbd3d4eaf99ee8ab",
+      "computedHash": "67accf31069bae882ca13614605f345853ae08003be67f2707ab52dc1a5659f8",
+      "skillPath": "skills/agentic-wallet/SKILL.md",
+      "source": "coinbase/agentic-wallet-skills",
+      "sourceType": "github"
+    },
+    "agenticbets": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d3487ef1b66a7f37d57a74a37b5bfcc6e8eec7c9d9a9bc04731242ae774aba53",
+      "skillPath": "agenticbets/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "ai-seo": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "bb68811a6f0f5e2f734ae2683132d5932bdf4a1a9e109fd719fe9cf2a727a0ff",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ai2human-task-router": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2fb1f6984d790afb5ff4a0d7db215f87d2a20a275ee81564b7f0145445eafaa0",
+      "skillPath": "ai2human-task-router/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "alchemy": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "697e062b7056c4a117994c1e39272f275d063b879300df09e85a7cc917aa13e7",
+      "skillPath": "alchemy/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "algorithmic-art": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "4a85abfeaa09f2dd2c4b76c85d57b65f61dc10d55c3cca245989cee8897c2be5",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "ambition": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "02d31315f37d5e64c4b8f5099ef9316bc1c4e96784418f06f42970ecfc14758f",
+      "skillPath": "skills/ambition/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "analytics": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "d427971cc71c44d5c8734195ff69288a75c2022b97a9170ee9312256560a5f72",
+      "skillPath": "skills/analytics/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "api-and-interface-design": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "f8cb4ee59fe787bf94bfe40086ca4652d3cb738e16805d10acca2da3b80a001e",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "aso": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "2a1c92aea59389a5a7379cd07360ce1dfd3de5765c19424ea293e7e581c7ee68",
+      "skillPath": "skills/aso/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "attribution": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "38d7aceab5765ff455440bdfc0b747369054f5622cabdc40a32c298b6275ce7f",
+      "skillPath": "skills/attribution/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "autoboy": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b0eefc0f2efaadb536dafc8ee855689eef44985b22d1dbafe6242b68fe193def",
+      "skillPath": "autoboy/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "azzle": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "56de9c44a4687c481083bd0e6fa071a35bd3b4dac8611592d2f1a6e0f9647626",
+      "skillPath": "azzle/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "b20-console": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "95656ae4eb7e340fc73a93da05b634d1daeaafbe86c03964071e3db038262d51",
+      "skillPath": "b20-console/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "bankr-communities": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b5c8f343ea429cead2da477bc5e12b209c4616244f4be573cd0b27bdcecc5616",
+      "skillPath": "bankr-communities/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "bankr-shopify": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2dfb3ae635c7f961ab86bee176cc8d26fa82fb4a27a9bceb0df8b73602d090f5",
+      "skillPath": "bankr-shopify/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "base": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "4f9f741b78fe061804702ba33db23a40e97239ff43333a1ba9e4127414b6a685",
+      "skillPath": "base/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "based-mining": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "8598aea049f8411c0a4f780893bb306d15c9701126bd23c84f72e3d96129854b",
+      "skillPath": "based-mining/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "berry-juicer": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f20c2369dccda3f527b3446d7f561ab7bb02a786b4aba2ce5fbebdffd849fcf8",
+      "skillPath": "berry-juicer/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "blueagent-x402": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d0a85b2379319b22ba23acf25ab828553badf4580f9d0310a21f7a838d580b30",
+      "skillPath": "blueagent/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "botchan": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f8dc67be5ea3ff2ce1243d8192df0b8ec1b72a1bcadb1a81e7d0e77fca3c7e00",
+      "skillPath": "botchan/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "botcoin-miner": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "78dc114530ec0e42685bd5f32894f5a49e0bfaf02bb54c55e56d1bc8ea9fe020",
+      "skillPath": "BOTCOIN/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "brand-guidelines": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "10067cdd9be9cd5d97c741fc6e25830135afa0e11cc71e567b75763e26d08799",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "browser-testing-with-devtools": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "5a4bb5448f1abbc693ecc6521a28688c4039ad84a3cd51111dfed1b9be8e4852",
+      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "canvas-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "capacitr": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "c0a81815e6eb05079cb4489c3809da3af19c2e1b1396dac36fdf1da3bd93bb62",
+      "skillPath": "capacitr/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "cattown": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "275f4870de6125a8cc7cc1a82ffe58e420ae4a2cc25848bc04f32663e44c4a21",
+      "skillPath": "cattown/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "checkr": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d1b7e4c48a3cfbca02e11d3bbdf5bad312cfa6e59e15c26a0f71e2ffeafb977a",
+      "skillPath": "checkr/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "chop": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "1b4ae81271a302cac2bda1f76327cf734c57b35876f1a4a9c565ab0fb1bdb889",
+      "skillPath": "chop/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "churn-prevention": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "de31f41ad671c6237b61423a475eb9b9f7973a4eb629a3c38bbf7b49e24aabbe",
+      "skillPath": "skills/churn-prevention/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ci-cd-and-automation": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "307f1eeee27c29693dd6b229b1706f6a867eef5a7f381d4d6f06736a4c230576",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "clanker": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "fd81ef5d29aa214165c1dd42373a07b32475dd4be3a162e2c93360772c88e7f4",
+      "skillPath": "clanker/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "claude-api": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "18c413ab21bf4ad8392cef7dd53c50995d913d01a9bf3e36f226ef9f8812a609",
+      "skillPath": "skills/claude-api/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "co-marketing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "0d51144f2e9595dd033b44c0e84c6aeae3db4d7ccf9ab1ac7792990d8e72116f",
+      "skillPath": "skills/co-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "code-review-and-quality": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "d194f30f7805e809def17a0160bf0728a38dcf4e72aaca42a03b9c0bcebe0296",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "code-simplification": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "48e59225ea45232623e47d35d4ac6028fb2f37a9fbbc0563313d67bab448f664",
+      "skillPath": "skills/code-simplification/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "codegrid": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2c3cc4d8e0e3521b85656b5472d33bad1e9993aae68048421497155e1f8ef1d1",
+      "skillPath": "codegrid/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "coffer": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "71067aedd1ef9fdee271ab9ac90f3489a0affbb26e3f900525816c62c2bc1f87",
+      "skillPath": "coffer/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "coinhero": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "c9076c4dfaf40ae222e0db14dccb74088fe6141f2e7508fe65e24c8c26cd8bc5",
+      "skillPath": "coinhero/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "cold-email": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "fde085e02f3ff4e79bbb4f862a6f6261f2c84ca2bb1493834237e6df01bf6b0d",
+      "skillPath": "skills/cold-email/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "community-marketing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "20973073c347b9aeccb6933aea1cfb6f3748f314af761673432ffd9ed6ad1e0c",
+      "skillPath": "skills/community-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "competitor-profiling": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "76efcbc21f1aedb9003897638bba2adf265c05415e57444078c57a7a1021f3c2",
+      "skillPath": "skills/competitor-profiling/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "competitors": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "4a4740d93a85de0d5f3d5d99073a7ed2f953677dfefa9148654ff8ae6726018a",
+      "skillPath": "skills/competitors/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "composio": {
+      "commit": "e01feead293bf44cfffb9d62b5302528125df715",
+      "computedHash": "298e669a64bbdbc5064febeba411cc0258d2122074acbbbba324da04d12bc36e",
+      "skillPath": "skills/composio/SKILL.md",
+      "source": "ComposioHQ/composio",
+      "sourceType": "github"
+    },
+    "constraint-driven-development": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "c0a86ba67b8de55c2b48a1110f294db90c380db0ad9329fae871eeb43d9b5efb",
+      "skillPath": "skills/constraint-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "content-strategy": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "94a23ddb279c20ea8c7c7751eb07f548c855a5287aed8983f31e63b49e7dbf1a",
+      "skillPath": "skills/content-strategy/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "context-engineering": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "d1af637ac3522d99099eb4b52a1eb90d4aa5ed9342d829288dfc7a4e8ef2b5e8",
+      "skillPath": "skills/context-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "conversion-tracking": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "9f52aa3610b02de044fad49b13a453dda57df315f821723c2c38b58a84d6e628",
+      "skillPath": "skills/conversion-tracking/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copy-editing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "6b86be15d7e8397c27d339fbcbf72718854f96f096ca617889e45b5b8174c393",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cortx": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b6305fd9186a233c97c167391ded729cda4e1255e68f90a15ed7917bfa9608fd",
+      "skillPath": "cortx/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "create-skill": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "657fdd3ad7889b2713385f862ddbce6de277b23d32ac11e3d78c32a5a567f492",
+      "skillPath": "skills/create-skill/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "cc8040529654755144b4dedce5f075ead4667969978257596a05fa4282a5b42f",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "customer-research": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "8acf4898d060811ac99940b75f47293fe37b1f8da4ecdf81aa2511618587d5bb",
+      "skillPath": "skills/customer-research/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "darksol-random-oracle": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "96f9cd75fd6a341568a8598863ea59b75fed009b06035ee91687b32c05016c8e",
+      "skillPath": "darksol-random-oracle/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "debugging-and-error-recovery": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "d01444d8e77e23ad4b9a390d77f24c039f5441e1f3d18baedbda8fce54994269",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "deep-research": {
+      "commit": "6a5e364114af46a31afd64f833a41e3d83271da6",
+      "computedHash": "abead82a09a66d1cf6c15dd7a3b522307a7c6c9681510330a981522d8ed9fac1",
+      "skillPath": "skills/deep-research/SKILL.md",
+      "source": "google-gemini/demolab",
+      "sourceType": "github"
+    },
+    "defi-native": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "5e671151607a16b1589737624f6f2c54c76282f153696f90a4139e67c57d9628",
+      "skillPath": "defi-native/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "delu-oracle": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "4218b35e385b1f885d2f3087e051f758b0528395426108d043962d11ab04fc02",
+      "skillPath": "delu-oracle/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "deprecation-and-migration": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "0f86b1fd18c377eb69fd1991046d49f0a848bd32f7318d1399020b79a6391cec",
+      "skillPath": "skills/deprecation-and-migration/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "design-md": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "5e11b08219e28e444b3990366a568306a634f450bafb79aa4cb5cdf8fc1a661d",
+      "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "directory-submissions": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "5d6c7a35c7fc89362c9d4db82f9c657ef600508dcc293e087a6f54ba306cea2c",
+      "skillPath": "skills/directory-submissions/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "discernment-nudge": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "c3f503f343e5e32f7c8539e47853ca4d69e0cfdbd294789510c8203ae8f92e1d",
+      "skillPath": "skills/discernment-nudge/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "doc-coauthoring": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "d32facc16a25b47a21a90e79c1e6c072d342a9e41b595b58b86f869ff33ccc26",
+      "skillPath": "skills/doc-coauthoring/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "documentation-and-adrs": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "893023c3ae9f2092950fdf39344a43bfb245f86018af312c86b0db0d8878762d",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "docx": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "20881307726dc87b9a1b0b2f9770ae869c2753081faedb5f89249d89a94e30a2",
+      "skillPath": "skills/docx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "doubt-driven-development": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "3369c97f3c95f4bec25a956d54b86b19241e2dcf93b8f1c83bdc5bd2c07351b6",
+      "skillPath": "skills/doubt-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "emails": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "edb9a54964f0254e754672aac3b24b425177be0edbac1722754231420e580f1f",
+      "skillPath": "skills/emails/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "endaoment": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "a1d7097f011c3034a7b1fa1c6e9529cc94c3d649acb288c2fdba923cce086d4b",
+      "skillPath": "endaoment/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "enhance-prompt": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "db82ccce387dbe18310325d77e66d72f2d64948838dfb456103d558c58c62dbb",
+      "skillPath": "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "ens-primary-name": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "0f1ee98a3ecf4362ed8052f7f4640e134d3a982d06781f75e43cb3593ebc6365",
+      "skillPath": "ens-primary-name/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "erc-8004": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "a34707e626ed1e857911460242beb7343750ed4bb906ead429b10de9fb788329",
+      "skillPath": "erc-8004/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "eval-skill": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "ed650056b70aa7034c811354d40e195ca678e50c032f5d0092e575d2322cb2e5",
+      "skillPath": "skills/eval-skill/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "events": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "fe550419dfe385a4d7b40325ad31a5e131d26187aa838512fcbacf4a63750034",
+      "skillPath": "skills/events/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "free-tools": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "8ac6a6881df107a32d1ed74dc0d9ae52232c7416fe4acc37ae1f281f9668e49b",
+      "skillPath": "skills/free-tools/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "frontend-rails": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "8053184d51ffb63a290790f2658cd704c09c07be5fdeca7bf103406d29d0b403",
+      "skillPath": "skills/frontend-rails/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "frontend-ui-engineering": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "ed0577a6473f4c90b809115925b34402658d320a4da3e47a7614fbe6733a1a82",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "gem-miner": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "773d6db88959a9ebfe63c1f40207c39cf36833df6f1e9cb52307cefa438d177c",
+      "skillPath": "gem-miner/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "gemini-frontend-design": {
+      "commit": "6a5e364114af46a31afd64f833a41e3d83271da6",
+      "computedHash": "9a0cfd9094b4e4c762c4a218b0da34178453004bbf350baef81f3f31800dfd36",
+      "skillPath": "skills/gemini-frontend-design/SKILL.md",
+      "source": "google-gemini/demolab",
+      "sourceType": "github"
+    },
+    "git-workflow-and-versioning": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "a00e8bdb4e12994975be3b36574a079d9ed5dafba96131cc9100526b79b874a5",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "github-vesting": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "db07839b61e759058557ee1b1cf584e3a2cd74f65ad6a504eb10aa15aabd9091",
+      "skillPath": "github-vesting/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "gitlawb": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "84ac6fb9505f9d7b1292df39bda474edcc3e7d8ae8217210a626cbdcb1a6752d",
+      "skillPath": "gitlawb/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "gmfarcaster": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2122f43f010acd0225a821c0488ad4bbcaa75545e93f4bb38af899f850727605",
+      "skillPath": "gmfarcaster/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "go-better": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "76778602b7f53ab92e1508551b89c932b4c316ce91e0f0ca191f246578d43d8c",
+      "skillPath": "skills/go-better/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "go-faster": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "39e9a342edb871898ae52d2c8497a5f418811dcea9e0545a76f1621684d27906",
+      "skillPath": "skills/go-faster/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "gstack": {
+      "commit": "905a8917c62ab39b13b3b05160fe8b9ab04ce75a",
+      "computedHash": "57b8babc97a8e4209be445b2e123eadaa00fdc3ea65c2e8ab61d465d6246174a",
+      "skillPath": "SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "harness": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b8f8f5300a0271bc91bfc7b7191d401ee5c284a09fe164a02069046521f9e18c",
+      "skillPath": "harness/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "harness-capu": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "8c44af4f9ad625247245e20b4493fdbca8bf67dbd50fbbfb5f0b835d117b4289",
+      "skillPath": "harness-capu/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "harness-venice": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "0ed6e49a49ec9629b82b872dd86adfa867d5e23186a52c7cb652566261ccdbc0",
+      "skillPath": "harness-venice/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "hashlock-markets": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "7c2bf43028fc2ee9918a71c49a8e179e8a07df646e7f71e0d1d2b53a667b5070",
+      "skillPath": "hashlock-markets/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "helixa": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "a11f25175401a44e9aa55c9b8c838dac218cbf8b2663029e134c5da4f545b263",
+      "skillPath": "helixa/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "hermesone": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "0654f912ddc8c2a78ae3cfbffc9c6638fb313ae9604f27688f126304e13c192a",
+      "skillPath": "hermesone/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "hoodmarkets": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "e8c17e769bfa1a616ba392bba9213c9698af74bbcea6f1c59dc5fc6bf331c2b9",
+      "skillPath": "hoodmarkets/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "hunch": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "218b46031c04d2c6c8437a815503725e4ce248707c7e8635c7d68db94d316046",
+      "skillPath": "hunch/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "hunch-bazaar": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "66acfe37b187de884c58fffffb09887426a817f046e5fdf427a0d1e771717a51",
+      "skillPath": "hunch-bazaar/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "hydrex": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "eac2405c72ae3186aed426d6ceb1a4fddaf7eb9c0eb60778b89e996ac7066deb",
+      "skillPath": "hydrex/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "idea-refine": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "f93acea3b4a197e2fda976bc9b7aa1aafedfd819fe190c7b33e70eaf745820fb",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "image": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "97ffb6d97131e3278f7922ec79893e6fb67f2eb4c91fb7e5e77b0140a8373604",
+      "skillPath": "skills/image/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "incremental-implementation": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "influencer-marketing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "6af66c88c80c4ccc4683ecbdfea454b0063259f02d610303fef43f75ffdf918a",
+      "skillPath": "skills/influencer-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "internal-comms": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "a864e111fed981a514102493dafd2bf426929af06cf35e8943ccbdeb4be65724",
+      "skillPath": "skills/internal-comms/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "interview-me": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "68615337944c1d56cd9db6b934e247ff1d67600dd9db3d41cc9bf7236b9d986c",
+      "skillPath": "skills/interview-me/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "juicebox-v6": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "896631601753ef131eed0a64aa791231530d625d5891b77e1060b1fa6b946239",
+      "skillPath": "juicebox-v6/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "karpathy-guidelines": {
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "computedHash": "e64131803b0a34b8c39afc11338a74f8305cf8f69f750620bdf6cb38f6865c52",
+      "skillPath": "skills/karpathy-guidelines/SKILL.md",
+      "source": "multica-ai/andrej-karpathy-skills",
+      "sourceType": "github"
+    },
+    "launch": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "585ae1023f9178c84490bf5fcf2a0e0d1dc418e215f3c8d813f3e648acaac5c1",
+      "skillPath": "skills/launch/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "lead-magnets": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "d6eea3541ee5761567d7a7ea7758e1a2900a386f86b042d34c1ee6240b9b00f9",
+      "skillPath": "skills/lead-magnets/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "lienfi": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "cf6550c7a24af5820782eaaeb802a40e02b67b90701f6d65e6f623f68953ea7b",
+      "skillPath": "lienfi/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "link-building": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "828cd35f2f0c059f42d26ab6ee9fe426bff00f4e36d7f3d228d74e550773d227",
+      "skillPath": "skills/link-building/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "litcoin-miner": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "ed5de0f13cc3318cebb75f62059d204281aa567cbd6139a5e3334e36f757e1c0",
+      "skillPath": "litcoin/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "lonestaroracle-data": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "8b498f5165c3bbf1d1a1b681a3986031770c59efed5c17cbaf98e862eebcb172",
+      "skillPath": "lonestaroracle-data/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "marketing-council": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "b360cfc689e2d2d1dddf626cbfd3a0a963af08c10ebea7161f267bf9fa9e4d22",
+      "skillPath": "skills/marketing-council/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-ideas": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "98eaa42d604e487b9b39d8dd894bba95fb86d53154f5481f797ca23b8600d336",
+      "skillPath": "skills/marketing-ideas/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-loops": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "dce5fa669ac1f201cc01916d120647ff6efc8abbe685fa7d48d541be93f5e9ae",
+      "skillPath": "skills/marketing-loops/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-plan": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "71c72784b864fa63782fe96bce4cac48d54a66a20518afedb63c10774e170e21",
+      "skillPath": "skills/marketing-plan/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-psychology": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "9542dca644cf683b8d171b962054679a51b2e740bfad0692c2edcfd85d129c9c",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "mcp-builder": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "5a699fa929d99d7e6b1ebe10f13bf960d9ad452b70bd0733efd5d1de9524e285",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "megapot": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6d8f10a933f4062f6fcb24e700822051066dc6158fce7e24dd8d0b7cf957ece0",
+      "skillPath": "megapot/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "metr-merchant-payments": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "05e5679f5ff97a2734c0c912be8d56a36ad2cba43e42b8a2daf6ab0ac932d648",
+      "skillPath": "metr-merchant-payments/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "moltycash": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "13a3443665c71bad7dfe005540cdb33656d623d8c0e6e219eac980eb239efa51",
+      "skillPath": "moltycash/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "musecourt": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "61c7117424c43f5ee9f71bf6555adfaf6ebae45ebf9f32026f3b658f9268a444",
+      "skillPath": "musecourt/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "nexus": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "93fa366dde4c532c3c064b7972e02eec50e200424d3f898e3118482c870547c4",
+      "skillPath": "nexus-trading-labs/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "neynar": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "156384c54d75615b9490969083990e498fd257e8a9fa999787c365c31afd6fb9",
+      "skillPath": "neynar/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "nookplot": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "eaaebd9ee17a93e060547c88ba2f6588a8c8949fec16218dba0840775b2aedf6",
+      "skillPath": "nookplot/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "observability-and-instrumentation": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "3720071b84c8ee80bd5649dbc66da14a5a7b94262c672ca56bcb5b7480b463c4",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "offers": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "3641ad9980f4cfb0e5b8810b0cfecd7f724b9e0076152930c06de8884d1ad791",
+      "skillPath": "skills/offers/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "onair-shoutout": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "36cab9dd71ad09212f1b84ff06accb8c919ab2ea49247f5cd3552996a3f288fb",
+      "skillPath": "onair-shoutout/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "onboarding": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "5ce184188474818e786f36cbccac979bff528cc597a17eb241e58868be9c4609",
+      "skillPath": "skills/onboarding/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "onchainkit": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "42aeea68076dc73d4231dde7c07d327e656a8ad5b14db98b857343b087dcfb38",
+      "skillPath": "onchainkit/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "opensea": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "bf823757e7fe1df6407d82079417abc6e30c8d86f1e3e0c8c46d2fffcc66dc21",
+      "skillPath": "opensea/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "orlix": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "cf43bf3d180dc97ef8453067e1ef762313b4fb1eb94c4a15991591716381b75a",
+      "skillPath": "orlix/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "pantheon-staking": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f639817b3fc43017f4418cc311b19dba06a7a05219b76277841d38338dd0621f",
+      "skillPath": "pantheon-staking/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "papertrade": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b58f7be35103920ea2bac2022e57a5e92cc2ed7979ba1fda74b0c131290e9278",
+      "skillPath": "papertrade/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "paywalls": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "43b19f7b8ccc79b7566cebc75c96fbe8d74de5c1e183c9b6884e6e5741d2ef0e",
+      "skillPath": "skills/paywalls/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "pdf": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "c9c58ce1e1c334d4beb50dfe97aee27aee1d074aed17b3aa1df03b8982028200",
+      "skillPath": "skills/pdf/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "performance-optimization": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "805ec07fe8c65b5d13cdece88c33174532e3f6a985587c39f321889198d51053",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "pi-fire-science": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "507cadbd76c0e7f8862f792feaa0fbb5e9c30fbd462371f24370e3ad1044181c",
+      "skillPath": "pi-fire-science/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "planning-and-task-breakdown": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "pmfi-parbitrage": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "00d20d70bd57e0ed01404595c93d4ed90d92bd589f695921f02f616edc48a1af",
+      "skillPath": "pmfi-parbitrage/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "polygraph": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "05b705aa9389252aac67a87fd1cd5b152b3935c490c4e268479e38a6656a9cbd",
+      "skillPath": "polygraph/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-audit": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-debt": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
+      "skillPath": "skills/ponytail-debt/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-gain": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
+      "skillPath": "skills/ponytail-gain/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-help": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "decfe28950443ddc04cf06badab1ebe325d149bc7dccdd3ce43ff8be27d92103",
+      "skillPath": "skills/ponytail-help/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-review": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "fe7b781db99ce79d931cdc798b3fbccd84b82538de4a3fc5f6d9d466946d1458",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "popups": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "c279f5d46798ad27c5a9ae04925bc22e346b04f372ced1d80b2bc5eee4459b16",
+      "skillPath": "skills/popups/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "pptx": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "e3c37c284de3a271a7e135d0cea5ead7cfaf002b83719d72e958963ccc5dd52f",
+      "skillPath": "skills/pptx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "pricing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "9bea1819645df0b2d95429ecb64745ef5d2940b0bb161a40131eae3db8222813",
+      "skillPath": "skills/pricing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "product-marketing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "2b7f80ab415280e3e0a0bcc112af8e24059169642c70fb36e18e44a79f80f505",
+      "skillPath": "skills/product-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "productclank-campaigns": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "b76d7f7d1ec0c2303a683b0d185f0e4ebc6974dce0cff79499db2797cb3bc915",
+      "skillPath": "productclank/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "programmatic-seo": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f37db3caa28d6e8e7d4bc0b73e65db26cae7dfb15b53d97f58a0f2330bca545b",
+      "skillPath": "skills/programmatic-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "prospecting": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f6ec4b140bd20f1811832e2c7d280ba6c5bd4233f0b9d0c6aa89639f6e5b842c",
+      "skillPath": "skills/prospecting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "prune-complexity": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "75ec2279339766e1d9024c5b83e98b430d4694f3fa91f241d27dfbf5f4f9e74f",
+      "skillPath": "skills/prune-complexity/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "prune-dead": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "8b5d1b6c65942d3ad28aa28a55969d16f37a9077ac5eda26d3384fa7e559ae89",
+      "skillPath": "skills/prune-dead/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "prune-tests": {
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "computedHash": "2b69a0afe0a80628cbc0a102ef3dff4d4cfa1a51f3114450b7aa0dcd318d811a",
+      "skillPath": "skills/prune-tests/SKILL.md",
+      "source": "sorrycc/skills",
+      "sourceType": "github"
+    },
+    "public-relations": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "e8dd380b94e3252568d3dcb03537c4a0080ba6c3d3ba2116fd2fef3d623e82e1",
+      "skillPath": "skills/public-relations/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "qrcoin": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "875e5a507aae42cdbe82043171f15a44500da5b5e230b4fd6383f8c8ac407177",
+      "skillPath": "qrcoin/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "quicknode": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "32459a3f2307f87bc2ccbcc8191200d47dac0d75dcca5915bccf22d264073337",
+      "skillPath": "quicknode/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "quotient": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "7587a691402a5cec2d9cf32861633c0256f0ec124798b5c009e339ba8a84384d",
+      "skillPath": "quotient/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "react-vite-dashboard": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "929807e123655b31de392d6d11ba063247be3073983f889062b261ecdd70aa70",
+      "skillPath": "plugins/stitch-build/skills/react-vite-dashboard/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "referrals": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "c4c40d5a910cf212f9bd07266ec929811ef5cbaeab6d2b517a8932701f68d802",
+      "skillPath": "skills/referrals/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "remotion": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "e18c3513967393162ccfe762a2334f9261258275ab0ac5b2aecaa980b2e88e0c",
+      "skillPath": "plugins/stitch-build/skills/remotion/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "reverse-engineer-marketing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "1437cbb1f1563a0a81fb2495d093b9a631d3409c18efd961d61debc366a3ef41",
+      "skillPath": "skills/reverse-engineer-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "revops": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f60267f88d63587b92439741895335b4b1e79785134f4e900f9517c25282479d",
+      "skillPath": "skills/revops/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "rhagent": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "087da2aebe40f2c43aa670d41e996f856028dba8c72267c8e36229eae7754a69",
+      "skillPath": "rhagent/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "rider-battle": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "0dd51f6e6dfe84f41c2b4ca7a4905d54231450f7eaa2415af64fdb19d6560649",
+      "skillPath": "rider-battle/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "sales-enablement": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "a097c96210ed88e19fdb3a43b4b9e53a4f394bf5942d96af3c1f2c1b3c8b93e8",
+      "skillPath": "skills/sales-enablement/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "schema": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "security-and-hardening": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "208e6266166f4a97792a391487f8df528c6a02ad70a0a86ada699836b2a70730",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "computedHash": "8513eb3b2c39b8d05ef4f47b32ef4d18280b93a5efb91d8df6272f7435034af5",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "537ccf84d4a257cb1b6a9a3643fe56738632989768e1823ffe206ad1c64cd68a",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "shadcn-ui": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "d597f6e221bfc324a8d18068525b715139c16efc58298bb99f47dfc8748fcf0b",
+      "skillPath": "plugins/stitch-build/skills/shadcn-ui/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "shipping-and-launch": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "f07f9736dba0163ce27d392d5a488ee6345565511bfd51a5c41401f5ee98cae3",
+      "skillPath": "skills/shipping-and-launch/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "signa": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "1e4bf92e01e2479875bad41984397e84de0d6133ec020e1b382b9654950d6ecf",
+      "skillPath": "signa/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "signals": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "c76eef0261c2ca5c77f771e700c00eb4d44e3df0c489b66342ef9a23918be7d2",
+      "skillPath": "signals/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "signup": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f6ee15c99bdc3a774f20f6d7a6ff8bf111a9a33431b6962ee34ce307762a3c14",
+      "skillPath": "skills/signup/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "site-architecture": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
+      "skillPath": "skills/site-architecture/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "site-md": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "6775063b4167ae332a77350ab08ce5909d041290135a0dc1304f526ab20fd585",
+      "skillPath": "plugins/stitch-utilities/skills/site-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "siwa": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "05de12382a2c96b47a0deff36e071c0376c32f5e022fb608e9828b936982c0d5",
+      "skillPath": "siwa/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "skill-creator": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "skopos": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6ac464402a08b171ded3d6a8d953e4e6d970e8df432538c87c82643fcf98aa26",
+      "skillPath": "skopos/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "slack-gif-creator": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "25581243f719e75121f9051ec671e810e53375fe648a6362d673d6bfbbe9d479",
+      "skillPath": "skills/slack-gif-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "sleuth-ai": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "a88f1da2dd1973f0606861ac73cb611f0f687fb4f3ad36f902caf375bd34edbe",
+      "skillPath": "sleuth-ai/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "sms": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "cdbf361bee341b17188d0279ca714e1a1a211b7ed7cf4a55e6a88a600d2358e7",
+      "skillPath": "skills/sms/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "social": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "a8a42ff595b0fa8e2b3be3a96a88fe0a0fffc7c95076c7d295a0d09f794406ee",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "source-driven-development": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "7ea94f5b906ddc3d02ee198fe73aa255b1b15cc2c5af3cc85147d4f2e86a0781",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "spec-driven-development": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "e560111a2823150a1be6d5a264cd3449dbdb9c67de011eea29204b4dee438e58",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "splits": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "66abd9ff87e28f92e69f7942428e4badea8e0175c72c0efae75f3601e9688983",
+      "skillPath": "splits/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "stakr-protocol": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "fcee68c7cc0810be1a61d37c3001209816f54caa1d20037a2f2982564047bee6",
+      "skillPath": "stakr/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "staq": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "92d42c7f41fa8772a0b00c29e66727665a102970cf6a7eb8ac0396b8b365a9ff",
+      "skillPath": "staq/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "starchild-dao": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "24db65627a6193d5ef2cc54a42782fa84333c7ead3a78d652f2c46727a91c39e",
+      "skillPath": "starchild-dao/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "steer": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "d58216fdec85cab21f5a143d787daca5ad01a809bfaa5d028aeb9d473c6fedd7",
+      "skillPath": "steer/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "stitch-loop": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "b7c65b321c50459ca8e95946338f3f60e291b50f7c246bbef477dbe0cdd160b8",
+      "skillPath": "plugins/stitch-utilities/skills/stitch-loop/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::code-to-design": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "44ced1b1b865914b4a75ee2a8a6f8aa584cfa5fb76625f64c1ec4d333b7a0e26",
+      "skillPath": "plugins/stitch-design/skills/code-to-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::extract-design-md": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "5b43a637f993ecf4bbe0193f07b5bca2caa2432e7d2aab67f68e8128e7d5dc42",
+      "skillPath": "plugins/stitch-design/skills/extract-design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::extract-static-html": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "99264c9c9d85aafb9639643dba68d370c9dc85edba1f3014df0667450e769645",
+      "skillPath": "plugins/stitch-design/skills/extract-static-html/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::generate-design": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "276b94eb5d7bc785bf1c171f8892f3ba8ef6fbcee7553096f0fbd53022049dd8",
+      "skillPath": "plugins/stitch-design/skills/generate-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::manage-design-system": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "729d8f4cdebbab38cdd78657cb5cca0a60b170bf46c879e079308fd8ff0cb95c",
+      "skillPath": "plugins/stitch-design/skills/manage-design-system/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::react-components": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "77d0631bd6ec2e352abacbc8e1cbab91eabf7d9b0d1898906f267f80a5a46367",
+      "skillPath": "plugins/stitch-build/skills/react-components/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::react-native": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "ad13e0ff7f6486b8099074c01bd578ff5869a442004b60f253434230f979e071",
+      "skillPath": "plugins/stitch-build/skills/react-native/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::upload-to-stitch": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "eed1986d9b001423b65b96ac654919c62a103409135eaedab0fa2b798fd72219",
+      "skillPath": "plugins/stitch-design/skills/upload-to-stitch/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "suwappu-dex": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "94520a2a466f378484e5a29f812361e0cea8c49eedeb3bc3debbde5bcd980da5",
+      "skillPath": "suwappu-dex/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "symbiosis": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "29db076cec7689ebc089fae5811f36f61d5c8f1fb7ba6617a1dd3756b7e4bffa",
+      "skillPath": "symbiosis/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "taste-design": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "d101901322826f194c39909ebd8e6e1826ef454f0cbcd434578f03f32c71e5dd",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "template-skill": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "143ecbef94ad1b41d05d13ed6a1f52a80aef7ae7114d9cfa88a3fdf2f2049754",
+      "skillPath": "template/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "521e792df0e2def3e38141e5336fe642e1f3bda1991a4b8e7b7be131d9e4a113",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "theme-factory": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "themonitor": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "3bf5bf4094f1d0d881eba5c5cfb2bad2cd95f9922d62c728b399aefbe5f2161a",
+      "skillPath": "themonitor/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "token-scam-analysis": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "221fb26f490484a075995f255ef459a7b5b0213d4e8cb737b4945d8b4a1a49e4",
+      "skillPath": "bankr-token-scam-analysis/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "trustlayer-sybil-scanner": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "a4ca69a2c555171ec9a1ae436d5dcf56a5bbda00224745363941771328f1c164",
+      "skillPath": "trustlayer-sybil-scanner/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "twitter-agent": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "a081420b749af979772a18b170e7416d531a89386df70c74955a016425db84db",
+      "skillPath": "bankr-twitter-agent/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "ui-sdk": {
+      "commit": "c0159a7b85296523d00d1b33225af871ec8062c1",
+      "computedHash": "b316d843f5df789e165e96480db271b85e0b76dbc597cf839f9fb48692068e41",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
+    },
+    "urizen": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "99da45c54c4503e8ccb4405c5fdc8101064bb66a84b899164de83d0b145bc604",
+      "skillPath": "urizen/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "using-agent-skills": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "741fa4facdd7970231184d621f4c5eaa5c52dedc3cf53e87b25f9daf4873d2cc",
+      "skillPath": "skills/using-agent-skills/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "veil": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "6729dd860db9b2bff7cdb664fc3df19551d2f1d20dcd93fbe57905aed7bb6539",
+      "skillPath": "veil/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "versa-deploy": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "271cabff39b28314f129d821bed7e547a0bbc5a77ff01b25c9add0a7db4705cc",
+      "skillPath": "versa/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "video": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "76445cee7d4c53d0a64a24967e6e6d4835a8626c785ac5b34cb8d1d79a88eaf3",
+      "skillPath": "skills/video/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "virtuals-protocol-acp": {
+      "commit": "4e80de782694fafc2d5f58403eb07e6d60a2fa18",
+      "computedHash": "ba1c2378447fd90381ac0e449ab2a433cec5222fea0d0b243f4794c06877ebf0",
+      "skillPath": "SKILL.md",
+      "source": "Virtual-Protocol/openclaw-acp",
+      "sourceType": "github"
+    },
+    "voidly-pay": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "c81ba331451cadaf1927aa4044ce06e3f0296c7e502d4318db8af3835a7cf037",
+      "skillPath": "voidly-pay/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "wake-token-spotter-analysis": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "c596682ebd7f9bf5dc2e722de10bdb248fe44b73ec05ce357ce4ccc460421eea",
+      "skillPath": "wake-token-spotter-analysis/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "waybackclaw": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "2c83088be85417c5337f5a1f2fa0873a33b469e73b30f3e0926f47eafb03bccf",
+      "skillPath": "waybackclaw/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "web-artifacts-builder": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "7a081b86fd5068d3ca2c4d9c059956634feff65ccbf1c39c3d34a6e5d0971139",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "xlsx": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "5100b54957a73ce2cb55933b224a483793f5f71555a181f287f43f94a9c1e149",
+      "skillPath": "skills/xlsx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "yoink": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "ef163f719cbb312b8f8470b0026a7aa463cba112b16967421a9bc79566a6cf99",
+      "skillPath": "yoink/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "zapper": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "f521c8b5740a7d91cbd4688387cfe2fca3b399d199e1f4e0a9d911ee24623781",
+      "skillPath": "zapper/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "zerion": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "320f0fdf924c95d8f2633b82d78fa344975ba835c80c61caf41993345594ea2d",
+      "skillPath": "zerion/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    },
+    "zyfai": {
+      "commit": "4bf668aeec23d342ecd649cf41468c622c3e0a6f",
+      "computedHash": "bbb6027e730d4dc68467be2dbc8cb113c3c7dee56a990d035b5af2eb31f56956",
+      "skillPath": "zyfai/SKILL.md",
+      "source": "BankrBot/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

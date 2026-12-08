@@ -57,6 +57,7 @@ export const SidebarBotTile = memo(function SidebarBotTile({ primary = false, dr
       reorder.onKeyDown?.(event);
     }
   };
+  const cardless = primary || Boolean(bot.chiefOfStaff);
   const dot = (testId: string, tone: string) => <span data-testid={testId} aria-hidden="true" className={cn("absolute -right-0.5 -top-0.5 size-3 rounded-full", tone, RING)} />;
   return (
     <div
@@ -65,6 +66,7 @@ export const SidebarBotTile = memo(function SidebarBotTile({ primary = false, dr
       data-sidebar-bot-row={bot.id}
       data-sidebar-tile={primary ? "primary" : "pinned"}
       draggable={Boolean(drag) && !renaming} data-look="sidebar-bot"
+      data-cardless={cardless ? "" : undefined}
       aria-label={renaming ? undefined : label}
       aria-current={selected && !renaming ? "page" : undefined}
       aria-busy={deleting || undefined}
@@ -75,8 +77,10 @@ export const SidebarBotTile = memo(function SidebarBotTile({ primary = false, dr
       onKeyDown={onKeyDown}
       onContextMenu={(event) => openBotContextMenu(onMenu, bot.id, event)}
       className={cn(
-        "flex h-[92px] w-[95px] shrink-0 cursor-pointer flex-col items-center rounded-xl bg-[var(--tile)] px-2 pb-1 pt-1.5 transition-colors duration-150", SIMPLE_ROW_FOCUS,
-        selected ? "[--tile:var(--color-raised)]" : "[--tile:var(--color-panel)] hover:[--tile:color-mix(in_srgb,var(--color-ink)_6%,var(--color-panel))]",
+        "flex h-[92px] w-[95px] shrink-0 cursor-pointer flex-col items-center rounded-xl px-2 pb-1 pt-1.5 transition-colors duration-150", SIMPLE_ROW_FOCUS,
+        cardless
+          ? cn("bg-transparent [--tile:var(--color-panel)]", selected ? "ring-1 ring-ink/15 hover:bg-ink/[0.06]" : "hover:bg-ink/[0.06]")
+          : cn("bg-[var(--tile)]", selected ? "[--tile:var(--color-raised)]" : "[--tile:var(--color-panel)] hover:[--tile:color-mix(in_srgb,var(--color-ink)_6%,var(--color-panel))]"),
         pinnedCircleDragClass({ drag, dragging, drop }),
       )}
     >

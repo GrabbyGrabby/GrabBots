@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -66,6 +66,137 @@ function runStep(command, args, cwd) {
     stdio: "inherit",
   });
   return !result.error && result.status === 0;
+}
+
+const ANDROID_PERMISSIONS = [
+  '<uses-permission android:name="android.permission.CAMERA" />',
+  '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+  '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+  '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
+  '<uses-permission android:name="android.permission.WAKE_LOCK" />',
+  '<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />',
+  '<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />',
+  '<uses-permission android:name="android.permission.CALL_PHONE" />',
+  '<uses-permission android:name="android.permission.READ_PHONE_STATE" />',
+  '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',
+  '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />',
+];
+
+const ANDROID_FEATURES = [
+  '<uses-feature android:name="android.hardware.microphone" android:required="false" />',
+  '<uses-feature android:name="android.hardware.camera" android:required="false" />',
+  '<uses-feature android:name="android.hardware.telephony" android:required="false" />',
+];
+
+const ANDROID_CALL_QUERIES = `    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.CALL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>`;
+
+export function patchAndroidManifest(manifest) {
+  let next = manifest;
+  const missingEntries = [...ANDROID_PERMISSIONS, ...ANDROID_FEATURES].filter((tag) => {
+    const match = /android:name="([^"]+)"/.exec(tag);
+    return match ? !next.includes(match[1]) : false;
+  });
+  if (missingEntries.length > 0 && next.includes("<application")) {
+    next = next.replace(
+      "<application",
+      `${missingEntries.map((line) => `    ${line}`).join("\n")}\n\n    <application`,
+    );
+  }
+  if (!next.includes("android.intent.action.DIAL") && next.includes("</manifest>")) {
+    next = next.replace("</manifest>", `${ANDROID_CALL_QUERIES}\n</manifest>`);
+  }
+  if (!next.includes("android:usesCleartextTraffic")) {
+    next = next.replace(
+      "<application",
+      '<application\n        android:usesCleartextTraffic="true"',
+    );
+  }
+  return next;
+}
+
+export function renderMainActivityJava() {
+  return `package com.grabbots.app;
+
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebViewClient;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends BridgeActivity {
+    private static final int PERMISSION_REQUEST_CODE = 4201;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        requestMissingAudioAndCallPermissions();
+        configureWebViewForCalls();
+    }
+
+    private void requestMissingAudioAndCallPermissions() {
+        List<String> needed = new ArrayList<>();
+        String[] basePermissions = new String[] {
+            Manifest.permission.RECORD_AUDIO,
+            Manifest.permission.CAMERA,
+            Manifest.permission.CALL_PHONE,
+            Manifest.permission.READ_PHONE_STATE
+        };
+        for (String perm : basePermissions) {
+            if (ContextCompat.checkSelfPermission(this, perm) != PackageManager.PERMISSION_GRANTED) {
+                needed.add(perm);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                needed.add(Manifest.permission.BLUETOOTH_CONNECT);
+            }
+        }
+        if (!needed.isEmpty()) {
+            ActivityCompat.requestPermissions(this, needed.toArray(new String[0]), PERMISSION_REQUEST_CODE);
+        }
+    }
+
+    private void configureWebViewForCalls() {
+        if (this.bridge == null || this.bridge.getWebView() == null) {
+            return;
+        }
+        WebView webView = this.bridge.getWebView();
+        WebSettings settings = webView.getSettings();
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        this.bridge.setWebViewClient(new BridgeWebViewClient(this.bridge) {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri url = request != null ? request.getUrl() : null;
+                if (url != null && "tel".equalsIgnoreCase(url.getScheme())) {
+                    Intent dial = new Intent(Intent.ACTION_DIAL, url);
+                    startActivity(dial);
+                    return true;
+                }
+                return super.shouldOverrideUrlLoading(view, request);
+            }
+        });
+    }
+}
+`;
 }
 
 async function main() {
@@ -169,20 +300,14 @@ async function main() {
 
   const manifestPath = path.join(capacitorProjectDir, "app", "src", "main", "AndroidManifest.xml");
   if (existsSync(manifestPath)) {
-    let manifest = readFileSync(manifestPath, "utf8");
-    if (!manifest.includes("android.permission.CAMERA")) {
-      manifest = manifest.replace(
-        "<application",
-        '    <uses-permission android:name="android.permission.CAMERA" />\n\n    <application',
-      );
-    }
-    if (!manifest.includes("android:usesCleartextTraffic")) {
-      manifest = manifest.replace(
-        "<application",
-        '<application\n        android:usesCleartextTraffic="true"',
-      );
-    }
-    writeFileSync(manifestPath, manifest, "utf8");
+    const manifest = readFileSync(manifestPath, "utf8");
+    writeFileSync(manifestPath, patchAndroidManifest(manifest), "utf8");
+  }
+
+  const mainActivityDir = path.join(capacitorProjectDir, "app", "src", "main", "java", "com", "grabbots", "app");
+  if (existsSync(path.join(capacitorProjectDir, "app", "src", "main"))) {
+    mkdirSync(mainActivityDir, { recursive: true });
+    writeFileSync(path.join(mainActivityDir, "MainActivity.java"), renderMainActivityJava(), "utf8");
   }
 
   const iconSource = existsSync(path.join(repoRoot, "public", "app-icon-512.png"))
@@ -263,4 +388,6 @@ allprojects {
   console.log(`\n[GrabBots APK] Build finished (${sizeMb} MB). Output: ${apkPath}`);
 }
 
-void main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  void main();
+}

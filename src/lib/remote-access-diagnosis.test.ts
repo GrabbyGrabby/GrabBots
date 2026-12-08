@@ -29,6 +29,11 @@ describe("the remote access diagnosis", () => {
     expect(diagnosis.failed).toBe(false);
     expect(diagnosis.headline).toBe("Your phone can reach this computer from anywhere.");
     expect(diagnosis.steps.map((step) => step.label)).toEqual(["This computer", "GrabBots account", "GrabBots Relay", "Your phone's way in"]);
+    const grabotsFun = diagnoseRemoteAccess({
+      account: signedIn,
+      companion: companion({ e2e: { enabled: true, relay: "connected", node: "relay1.grabots.fun", relayProblem: null, descriptor: null } }),
+    });
+    expect(grabotsFun.facts).toContainEqual(["relay", "connected relay1"]);
   });
 
   it("stops at this computer when the phone link is off, and checks nothing after it", () => {

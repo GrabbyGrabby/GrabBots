@@ -296,7 +296,7 @@ export function createControlPlaneClient({
       });
       if (
         payload.ok !== true ||
-        payload.service !== "grabbots-control-plane"
+        (payload.service !== "grabbots-control-plane" && payload.service !== "openmausbot-control-plane")
       ) {
         throw new ControlPlaneError("control_plane_unavailable");
       }

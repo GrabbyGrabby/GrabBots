@@ -1,4 +1,6 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
@@ -2176,27 +2178,32 @@ body {
 @media (forced-colors: active) {
   .place-tint { display: none; }
 }
-/* The workspace's banner picture (PlaceTint), in place of its colour's tint: faded into the panel from the top of the
-   sidebar, dimmed and lightly blurred, so the head's words and controls stay readable over any picture. Without a
-   picture (or before it loads) the colour's tint shows; with reduced transparency or forced colours the picture never
-   does, and the tint's own rules apply. */
+/* The workspace's banner picture (PlaceTint), in place of its colour's tint: faded gently at the bottom edge so the
+   image remains clearly visible behind the cardless Chief of Staff while list rows below stay readable. */
 .place-banner {
-  /* Its head's height and a little more, as the tint: the list's own fade band never cuts through it. */
-  height: calc(var(--glass-top, 48px) + 16px);
+  height: calc(var(--glass-top, 48px) + 28px);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.6) 60%, transparent);
-  mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.6) 60%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, rgb(0 0 0 / 0.7) 88%, transparent);
+  mask-image: linear-gradient(to bottom, black 72%, rgb(0 0 0 / 0.7) 88%, transparent);
 }
 .place-banner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: var(--place-banner-strength, 0.3);
-  filter: blur(1.5px) saturate(0.85);
-  transform: scale(1.04);
+  opacity: var(--place-banner-strength, 0.88);
+  filter: none;
+  transform: none;
 }
 @container style(--code-color-scheme: dark) {
-  .place-banner img { --place-banner-strength: 0.26; filter: blur(1.5px) saturate(0.85) brightness(0.8); }
+  .place-banner img { --place-banner-strength: 0.78; filter: none; }
+}
+[data-sidebar-root]:has([data-place-banner]) .glass-bar[data-glass-bar="top"]::before {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-panel) 18%, transparent), transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-sidebar-root]:has([data-place-banner]) [data-cardless] {
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-app) 85%, transparent);
 }
 .place-tint[data-under-banner] { display: none; }
 @media (prefers-reduced-transparency: reduce) {

@@ -2,6 +2,8 @@ node_modules
 reference_repos/
 .grabbots/
 .grabbots-data/
+.grabbots-preview/
+.tools/
 .worktrees/
 dist
 dist-electron

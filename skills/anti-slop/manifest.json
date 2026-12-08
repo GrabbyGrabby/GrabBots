@@ -1,0 +1,9 @@
+{
+  "id": "anti-slop",
+  "name": "Anti-Slop Evidence Engineering",
+  "version": "1.0.0",
+  "description": "High-evidence TypeScript/JavaScript standards: explicit error handling, no chained type assertions, no silent fallbacks.",
+  "defaultEnabled": true,
+  "triggerTerms": ["typescript", "oxlint", "anti-slop", "lint", "type safety", "refactor"],
+  "requiredCapabilities": []
+}

@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { bearer, emailOTP } from "better-auth/plugins";
 
 import type { ControlPlaneConfig } from "./config";
-import { sendOTPEmail } from "./email";
+import { createOTPEmailSender, sendOTPEmail } from "./email";
 
 export function createAuth(
   env: Env,
@@ -11,7 +11,7 @@ export function createAuth(
   requestId: string,
 ) {
   return betterAuth({
-    appName: "OpenMausBot",
+    appName: "GrabBots",
     baseURL: config.authBaseURL,
     basePath: "/api/auth",
     secret: env.BETTER_AUTH_SECRET,
@@ -59,11 +59,8 @@ export function createAuth(
         disableSignUp: false,
         rateLimit: { window: 60, max: 5 },
         async sendVerificationOTP(input) {
-          await sendOTPEmail({
-            async send(message) {
-              await env.EMAIL.send(message);
-            },
-          }, config.emailFrom, input, requestId);
+          const { sender, provider } = createOTPEmailSender(env, config.emailFrom);
+          await sendOTPEmail(sender, config.emailFrom, input, requestId, provider);
         },
       }),
       bearer({ requireSignature: true }),

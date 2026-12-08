@@ -1,0 +1,9 @@
+{
+  "id": "ponytail",
+  "name": "Ponytail Minimalism",
+  "version": "1.0.0",
+  "description": "Senior-engineer YAGNI discipline: write the smallest verified change, avoid bloat, and reuse existing helpers.",
+  "defaultEnabled": true,
+  "triggerTerms": ["ponytail", "yagni", "refactor", "simplify", "minimal", "review", "clean code", "code quality"],
+  "requiredCapabilities": []
+}

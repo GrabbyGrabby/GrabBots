@@ -80,6 +80,7 @@ describe("control-plane desktop client", () => {
     const fetchImpl = vi
       .fn()
       .mockResolvedValueOnce(jsonResponse({ ok: true, service: "grabbots-control-plane" }))
+      .mockResolvedValueOnce(jsonResponse({ ok: true, service: "openmausbot-control-plane" }))
       .mockResolvedValueOnce(jsonResponse({ ok: true, service: "some-other-service" }));
     const client = createControlPlaneClient({
       baseURL: "https://accounts.grabbots.com",
@@ -87,6 +88,7 @@ describe("control-plane desktop client", () => {
       timeoutSignal,
     });
 
+    await expect(client.health()).resolves.toBe(true);
     await expect(client.health()).resolves.toBe(true);
     await expect(client.health()).rejects.toMatchObject({
       code: "control_plane_unavailable",
