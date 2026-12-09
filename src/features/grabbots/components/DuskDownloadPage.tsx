@@ -100,14 +100,14 @@ const CAPABILITY_CARDS: FeatureCard[] = [
   {
     title: "Bring Your Own AI",
     eyecatcher: "0% Markup",
-    subline: "+ Claude · GPT · Grok · Ollama",
-    screenBg: "bg-[#8AF87E]",
+    subline: "Use your own API keys or OAuth with Claude, GPT, Grok, or Ollama — zero middleman fees.",
+    screenBg: "bg-[#FFF1C9]",
     topVisual: (
       <div className="flex items-center justify-center -space-x-2">
         {(["claude", "chatgpt", "grok", "gemini"] as const).map((id) => (
           <span
             key={id}
-            className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white shadow-xs"
+            className="flex size-10 items-center justify-center rounded-full bg-white shadow-xs"
           >
             <ProviderBrandIcon id={id} size={18} />
           </span>
@@ -120,14 +120,14 @@ const CAPABILITY_CARDS: FeatureCard[] = [
   {
     title: "Own PC & Browser",
     eyecatcher: "Live VM",
-    subline: "+ Shell · Browser · Diffs",
+    subline: "Each bot runs in its own sandboxed shell & browser with live watchable diffs and approval gates.",
     screenBg: "bg-[#C8F5DF]",
     topVisual: (
       <div className="flex items-center justify-center -space-x-2">
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+        <span className="flex size-10 items-center justify-center rounded-full bg-white text-[#0A0A0C] shadow-xs">
           <Terminal size={17} aria-hidden="true" />
         </span>
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white">
+        <span className="flex size-10 items-center justify-center rounded-full bg-[#0A0A0C] text-white shadow-xs">
           <Globe size={17} aria-hidden="true" />
         </span>
       </div>
@@ -138,10 +138,10 @@ const CAPABILITY_CARDS: FeatureCard[] = [
   {
     title: "Editable Memory",
     eyecatcher: "SOUL.md",
-    subline: "+ Saved On Your Machine",
+    subline: "Plain Markdown memory & personality files saved locally on your machine—inspect or edit anytime.",
     screenBg: "bg-[#FAF6EE]",
     topVisual: (
-      <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+      <span className="flex size-10 items-center justify-center rounded-full bg-white text-[#0A0A0C] shadow-xs">
         <FileText size={17} aria-hidden="true" />
       </span>
     ),
@@ -151,7 +151,7 @@ const CAPABILITY_CARDS: FeatureCard[] = [
   {
     title: "Autonomous Schedules",
     eyecatcher: "24/7 Cron",
-    subline: "+ Digests · PR Checks",
+    subline: "Background routines run digests, PR checks, and monitoring on schedule even while you're away.",
     screenBg: "bg-[#18181D]",
     screenDark: true,
     topVisual: (
@@ -165,14 +165,14 @@ const CAPABILITY_CARDS: FeatureCard[] = [
   {
     title: "Shared Agent Rooms",
     eyecatcher: "Team Room",
-    subline: "+ Multi-Bot Handoffs",
+    subline: "Multiple bots collaborate in one shared thread with structured task handoffs and clear ownership.",
     screenBg: "bg-[#E4DBFF]",
     topVisual: (
       <div className="flex items-center justify-center -space-x-2">
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+        <span className="flex size-10 items-center justify-center rounded-full bg-white text-[#0A0A0C] shadow-xs">
           <Bot size={17} aria-hidden="true" />
         </span>
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white">
+        <span className="flex size-10 items-center justify-center rounded-full bg-[#0A0A0C] text-white shadow-xs">
           <Users size={17} aria-hidden="true" />
         </span>
       </div>
@@ -183,14 +183,14 @@ const CAPABILITY_CARDS: FeatureCard[] = [
   {
     title: "Desktop & Mobile APK",
     eyecatcher: "QR Pair",
-    subline: "+ Win · Linux · Android",
+    subline: "Pair your phone over local Wi-Fi or E2E relay with one QR scan—free Windows, Linux & Android.",
     screenBg: "bg-[#FFFFFF]",
     topVisual: (
       <div className="flex items-center justify-center -space-x-2">
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-white text-[#0A0A0C]">
+        <span className="flex size-10 items-center justify-center rounded-full bg-white text-[#0A0A0C] shadow-xs">
           <Monitor size={17} aria-hidden="true" />
         </span>
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white">
+        <span className="flex size-10 items-center justify-center rounded-full bg-[#0A0A0C] text-white shadow-xs">
           <Smartphone size={17} aria-hidden="true" />
         </span>
       </div>
@@ -908,6 +908,32 @@ export function DuskDownloadPage({
               </p>
             </div>
 
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: EASE_OUT }}
+              className="mb-12 rounded-[30px] border border-[#141413]/10 bg-white/80 px-6 py-8 shadow-xs backdrop-blur-sm sm:px-10 sm:py-10"
+            >
+              <p className="max-w-3xl text-[clamp(22px,3.2vw,34px)] font-normal leading-[1.35] tracking-[-0.03em] text-[#141413]">
+                text a bot{" "}
+                <span aria-hidden="true" className="mx-1 inline-flex items-center gap-1 align-middle">
+                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#2563EB] text-[14px] text-white shadow-2xs">🤖</span>
+                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F97316] text-[14px] text-white shadow-2xs">⚡</span>
+                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#10B981] text-[14px] text-white shadow-2xs">★</span>
+                </span>{" "}
+                what you need. it does the work on its own computer{" "}
+                <span aria-hidden="true" className="mx-1 inline-flex size-7 items-center justify-center rounded-lg bg-[#E0F2FE] align-middle text-[15px] shadow-2xs">
+                  🖥️
+                </span>{" "}
+                and remembers how you like things done{" "}
+                <span aria-hidden="true" className="mx-1 inline-flex size-7 items-center justify-center rounded-lg bg-[#FEF3C7] align-middle text-[15px] shadow-2xs">
+                  📝
+                </span>
+                .
+              </p>
+            </motion.section>
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CAPABILITY_CARDS.map((card, idx) => {
                 const screenInk = card.screenDark ? "text-[#FFFFFF]" : "text-[#0A0A0C]";
@@ -919,15 +945,15 @@ export function DuskDownloadPage({
                     data-gsap-card=""
                     data-feature-stack-card=""
                     style={{
-                      ["--stack-top" as string]: `${76 + idx * 14}px`,
+                      ["--stack-top" as string]: "76px",
                       ["--stack-z" as string]: idx + 1,
                     }}
                     whileHover={{ y: -4, scale: 1.01 }}
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="grab-stack-card flex flex-col overflow-hidden rounded-[34px] bg-[#0A0A0C] p-3 pb-0 text-white opacity-100 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.45)] max-md:mb-6"
+                    className="grab-stack-card flex h-full flex-col overflow-hidden rounded-[34px] bg-[#0A0A0C] p-3 pb-0 text-white opacity-100 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.45)] max-md:sticky max-md:top-[var(--stack-top)] max-md:z-[var(--stack-z)] max-md:mb-6 max-md:h-[328px]"
                   >
                     <div
-                      className={`relative flex min-h-[214px] flex-col items-center justify-center gap-3 rounded-[24px] px-6 py-7 text-center ${card.screenBg} ${screenInk}`}
+                      className={`relative flex min-h-[246px] flex-1 flex-col items-center justify-center gap-3 rounded-[24px] px-6 py-7 text-center ${card.screenBg} ${screenInk}`}
                     >
                       <span aria-hidden="true" className={`absolute left-4 top-4 size-1.5 rounded-full ${rivetCls}`} />
                       <span aria-hidden="true" className={`absolute right-4 top-4 size-1.5 rounded-full ${rivetCls}`} />
