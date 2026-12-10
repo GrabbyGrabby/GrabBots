@@ -1315,47 +1315,6 @@ export const Sidebar = memo(function Sidebar({ open, onClose, collapseToIcons = 
         </div>
       </div>}
       {!q && <TeamSideSwitch compact={density === "icons"} listOnly={phone} />}
-      {universalPins && pinnedBots.length > 0 && !simpleDesk && (
-        <div
-          data-sidebar-universal-pins=""
-          // vh, not %: a percentage has no height to resolve against inside the glass head.
-          className="max-h-[min(40vh,280px)] shrink-0 overflow-y-auto border-b border-hairline/40 px-2 pb-2"
-        >
-          {density !== "icons" && !pinnedCircles && (
-            <div className="px-2 pb-1 pt-1 text-[12px] font-medium leading-4 text-ink-secondary">
-              {t("sidebar.section.pinned")}
-            </div>
-          )}
-          <PinnedBotRoster
-            bots={pinnedBots}
-            density={density}
-            circles={pinnedCircles}
-            row={botRow}
-            listItem={BotListItem}
-          />
-        </div>
-      )}
-
-      {attentionPinned && density !== "icons" && (
-        <SidebarAttentionPanel
-          entries={attention}
-          onUnpin={() => setAttentionPinned(false)}
-          onJump={(entry) => dispatch(attentionJumpAction(entry))}
-          collapsed={sectionCollapsed(ATTENTION_SECTION_ID)}
-          onToggle={layoutInteractive ? () => toggleSection(ATTENTION_SECTION_ID) : undefined}
-        />
-      )}
-
-      {density !== "icons" && (
-        <SidebarPinnedThreadsPanel
-          entries={pinnedThreads}
-          now={now}
-          onJump={(entry) => dispatch(attentionJumpAction(entry))}
-          onUnpin={(entry) => dispatch(attentionUnpinAction(entry))}
-          collapsed={sectionCollapsed(PINNED_THREADS_SECTION_ID)}
-          onToggle={layoutInteractive ? () => toggleSection(PINNED_THREADS_SECTION_ID) : undefined}
-        />
-      )}
       {tiles && <SidebarTileGrid primary={primary} pinned={pinnedBots} row={botRow} corner={corner} />}
       {simpleDesk && !tiles && <SidebarNoBots />}
       </GlassBar>
@@ -1368,7 +1327,6 @@ export const Sidebar = memo(function Sidebar({ open, onClose, collapseToIcons = 
           {matchingBots.length === 0 && visibleGroups.length === 0 && q && q.length < MIN_QUERY && (
             <div className="px-3 py-6 text-center text-[13px] text-ink-secondary">{t("sidebar.noMatch", { query })}</div>
           )}
-          {!q && <NeedsYouButton compact={rail} />}{!q && <SidebarPeople compact={rail} onOpened={phone ? onClose : undefined} />}
           {unsectionedChief && (phone ? (
             <PhoneHero bot={unsectionedChief} selected={botRow(unsectionedChief).selected} onOpen={() => openBotRow(dispatch, unsectionedChief, showThreads, botRow(unsectionedChief).selected)} onMenu={setMenu} />
           ) : (
@@ -1376,6 +1334,45 @@ export const Sidebar = memo(function Sidebar({ open, onClose, collapseToIcons = 
               <BotListItem {...botRow(unsectionedChief)} />
             </div>
           ))}
+          {universalPins && pinnedBots.length > 0 && !simpleDesk && (
+            <div
+              data-sidebar-universal-pins=""
+              className="mb-1.5 border-b border-hairline/40 pb-2"
+            >
+              {density !== "icons" && !pinnedCircles && (
+                <div className="px-2 pb-1 pt-1 text-[12px] font-medium leading-4 text-ink-secondary">
+                  {t("sidebar.section.pinned")}
+                </div>
+              )}
+              <PinnedBotRoster
+                bots={pinnedBots}
+                density={density}
+                circles={pinnedCircles}
+                row={botRow}
+                listItem={BotListItem}
+              />
+            </div>
+          )}
+          {attentionPinned && density !== "icons" && (
+            <SidebarAttentionPanel
+              entries={attention}
+              onUnpin={() => setAttentionPinned(false)}
+              onJump={(entry) => dispatch(attentionJumpAction(entry))}
+              collapsed={sectionCollapsed(ATTENTION_SECTION_ID)}
+              onToggle={layoutInteractive ? () => toggleSection(ATTENTION_SECTION_ID) : undefined}
+            />
+          )}
+          {density !== "icons" && (
+            <SidebarPinnedThreadsPanel
+              entries={pinnedThreads}
+              now={now}
+              onJump={(entry) => dispatch(attentionJumpAction(entry))}
+              onUnpin={(entry) => dispatch(attentionUnpinAction(entry))}
+              collapsed={sectionCollapsed(PINNED_THREADS_SECTION_ID)}
+              onToggle={layoutInteractive ? () => toggleSection(PINNED_THREADS_SECTION_ID) : undefined}
+            />
+          )}
+          {!q && <NeedsYouButton compact={rail} />}{!q && <SidebarPeople compact={rail} onOpened={phone ? onClose : undefined} />}
           {sectionIds.map((id, index) => {
             const sectionName = userSectionName(id);
             const sectionChiefItems = sectionName

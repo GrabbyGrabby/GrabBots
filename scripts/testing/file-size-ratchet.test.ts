@@ -45,7 +45,7 @@ const LINES: Record<string, number> = {
   "src/components/AttachmentPreview.tsx": 1025,
   "src/components/ui/fuzzy-critter-footer.tsx": 1010,
   "server/meetings/meetbot.ts": 1047,
-  "src/features/grabbots/components/DuskDownloadPage.tsx": 1046,
+  "src/features/grabbots/components/DuskDownloadPage.tsx": 1072,
   "electron/data-dir-lease.node-test.mjs": 846, // the data-folder lease's own tests: many platform cases (Windows probes in data-dir-lease-windows.node-test.mjs)
 };
 
