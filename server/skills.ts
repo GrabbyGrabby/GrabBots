@@ -437,6 +437,7 @@ export interface SkillListing {
   skippedFiles: string[];
   files?: string[];
   github?: GitHubSkillOrigin;
+  allBots?: boolean;
 }
 
 function skillContentMatches(botId: string, name: string, entry: SkillManifestEntry): boolean {
