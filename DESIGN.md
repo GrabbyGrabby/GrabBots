@@ -1,4 +1,4 @@
-# OpenMausBot design rules
+# GrabBots design rules
 
 These are the rules for how OpenMausBot looks, reads and behaves. They cover
 the desktop and web app in `src/`. Every UI change follows them, whoever
