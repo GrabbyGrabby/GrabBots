@@ -1,3 +1,6 @@
+import { isCapacitorNative } from "./host-environment";
+import { webSpeechAvailable } from "./web-speech";
+
 const browserCapabilities: DesktopCapabilities = {
   host: {
     platform: "other",
@@ -31,7 +34,24 @@ let cacheRevision = 0;
 
 export function initialDesktopCapabilities(): DesktopCapabilities {
   const platform = typeof window === "undefined" ? undefined : window.ogb?.platform;
-  if (!platform) return browserCapabilities;
+  if (!platform) {
+    if (typeof window !== "undefined" && isCapacitorNative()) {
+      const hasWebSpeech = webSpeechAvailable();
+      return {
+        ...browserCapabilities,
+        host: {
+          ...browserCapabilities.host,
+          label: "Mobile",
+        },
+        dictation: {
+          available: true,
+          engine: hasWebSpeech ? "web-speech" : "fish-audio",
+          onDevice: hasWebSpeech,
+        },
+      };
+    }
+    return browserCapabilities;
+  }
   const isMac = platform === "darwin";
   const isWindows = platform === "win32";
   const fishListening = platform === "linux";
@@ -55,7 +75,7 @@ export function initialDesktopCapabilities(): DesktopCapabilities {
 
 export async function loadDesktopCapabilities(): Promise<DesktopCapabilities> {
   if (cached) return cached;
-  if (!window.ogb?.getCapabilities) return browserCapabilities;
+  if (!window.ogb?.getCapabilities) return initialDesktopCapabilities();
   const revisionAtStart = cacheRevision;
   let loaded: DesktopCapabilities;
   try {

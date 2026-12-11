@@ -17,9 +17,18 @@
 import { z } from "zod";
 
 /** Every selectable body id, in the order the picker shows them. */
-export const MASCOT_BODY_IDS = ["cursor", "blob", "circle", "squircle", "capsule", "drop", "shield", "hexagon", "diamond", "star", "egg", "bull", "bunny", "cow", "controller"] as const;
+export const MASCOT_BODY_IDS = [
+  "cursor", "blob", "circle", "squircle", "capsule", "drop", "shield", "hexagon", "diamond", "star",
+  "egg", "bull", "bunny", "cow", "controller",
+  "barbell", "book", "brain", "camera", "chat", "cloud", "ghost", "lightbulb", "magnifier", "mug",
+  "paint-brush", "palette", "rocket", "sprout", "watering-can", "witch-hat",
+] as const;
 
-export const OPEN_AVATAR_BODY_IDS = ["bunny", "egg", "cat", "controller", "bull"] as const;
+export const OPEN_AVATAR_BODY_IDS = [
+  "bunny", "egg", "cat", "controller", "bull",
+  "barbell", "book", "brain", "camera", "chat", "cloud", "ghost", "lightbulb", "magnifier", "mug",
+  "paint-brush", "palette", "rocket", "shield", "sprout", "star", "watering-can", "witch-hat",
+] as const;
 
 export type OpenAvatarBodyId = (typeof OPEN_AVATAR_BODY_IDS)[number];
 
@@ -164,6 +173,134 @@ export const MASCOT_BODIES: Record<MascotBodyId, MascotBody> = {
     body: "<path fill=\"{{GRADIENT}}\" d=\"M28 22C38 20 44 23 50 23C56 23 62 20 72 22C84 24 90 34 91 48C92 62 91 76 82 80C75 83 69 78 66 72C63 67 58 66 50 66C42 66 37 67 34 72C31 78 25 83 18 80C9 76 8 62 9 48C10 34 16 24 28 22Z\"/>",
     clip: "<path d=\"M28 22C38 20 44 23 50 23C56 23 62 20 72 22C84 24 90 34 91 48C92 62 91 76 82 80C75 83 69 78 66 72C63 67 58 66 50 66C42 66 37 67 34 72C31 78 25 83 18 80C9 76 8 62 9 48C10 34 16 24 28 22Z\"/>",
     anchor: { x: 50, y: 42, scale: 1.05 },
+  },
+  barbell: {
+    id: "barbell",
+    name: "Barbell",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M38 33H62A10 10 0 0 1 72 43V57A10 10 0 0 1 62 67H38A10 10 0 0 1 28 57V43A10 10 0 0 1 38 33Z\"/>",
+    clip: "<path d=\"M38 33H62A10 10 0 0 1 72 43V57A10 10 0 0 1 62 67H38A10 10 0 0 1 28 57V43A10 10 0 0 1 38 33Z\"/>",
+    anchor: { x: 50, y: 50, scale: 1.05 },
+  },
+  book: {
+    id: "book",
+    name: "Book",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M12 32C12 29 14 27 17 26C30 21.5 42 23 50 31C58 23 70 21.5 83 26C86 27 88 29 88 32V75C76 75 60 76 50 84C40 76 24 75 12 75Z\"/>",
+    clip: "<path d=\"M12 32C12 29 14 27 17 26C30 21.5 42 23 50 31C58 23 70 21.5 83 26C86 27 88 29 88 32V75C76 75 60 76 50 84C40 76 24 75 12 75Z\"/>",
+    anchor: { x: 50, y: 51, scale: 1.1 },
+  },
+  brain: {
+    id: "brain",
+    name: "Brain",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M14 50C10 42 14 32 22 30C24 21 34 17 41 21C46 15 56 15 61 20C68 16 78 20 79 28C87 30 91 39 88 47C92 54 89 64 81 66C80 71 76 74 71 73C67 75 64 74 62 72C55 76 42 74 36 70C30 73 20 71 18 64C12 62 10 56 14 50Z\"/>",
+    clip: "<path d=\"M14 50C10 42 14 32 22 30C24 21 34 17 41 21C46 15 56 15 61 20C68 16 78 20 79 28C87 30 91 39 88 47C92 54 89 64 81 66C80 71 76 74 71 73C67 75 64 74 62 72C55 76 42 74 36 70C30 73 20 71 18 64C12 62 10 56 14 50Z\"/>",
+    anchor: { x: 50, y: 45, scale: 1.15 },
+  },
+  camera: {
+    id: "camera",
+    name: "Camera",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M17 34H36L40 23C41 21 42 20 44 20H56C58 20 59 21 60 23L64 34H83C87.5 34 91 37.5 91 42V72C91 76.5 87.5 80 83 80H17C12.5 80 9 76.5 9 72V42C9 37.5 12.5 34 17 34Z\"/>",
+    clip: "<path d=\"M17 34H36L40 23C41 21 42 20 44 20H56C58 20 59 21 60 23L64 34H83C87.5 34 91 37.5 91 42V72C91 76.5 87.5 80 83 80H17C12.5 80 9 76.5 9 72V42C9 37.5 12.5 34 17 34Z\"/>",
+    anchor: { x: 50, y: 54, scale: 1.1 },
+  },
+  chat: {
+    id: "chat",
+    name: "Chat",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M28 14H72C82 14 90 22 90 32V54C90 64 82 72 72 72H42L25 86C23.5 87.3 21.5 86 22.3 84L27 71.5C17 70 10 63 10 54V32C10 22 18 14 28 14Z\"/>",
+    clip: "<path d=\"M28 14H72C82 14 90 22 90 32V54C90 64 82 72 72 72H42L25 86C23.5 87.3 21.5 86 22.3 84L27 71.5C17 70 10 63 10 54V32C10 22 18 14 28 14Z\"/>",
+    anchor: { x: 50, y: 42, scale: 1.25 },
+  },
+  cloud: {
+    id: "cloud",
+    name: "Cloud",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M24 76C14 76 9 69 9 61C9 52 15 46 23 45.5C25 33 36 24 49 24C61 24 70 31 73 41C83 41 91 49 91 59C91 69 83 76 74 76Z\"/>",
+    clip: "<path d=\"M24 76C14 76 9 69 9 61C9 52 15 46 23 45.5C25 33 36 24 49 24C61 24 70 31 73 41C83 41 91 49 91 59C91 69 83 76 74 76Z\"/>",
+    anchor: { x: 50, y: 54, scale: 1.15 },
+  },
+  ghost: {
+    id: "ghost",
+    name: "Ghost",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M24 50C24 28 35 12 50 12C65 12 76 28 76 50L77 80C77 85 73 88 68 88C63 88 61 84 59 81C57 84 54 88 50 88C46 88 43 84 41 81C39 84 37 88 32 88C27 88 23 85 23 80Z\"/>",
+    clip: "<path d=\"M24 50C24 28 35 12 50 12C65 12 76 28 76 50L77 80C77 85 73 88 68 88C63 88 61 84 59 81C57 84 54 88 50 88C46 88 43 84 41 81C39 84 37 88 32 88C27 88 23 85 23 80Z\"/>",
+    anchor: { x: 50, y: 42, scale: 1.15 },
+  },
+  lightbulb: {
+    id: "lightbulb",
+    name: "Lightbulb",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M36 72V66C36 60 18 55 18 40A32 32 0 0 1 82 40C82 55 64 60 64 66V72Z\"/>",
+    clip: "<path d=\"M36 72V66C36 60 18 55 18 40A32 32 0 0 1 82 40C82 55 64 60 64 66V72Z\"/>",
+    anchor: { x: 50, y: 40, scale: 1.2 },
+  },
+  magnifier: {
+    id: "magnifier",
+    name: "Magnifier",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M41 12A29 29 0 0 1 64.44 58.08L87.67 76.36A8 8 0 0 1 76.36 87.67L58.08 64.44A29 29 0 1 1 41 12Z\"/>",
+    clip: "<path d=\"M41 12A29 29 0 0 1 64.44 58.08L87.67 76.36A8 8 0 0 1 76.36 87.67L58.08 64.44A29 29 0 1 1 41 12Z\"/>",
+    anchor: { x: 41, y: 40, scale: 1.15 },
+  },
+  mug: {
+    id: "mug",
+    name: "Mug",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M22 20H62C67 20 70 23 70 28V72C70 80 64 86 56 86H28C20 86 14 80 14 72V28C14 23 17 20 22 20Z\"/>",
+    clip: "<path d=\"M22 20H62C67 20 70 23 70 28V72C70 80 64 86 56 86H28C20 86 14 80 14 72V28C14 23 17 20 22 20Z\"/>",
+    anchor: { x: 42, y: 49, scale: 1.15 },
+  },
+  "paint-brush": {
+    id: "paint-brush",
+    name: "Paint Brush",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M48.4 38.7L63.7 49.8C67.9 57.1 66.8 65.9 61.8 72.9C54.7 82.6 41.2 86.6 25.2 85.1C22.2 85 20 82.9 21 79.9C24.6 71.4 21.1 57.1 28.2 47.4C33.3 40.4 40.8 37.4 48.4 38.7Z\"/>",
+    clip: "<path d=\"M48.4 38.7L63.7 49.8C67.9 57.1 66.8 65.9 61.8 72.9C54.7 82.6 41.2 86.6 25.2 85.1C22.2 85 20 82.9 21 79.9C24.6 71.4 21.1 57.1 28.2 47.4C33.3 40.4 40.8 37.4 48.4 38.7Z\"/>",
+    anchor: { x: 44, y: 59, scale: 1.05 },
+  },
+  palette: {
+    id: "palette",
+    name: "Palette",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M46 18C70 16 90 28 90 48C90 68 74 84 52 84C42 84 36 80 34 74C32 68 36 64 32 60C28 56 22 62 16 58C10 54 10 46 12 40C16 26 30 19 46 18Z\"/>",
+    clip: "<path d=\"M46 18C70 16 90 28 90 48C90 68 74 84 52 84C42 84 36 80 34 74C32 68 36 64 32 60C28 56 22 62 16 58C10 54 10 46 12 40C16 26 30 19 46 18Z\"/>",
+    anchor: { x: 58, y: 46, scale: 1.15 },
+  },
+  rocket: {
+    id: "rocket",
+    name: "Rocket",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M46 10C48 8.5 52 8.5 54 10C64 17 71 29 71 44V69C71 74 68 77 63 77H37C32 77 29 74 29 69V44C29 29 36 17 46 10Z\"/>",
+    clip: "<path d=\"M46 10C48 8.5 52 8.5 54 10C64 17 71 29 71 44V69C71 74 68 77 63 77H37C32 77 29 74 29 69V44C29 29 36 17 46 10Z\"/>",
+    anchor: { x: 50, y: 46, scale: 1.05 },
+  },
+  sprout: {
+    id: "sprout",
+    name: "Sprout",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M24 56H76L71 84C70.4 87.5 68 90 64.5 90H35.5C32 90 29.6 87.5 29 84Z\"/>",
+    clip: "<path d=\"M24 56H76L71 84C70.4 87.5 68 90 64.5 90H35.5C32 90 29.6 87.5 29 84Z\"/>",
+    anchor: { x: 50, y: 71, scale: 1.05 },
+  },
+  "watering-can": {
+    id: "watering-can",
+    name: "Watering Can",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M32 38H62C68 38 71 41 72 47L74 76C74.5 82 70 86 64 86H30C24 86 19.5 82 20 76L22 47C23 41 26 38 32 38Z\"/>",
+    clip: "<path d=\"M32 38H62C68 38 71 41 72 47L74 76C74.5 82 70 86 64 86H30C24 86 19.5 82 20 76L22 47C23 41 26 38 32 38Z\"/>",
+    anchor: { x: 47, y: 61, scale: 1.15 },
+  },
+  "witch-hat": {
+    id: "witch-hat",
+    name: "Witch Hat",
+    fit: "translate(0 0) scale(1)",
+    body: "<path fill=\"{{GRADIENT}}\" d=\"M50 14.73C60.78 18.98 67.14 27.15 69.44 38L77.5 76Q78 80 74 80L26 80Q22 80 22.5 76L30.56 38C32.86 27.15 39.22 18.98 50 14.73Z\"/>",
+    clip: "<path d=\"M50 14.73C60.78 18.98 67.14 27.15 69.44 38L77.5 76Q78 80 74 80L26 80Q22 80 22.5 76L30.56 38C32.86 27.15 39.22 18.98 50 14.73Z\"/>",
+    anchor: { x: 50, y: 54, scale: 1.05 },
   },
 };
 

@@ -7,16 +7,21 @@ const attribute = (value) => String(value).replaceAll("&", "&amp;").replaceAll('
 export function startupScreenHtml(iconPath, { t = nativeText.englishText.t, lang = "en" } = {}) {
   const icon = fs.readFileSync(iconPath).toString('base64');
   return `<!doctype html><html lang="${attribute(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>GrabBots</title><style>
-  *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Segoe UI,system-ui,sans-serif;color:#f5f5f5;background:transparent}
-  main{height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffffff16;border-radius:20px;background:radial-gradient(ellipse at 50% 22%,#242529 0,#161719 54%,#111214 100%);-webkit-app-region:drag}
-  img{width:74px;height:74px;object-fit:contain;margin-bottom:18px;user-select:none;-webkit-user-drag:none}
-  h1{font-size:25px;line-height:1.25;font-weight:600;letter-spacing:-.6px;margin:0 0 26px}
-  .status{display:flex;align-items:center;gap:9px;color:#999da5;font-size:12px;line-height:18px}
-  .spinner{width:13px;height:13px;border-radius:50%;border:1.5px solid #ffffff21;border-top-color:#a6c9ff;animation:spin .9s linear infinite}
-  button{position:absolute;right:13px;top:13px;width:30px;height:30px;display:grid;place-items:center;padding:0;color:#999da5;border:0;border-radius:7px;background:transparent;cursor:pointer;-webkit-app-region:no-drag}
-  button:hover{color:#fff;background:#ffffff10}button:focus-visible{outline:2px solid #1686ff;outline-offset:2px}button svg{pointer-events:none}
-  @keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none;border-color:#a6c9ff}}
-  </style></head><body><main><button aria-label="${attribute(t("native.common.close"))}" onclick="window.startupScreen.close()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img src="data:image/png;base64,${icon}" alt=""><h1>GrabBots</h1><div class="status" role="status"><span class="spinner" aria-hidden="true"></span>Opening your workspace…</div></main></body></html>`;
+  *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:'Segoe UI Variable',Segoe UI,system-ui,-apple-system,sans-serif;color:#f5f5f7;background:transparent}
+  main{height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 32px;border:1px solid rgba(255,255,255,0.1);border-radius:18px;background:#111214;-webkit-app-region:drag}
+  .badge{width:64px;height:64px;border-radius:16px;background:#18191d;border:1px solid rgba(255,255,255,0.08);display:grid;place-items:center;margin-bottom:16px}
+  img{width:44px;height:44px;object-fit:contain;user-select:none;-webkit-user-drag:none}
+  h1{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;margin:0 0 12px;color:#f5f5f7}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#18191d;border:1px solid rgba(255,255,255,0.07);color:#9ca3af;font-size:12px;line-height:16px;font-weight:500}
+  .spinner{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.16);border-top-color:#f5f5f7;animation:spin .8s linear infinite;flex-shrink:0}
+  .bar{position:absolute;left:28px;right:28px;bottom:20px;height:2px;border-radius:999px;background:rgba(255,255,255,0.06);overflow:hidden}
+  .bar-fill{width:36%;height:100%;border-radius:999px;background:#f5f5f7;animation:slide 1.35s cubic-bezier(.4,0,.2,1) infinite}
+  button{position:absolute;right:12px;top:12px;width:28px;height:28px;display:grid;place-items:center;padding:0;color:#8e929b;border:0;border-radius:8px;background:transparent;cursor:pointer;-webkit-app-region:no-drag;transition:background .12s,color .12s}
+  button:hover{color:#fff;background:rgba(255,255,255,0.08)}button:focus-visible{outline:2px solid #1686ff;outline-offset:2px}button svg{pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none;border-color:#f5f5f7}.bar-fill{animation:none;width:100%;opacity:.4}}
+  </style></head><body><main><button aria-label="${attribute(t("native.common.close"))}" onclick="window.startupScreen.close()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="badge"><img src="data:image/png;base64,${icon}" alt=""></div><h1>GrabBots</h1><div class="status" role="status"><span class="spinner" aria-hidden="true"></span>Opening your workspace…</div><div class="bar" aria-hidden="true"><div class="bar-fill"></div></div></main></body></html>`;
 }
 
 export function createStartupScreen({
