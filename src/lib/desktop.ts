@@ -43,11 +43,9 @@ export function initialDesktopCapabilities(): DesktopCapabilities {
           ...browserCapabilities.host,
           label: "Mobile",
         },
-        dictation: {
-          available: true,
-          engine: hasWebSpeech ? "web-speech" : "fish-audio",
-          onDevice: hasWebSpeech,
-        },
+        dictation: hasWebSpeech
+          ? { available: true, engine: "web-speech", onDevice: true }
+          : browserCapabilities.dictation,
       };
     }
     return browserCapabilities;
