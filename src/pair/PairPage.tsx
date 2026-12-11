@@ -3,7 +3,6 @@ import { ArrowRight, Camera, CheckCircle2, Loader2, Mail, QrCode, X } from "luci
 import jsQR from "jsqr";
 import { QRCodeSVG } from "qrcode.react";
 import { DesktopWorkspaceSwitcher } from "../components/DesktopWorkspaceSwitcher";
-import LazyFuzzyCritterFooter from "../components/ui/LazyFuzzyCritterFooter";
 import { productName } from "../lib/brand";
 import {
   isMarketingWebsiteOrigin,
@@ -35,8 +34,6 @@ const darkInput =
   "w-full rounded-full border border-white/12 bg-[#16161B] px-4 py-2.5 text-[14px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/35 focus:bg-[#1B1B22]";
 const milkyConnectPill =
   "w-full cursor-pointer rounded-full bg-[#F4ECE0] px-5 py-2.5 text-[14px] font-semibold text-[#0A0A0C] shadow-md transition-all duration-200 active:scale-[0.98] hover:bg-[#FFF9F0] disabled:cursor-not-allowed disabled:bg-[#E7DED0]/85 disabled:text-[#0A0A0C]/55";
-const creamyQrButton =
-  "inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F4ECE0] px-5 py-2.5 text-[13.5px] font-semibold text-[#0A0A0C] shadow-md transition-all duration-200 active:scale-[0.97] hover:bg-[#FFF9F0]";
 
 /** Only the desktop app pairs from a link at once; a browser asks, so a sent link cannot sign it in unseen. */
 export function pairsAutomatically(initialCode: string | null, desktop = typeof window !== "undefined" && Boolean(window.ogb?.workspaces)): boolean {
@@ -102,19 +99,6 @@ export function TeamLeftPage({ team }: { team: string | null }) {
   );
 }
 
-function BezelDots({ activeIndex }: { activeIndex: number }) {
-  return (
-    <div className="flex items-center gap-1.5" aria-hidden="true">
-      {[0, 1, 2, 3].map((dot) => (
-        <span
-          key={dot}
-          className={`size-1.5 rounded-full transition-colors ${dot === activeIndex ? "bg-[#F4ECE0]" : "bg-white/30"}`}
-        />
-      ))}
-    </div>
-  );
-}
-
 function EdgeToEdgeScanner({
   videoRef,
   scanError,
@@ -124,7 +108,6 @@ function EdgeToEdgeScanner({
 }) {
   return (
     <div
-      style={{ animation: "gbCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both" }}
       className="relative flex min-h-0 flex-1 w-full items-center justify-center overflow-hidden rounded-[22px] bg-[#0A0A0C]"
     >
       <video ref={videoRef} playsInline muted className="h-full w-full object-cover" />
@@ -138,7 +121,6 @@ function EdgeToEdgeScanner({
           <span className="absolute bottom-0 left-0 h-6 w-6 rounded-bl-2xl border-b-2 border-l-2 border-[#F4ECE0]" />
           <span className="absolute bottom-0 right-0 h-6 w-6 rounded-br-2xl border-b-2 border-r-2 border-[#F4ECE0]" />
           <span
-            style={{ animation: "gbScanSweep 2.1s ease-in-out infinite" }}
             className="absolute inset-x-3 top-1/2 h-0.5 rounded-full bg-[#F4ECE0] shadow-[0_0_14px_#F4ECE0]"
           />
         </div>
@@ -373,7 +355,6 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
   const canConnect =
     !busy &&
     (codeReady(code) || code.startsWith("omb_pair_") || /^\d{6}$/.test(code.trim()) || /^https?:\/\//i.test(serverAddress.trim()));
-  const activeDot = connected ? 3 : scanning ? 1 : mode === "email" ? 2 : 0;
 
   return (
     <div
@@ -388,274 +369,219 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
         ["--color-foreground" as string]: "#FFFFFF",
         ["--color-ink-secondary" as string]: "#9CA3AF",
         ["--color-muted-foreground" as string]: "#9CA3AF",
-        ["--color-hairline" as string]: "rgba(255, 255, 255, 0.14)",
+        ["--color-hairline" as string]: "rgba(255, 255, 255, 0.12)",
         ["--color-border" as string]: "rgba(255, 255, 255, 0.12)",
-        fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
-      className="fcf-pair-stage flex h-dvh w-full flex-col justify-between overflow-hidden bg-[#0A0A0C] text-white"
+      className="flex min-h-dvh w-full flex-col bg-[#0A0A0C] text-white"
     >
-      <style>{`
-        @keyframes gbCardIn {
-          from { opacity: 0; transform: translateY(10px) scale(0.985); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes gbScanSweep {
-          0%, 100% { transform: translateY(-48px); }
-          50% { transform: translateY(48px); }
-        }
-        .fcf-pair-stage .fcf-root {
-          padding: 4px 16px 0 !important;
-          border-top: 0 !important;
-          background: #0A0A0C !important;
-        }
-        .fcf-pair-stage .fcf-top,
-        .fcf-pair-stage .fcf-bottom,
-        .fcf-pair-stage .fcf-haze {
-          display: none !important;
-        }
-        .fcf-pair-stage .fcf-word {
-          margin: clamp(32px, 5vh, 48px) 0 0 !important;
-          opacity: 0.92;
-        }
-      `}</style>
-
-      <main className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-4 pt-3 pb-1">
-        <div className="absolute left-3 top-3 z-20 max-w-[260px]">
+      <main className="relative flex flex-1 flex-col items-center justify-center px-4 py-8">
+        <div className="absolute left-4 top-4 z-20 max-w-[260px]">
           <DesktopWorkspaceSwitcher />
         </div>
 
-        <div
-          style={{ animation: "gbCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both" }}
-          className="flex h-full max-h-[550px] w-full max-w-[392px] flex-col justify-between gap-2.5"
-        >
-          {/* ── Single Modern Curved Cobalt Card: switches cleanly between hero copy and edge-to-edge scanner ── */}
-          <div
-            className={`relative flex min-h-[240px] flex-1 flex-col justify-between overflow-hidden rounded-[28px] bg-[#1C47A6] text-white shadow-xl transition-all duration-200 ${
-              scanning ? "gap-2.5 p-2.5" : "gap-3 p-5"
-            }`}
-          >
-            {scanning ? (
-              <EdgeToEdgeScanner videoRef={videoRef} scanError={scanError} />
-            ) : showQrCode && where?.origin ? (
-              <div
-                style={{ animation: "gbCardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both" }}
-                className="flex min-h-0 flex-1 items-center justify-center"
-              >
-                <div className="flex aspect-square h-full max-h-[196px] items-center justify-center rounded-[22px] bg-[#F4ECE0] p-3 shadow-md">
-                  <QRCodeSVG value={openInAppLink(where.origin, code)} size={156} level="M" bgColor="#F4ECE0" fgColor="#0A0A0C" />
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="flex items-start justify-between gap-2">
-                  {opening ? (
-                    <p role="status" className="text-[18px] font-semibold leading-tight text-white">
-                      {cloudHome ? t("pair.openingCloud") : t("pair.connectingTo", { name: environment?.label ?? t("pair.thisGrabBots") })}
-                    </p>
-                  ) : connected ? (
-                    <div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F4ECE0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0C]">
-                        <CheckCircle2 size={12} />
-                        Paired
-                      </span>
-                      <h1 className="mt-2 text-[26px] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-white">
-                        READY TO
-                        <br />
-                        CONTROL.
-                      </h1>
-                    </div>
-                  ) : (
-                    <h1 className="text-[26px] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white">
-                      PAIR.
-                      <br />
-                      CONNECT.
-                      <br />
-                      CONTROL.
-                    </h1>
-                  )}
-                </div>
-
-                <div className="my-auto pt-1">
-                  <p className="max-w-[26ch] text-[12.5px] leading-snug text-white/90">
-                    {connected
-                      ? `${environment?.label ?? "GrabBots Squad"} is linked and synced.`
-                      : reasonWorthShowing(reason) ?? pairTitle(environment, mode)}
+        <div className="w-full max-w-[392px] rounded-2xl border border-white/10 bg-[#141418] p-5 shadow-2xl">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              {opening ? (
+                <p role="status" className="text-[17px] font-semibold leading-snug text-white">
+                  {cloudHome ? t("pair.openingCloud") : t("pair.connectingTo", { name: environment?.label ?? t("pair.thisGrabBots") })}
+                </p>
+              ) : connected ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11.5px] font-medium text-emerald-300">
+                    <CheckCircle2 size={12} />
+                    {t("pair.alreadyConnected")}
+                  </span>
+                  <h1 className="mt-2.5 text-[20px] font-semibold tracking-[-0.01em] text-white">
+                    {environment?.label ?? productName()}
+                  </h1>
+                </>
+              ) : (
+                <>
+                  <h1 className="text-[20px] font-semibold tracking-[-0.01em] text-white">
+                    {pairTitle(environment, mode)}
+                  </h1>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#9CA3AF]">
+                    {reasonWorthShowing(reason) ?? pairIntro({ mode, sent, email, cloudHome })}
                   </p>
-                  {where && unencryptedPublic(where) ? (
-                    <p role="alert" className="mt-1.5 rounded-xl bg-black/30 px-2.5 py-1 text-[11px] text-amber-200">
-                      {t("pair.notEncrypted")}
-                    </p>
-                  ) : null}
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
 
-            <div className={`flex shrink-0 flex-col gap-2 ${scanning ? "px-1 pb-0.5" : "pt-1"}`}>
-              {!opening && !connected && mode === "code" && (
+            {where?.origin && !connected && !opening && !scanning ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setScanning(false);
+                  setShowQrCode((v) => !v);
+                }}
+                aria-label={showQrCode ? "Hide QR" : "Show QR"}
+                title={showQrCode ? "Hide QR" : "Show QR"}
+                className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
+              >
+                <QrCode size={15} />
+              </button>
+            ) : null}
+          </div>
+
+          {where && unencryptedPublic(where) ? (
+            <p role="alert" className="mt-3 rounded-xl border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-200">
+              {t("pair.notEncrypted")}
+            </p>
+          ) : null}
+
+          {scanning ? (
+            <div className="mt-4 flex h-[230px] flex-col">
+              <EdgeToEdgeScanner videoRef={videoRef} scanError={scanError} />
+            </div>
+          ) : showQrCode && where?.origin ? (
+            <div className="mt-4 flex items-center justify-center rounded-xl border border-white/10 bg-[#0A0A0C] p-4">
+              <div className="rounded-xl bg-[#F4ECE0] p-2.5">
+                <QRCodeSVG value={openInAppLink(where.origin, code)} size={156} level="M" bgColor="#F4ECE0" fgColor="#0A0A0C" />
+              </div>
+            </div>
+          ) : null}
+
+          <div className="mt-4">
+            {opening ? null : connected ? (
+              <a
+                href="/"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F4ECE0] px-4 py-2.5 text-[14px] font-semibold text-[#0A0A0C] no-underline transition-colors hover:bg-[#FFF9F0]"
+              >
+                <span>{t("pair.openApp")}</span>
+                <ArrowRight size={15} />
+              </a>
+            ) : mode === "email" ? (
+              <form onSubmit={submitEmail} className="space-y-2.5">
+                <label className="sr-only" htmlFor="signin-email">
+                  {t("cloudBuy.signIn.email")}
+                </label>
+                <input
+                  id="signin-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setSent(false);
+                    setOtp("");
+                  }}
+                  placeholder="Email address"
+                  autoComplete="email"
+                  inputMode="email"
+                  spellCheck={false}
+                  className={darkInput}
+                />
+                {sent && (
+                  <input
+                    id="signin-code"
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
+                    placeholder="8-digit sign-in code"
+                    autoComplete="one-time-code"
+                    inputMode="numeric"
+                    spellCheck={false}
+                    className={`${darkInput} font-mono tracking-[0.14em]`}
+                  />
+                )}
+                {error && <p className="px-2 text-[12px] text-rose-400">{error}</p>}
+                <button
+                  type="submit"
+                  disabled={busy || !email.includes("@") || (sent && otp.replace(/\D/g, "").length < 8)}
+                  className={milkyConnectPill}
+                >
+                  {t(busy ? (sent ? "pair.signingIn" : "pair.sending") : sent ? "pair.signIn" : "cloudBuy.signIn.send")}
+                </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setScanError(null);
-                    setShowQrCode(false);
-                    setScanning((s) => !s);
-                  }}
-                  className={creamyQrButton}
+                  onClick={() => switchMode("code")}
+                  className="w-full py-0.5 text-center text-[12px] text-white/65 underline underline-offset-2 hover:text-white"
                 >
-                  {scanning ? <X size={15} /> : <Camera size={15} />}
-                  <span>{scanning ? "Close Scanner" : "Scan QR"}</span>
+                  {t("pair.useCode")}
                 </button>
-              )}
-              <div className="flex items-center justify-between text-[11px] text-white/75">
-                <BezelDots activeIndex={activeDot} />
-                {where?.origin && !connected && !opening && !scanning ? (
+              </form>
+            ) : (
+              <form onSubmit={submitCode} className="space-y-2.5">
+                {teamPage(environment) ? (
+                  <div data-team-sign-in className="flex justify-center">
+                    <a href={teamPage(environment)!} className="rounded-full bg-[#1C47A6] px-4 py-1.5 text-[12.5px] font-medium text-white no-underline">
+                      {t("pair.team.open", { team: environment!.label })}
+                    </a>
+                  </div>
+                ) : null}
+
+                <div className="flex items-center justify-between px-1 text-[12px] text-[#9CA3AF]">
+                  <label htmlFor="pair-code">{t("pair.code")}</label>
+                  {initialCode && code === initialCode ? (
+                    <span id="pair-code-from-link" className="text-[11px] text-[#F4ECE0]">{t("pair.fromLink")}</span>
+                  ) : null}
+                </div>
+
+                <input
+                  id="pair-code"
+                  value={code}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    if (!applyPastedLinkOrCode(v)) {
+                      setCode(v);
+                      setAttemptId(newAttemptId());
+                    }
+                  }}
+                  placeholder="Code or grabbots:// link"
+                  aria-describedby={initialCode && code === initialCode ? "pair-code-from-link" : undefined}
+                  autoComplete="one-time-code"
+                  spellCheck={false}
+                  className={`${darkInput} font-mono tracking-[0.04em]`}
+                />
+
+                {problem && !code.startsWith("omb_pair_") ? (
+                  <p role="alert" className="px-2 text-[12px] text-rose-400">{problem}</p>
+                ) : error ? (
+                  <p className="px-2 text-[12px] text-rose-400">{error}</p>
+                ) : null}
+
+                <div className="flex items-center gap-2 pt-0.5">
+                  <button type="submit" disabled={!canConnect} className={milkyConnectPill}>
+                    {busy ? (
+                      <span className="inline-flex items-center justify-center gap-2">
+                        <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                        {t("pair.connecting")}
+                      </span>
+                    ) : (
+                      t("pair.connect")
+                    )}
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
-                      setScanning(false);
-                      setShowQrCode((v) => !v);
+                      setScanError(null);
+                      setShowQrCode(false);
+                      setScanning((s) => !s);
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1 text-[#F4ECE0] underline underline-offset-2 hover:text-white"
+                    aria-label={scanning ? "Close Scanner" : "Scan QR"}
+                    title={scanning ? "Close Scanner" : "Scan QR"}
+                    className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white transition-colors hover:bg-white/[0.12]"
                   >
-                    <QrCode size={12} />
-                    <span>{showQrCode ? "Hide QR" : "Show QR"}</span>
+                    {scanning ? <X size={16} /> : <Camera size={16} />}
                   </button>
+                </div>
+
+                {emailOffered ? (
+                  <div className="flex justify-end px-1 pt-0.5 text-[12px] text-white/65">
+                    <button
+                      type="button"
+                      onClick={() => switchMode("email")}
+                      className="inline-flex cursor-pointer items-center gap-1 underline underline-offset-2 hover:text-white"
+                    >
+                      <Mail size={12} />
+                      <span>Email sign-in</span>
+                    </button>
+                  </div>
                 ) : null}
-              </div>
-            </div>
+              </form>
+            )}
           </div>
-
-          {/* ── Minimal Lower Dark Controls ── */}
-          {opening ? null : connected ? (
-            <div className="shrink-0 space-y-2">
-              <a
-                href="/"
-                className="flex w-full items-center justify-between rounded-full bg-[#F4ECE0] p-1 pr-4 text-[14px] font-semibold text-[#0A0A0C] no-underline"
-              >
-                <span className="flex size-8 items-center justify-center rounded-full bg-[#0A0A0C] text-white">
-                  <ArrowRight size={15} />
-                </span>
-                <span className="flex-1 text-center">{t("pair.openApp")}</span>
-              </a>
-            </div>
-          ) : mode === "email" ? (
-            <form onSubmit={submitEmail} className="shrink-0 space-y-2">
-              <label className="sr-only" htmlFor="signin-email">
-                {t("cloudBuy.signIn.email")}
-              </label>
-              <input
-                id="signin-email"
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setSent(false);
-                  setOtp("");
-                }}
-                placeholder="Email address"
-                autoComplete="email"
-                inputMode="email"
-                spellCheck={false}
-                className={darkInput}
-              />
-              {sent && (
-                <input
-                  id="signin-code"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  placeholder="8-digit sign-in code"
-                  autoComplete="one-time-code"
-                  inputMode="numeric"
-                  spellCheck={false}
-                  className={`${darkInput} font-mono tracking-[0.14em]`}
-                />
-              )}
-              {error && <p className="px-2 text-[12px] text-rose-400">{error}</p>}
-              <button
-                type="submit"
-                disabled={busy || !email.includes("@") || (sent && otp.replace(/\D/g, "").length < 8)}
-                className={milkyConnectPill}
-              >
-                {t(busy ? (sent ? "pair.signingIn" : "pair.sending") : sent ? "pair.signIn" : "cloudBuy.signIn.send")}
-              </button>
-              <button
-                type="button"
-                onClick={() => switchMode("code")}
-                className="w-full py-0.5 text-center text-[11.5px] text-white/65 underline underline-offset-2 hover:text-white"
-              >
-                {t("pair.useCode")}
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={submitCode} className="shrink-0 space-y-2">
-              {teamPage(environment) ? (
-                <div data-team-sign-in className="flex justify-center">
-                  <a href={teamPage(environment)!} className="rounded-full bg-[#1C47A6] px-4 py-1.5 text-[12.5px] font-medium text-white no-underline">
-                    {t("pair.team.open", { team: environment!.label })}
-                  </a>
-                </div>
-              ) : null}
-
-              <div className="flex items-center justify-between px-1 text-[11.5px] text-white/60">
-                <label htmlFor="pair-code">{t("pair.code")}</label>
-                {initialCode && code === initialCode ? (
-                  <span id="pair-code-from-link" className="text-[11px] text-[#F4ECE0]">{t("pair.fromLink")}</span>
-                ) : null}
-              </div>
-
-              <input
-                id="pair-code"
-                value={code}
-                onChange={(e) => {
-                  const v = e.target.value;
-                  if (!applyPastedLinkOrCode(v)) {
-                    setCode(v);
-                    setAttemptId(newAttemptId());
-                  }
-                }}
-                placeholder="Code or grabbots:// link"
-                aria-describedby={initialCode && code === initialCode ? "pair-code-from-link" : undefined}
-                autoComplete="one-time-code"
-                spellCheck={false}
-                className={`${darkInput} font-mono tracking-[0.04em]`}
-              />
-
-              {problem && !code.startsWith("omb_pair_") ? (
-                <p role="alert" className="px-2 text-[11.5px] text-rose-400">{problem}</p>
-              ) : error ? (
-                <p className="px-2 text-[11.5px] text-rose-400">{error}</p>
-              ) : null}
-
-              <button type="submit" disabled={!canConnect} className={milkyConnectPill}>
-                {busy ? (
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                    {t("pair.connecting")}
-                  </span>
-                ) : (
-                  t("pair.connect")
-                )}
-              </button>
-
-              {emailOffered ? (
-                <div className="flex justify-end px-1 text-[11px] text-white/65">
-                  <button
-                    type="button"
-                    onClick={() => switchMode("email")}
-                    className="inline-flex cursor-pointer items-center gap-1 underline underline-offset-2 hover:text-white"
-                  >
-                    <Mail size={11} />
-                    <span>Email sign-in</span>
-                  </button>
-                </div>
-              ) : null}
-            </form>
-          )}
         </div>
       </main>
-
-      <div className="shrink-0">
-        <LazyFuzzyCritterFooter wordmark="GrabBots" dropLabel="" />
-      </div>
     </div>
   );
 }

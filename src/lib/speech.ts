@@ -3,6 +3,7 @@ import { keyEntry, savedState } from "@/components/keys/key-catalog";
 import type { ConfigStatus } from "@/state/store";
 import { desktopCapabilitiesNow } from "./desktop";
 import { fishSpeech, type SpeechBridge } from "./fish-speech";
+import { webSpeech, webSpeechAvailable } from "./web-speech";
 
 /** Quiet after speech that ends the person's turn in a call, through the Mac's helper or Fish Audio alike: long enough
  * for a short thinking pause mid-sentence. */
@@ -46,6 +47,7 @@ export function speechBridge(config: ConfigStatus | null | undefined): SpeechBri
   const capabilities = desktopCapabilitiesNow();
   if (capabilities.dictation.available && scribeChosen(config)) return fishSpeech;
   if (capabilities.dictation.available && deepseekHears(config)) return deepseekSpeech;
+  if (capabilities.dictation.engine === "web-speech" && webSpeechAvailable()) return webSpeech;
   return pageRecords(capabilities, config) ? fishSpeech : globalThis.window?.ogb;
 }
 
@@ -55,6 +57,7 @@ export const recordsClips = (bridge: SpeechBridge | Window["ogb"]) => bridge ===
 /** Stops whichever bridge is listening, for a caller that cannot know which one started. */
 export function stopListening(): void {
   void fishSpeech.speechStop();
+  void webSpeech.speechStop();
   void globalThis.window?.ogb?.speechStop?.();
 }
 
