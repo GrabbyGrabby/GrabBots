@@ -12,8 +12,7 @@
 </div>
 
 ---
-
-* *GrabBots** gives you a coordinated crew of autonomous AI helpers (*)Zeus+, **Kraken**, **Knull**, **Xerxes**) running directly on your own machine — powered by the AI subscriptions, API keys, or local models you already use (**0% token markup**).
+GrabBots Is A OpenSource AI Agent Squad Platform With BYOS, isolated Workspaces , CUA Computer Control 
 
 ## Why GrabBots (`grabots.fun`)
 
@@ -67,4 +66,3 @@ pnpm build:apk      # Android APK via Capacitor (apps/pandroid)
 
 - **License** :GrabBots is open-source under the **[Apache License, Version 2.0](LICENSE)** (see [NOTICE](NOTICE)).
 - **Built on [OpenMausBot](https://mausbot.com)**: Core local-first workspace runtime, multi-agent orchestration, and tool infrastructure originate from [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (Apache-2.0).
-- **Inspired by [DuskBot](https://dusk.bot/)**: Product UX patterns, mobile Capacitor ergonomics, and workflow ideas are credited to [DuskBot](https://github.com/DuskBotAI/duskbot) ([dusk.bot/license](https://dusk.bot/license)).
