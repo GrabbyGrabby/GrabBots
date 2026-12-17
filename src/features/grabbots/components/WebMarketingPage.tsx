@@ -61,9 +61,19 @@ export const MARKETING_PAGES: Record<string, MarketingPageSpec> = {
     subtitle: "Report bugs, request integrations, or collaborate on local-first AI tooling.",
     sections: [
       {
+        tag: "Support",
+        title: "Developer & User Support",
+        body: "For support, GitHub integration inquiries, or security reports, email us directly.",
+        link: {
+          label: "grx66y@gmail.com",
+          href: "mailto:grx66y@gmail.com",
+          external: true,
+        },
+      },
+      {
         tag: "GitHub",
-        title: "Issues & Pull Requests",
-        body: "The fastest way to report a bug, track a release, or inspect source commits.",
+        title: "GitHub API Integration & Source",
+        body: "GrabBots integrates with the GitHub REST and GraphQL APIs for pull requests, issues, and CI workflows.",
         link: {
           label: "github.com/GrabbyGrabby/GrabBots",
           href: "https://github.com/GrabbyGrabby/GrabBots",
