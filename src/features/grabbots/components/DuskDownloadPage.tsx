@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { WebDirectoryFooter } from "./WebDirectoryFooter";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,9 +22,11 @@ import {
   RefreshCw,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Star,
   Terminal,
   Users,
+  Zap,
 } from "lucide-react";
 
 import { EyeTracker } from "@/components/EyeTracker";
@@ -47,8 +48,6 @@ import { ProductShowcaseScreens } from "./ProductShowcaseScreens";
 const GH_REPO = "https://github.com/GrabbyGrabby/GrabBots";
 const GH_RELEASES_DL = "https://github.com/GrabbyGrabby/GrabBots/releases/latest/download";
 const GH_RELEASES_PAGE = "https://github.com/GrabbyGrabby/GrabBots/releases";
-
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface Artifact {
   fileName: string;
@@ -353,12 +352,11 @@ export function DuskDownloadPage({
     let disposed = false;
     let cleanup: (() => void) | undefined;
     let started = false;
-    let timerId: number | undefined;
-    let idleId: number | undefined;
 
     const initScroll = () => {
       if (started || disposed) return;
       started = true;
+      container.removeEventListener("scroll", initScroll);
       window.removeEventListener("wheel", initScroll);
       window.removeEventListener("touchstart", initScroll);
       window.removeEventListener("pointerdown", initScroll);
@@ -446,28 +444,45 @@ export function DuskDownloadPage({
       });
     };
 
+    container.addEventListener("scroll", initScroll, { passive: true, once: true });
     window.addEventListener("wheel", initScroll, { passive: true, once: true });
     window.addEventListener("touchstart", initScroll, { passive: true, once: true });
     window.addEventListener("pointerdown", initScroll, { passive: true, once: true });
     window.addEventListener("keydown", initScroll, { once: true });
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(initScroll, { timeout: 2500 });
-    } else {
-      timerId = window.setTimeout(initScroll, 1500);
-    }
 
     return () => {
       disposed = true;
+      container.removeEventListener("scroll", initScroll);
       window.removeEventListener("wheel", initScroll);
       window.removeEventListener("touchstart", initScroll);
       window.removeEventListener("pointerdown", initScroll);
       window.removeEventListener("keydown", initScroll);
-      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timerId !== undefined) window.clearTimeout(timerId);
       cleanup?.();
     };
+  }, []);
+
+  useEffect(() => {
+    const content = scrollContentRef.current;
+    if (!content) return;
+    const targets = Array.from(content.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (targets.length === 0) return;
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      for (const el of targets) el.classList.add("is-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { root: scrollContainerRef.current, threshold: 0.15 },
+    );
+    for (const el of targets) observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -607,6 +622,12 @@ export function DuskDownloadPage({
       `}</style>
 
       <div ref={scrollContentRef}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#0A0A0C] focus:px-4 focus:py-2 focus:text-[13px] focus:text-white focus:no-underline"
+        >
+          Skip to content
+        </a>
         {/* ── Minimal clean top bar (non-sticky, no floating overlap) ────── */}
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <a
@@ -651,12 +672,9 @@ export function DuskDownloadPage({
           </nav>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-8">
+        <main id="main-content" className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-8">
           {/* ── Open Hero on Vanilla Cream (NOT inside a card) ─────────────── */}
-          <motion.section
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: EASE_OUT }}
+          <section
             className="relative flex min-h-[calc(100svh-190px)] max-h-[760px] flex-col items-center justify-center pb-10 pt-6 text-center sm:pb-14 sm:pt-10"
           >
             <p className="inline-flex flex-wrap items-center justify-center gap-2 text-[12.5px] font-normal text-[#4A463F]">
@@ -808,7 +826,7 @@ export function DuskDownloadPage({
             <p className="mt-4 text-[12px] font-light text-[#5E5950]">
               free for personal use · bring your own models · v{version}
             </p>
-          </motion.section>
+          </section>
 
           {/* ── Interactive Product Screens (peeks right below hero & rises on scroll) ── */}
           <div className="mt-10 sm:mt-12">
@@ -816,13 +834,10 @@ export function DuskDownloadPage({
           </div>
 
           {/* ── "bring the ai you already pay for." + Tilted Moving Tape ───── */}
-          <motion.section
-            className="mt-20 sm:mt-28"
+          <section
+            data-reveal=""
+            className="grab-reveal mt-20 sm:mt-28"
             aria-labelledby="byos-tape-heading"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <h2
               id="byos-tape-heading"
@@ -865,7 +880,7 @@ export function DuskDownloadPage({
                 </button>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* ── Connectors & 60+ Apps ──────────────────────────────────────── */}
           <section
@@ -950,31 +965,34 @@ export function DuskDownloadPage({
               </p>
             </div>
 
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, ease: EASE_OUT }}
-              className="mb-12 rounded-[30px] border border-[#141413]/10 bg-white/80 px-6 py-8 shadow-xs backdrop-blur-sm sm:px-10 sm:py-10"
+            <section
+              data-reveal=""
+              className="grab-reveal mb-12 rounded-[30px] border border-[#141413]/10 bg-white/80 px-6 py-8 shadow-xs backdrop-blur-sm sm:px-10 sm:py-10"
             >
               <p className="max-w-3xl text-[clamp(22px,3.2vw,34px)] font-normal leading-[1.35] tracking-[-0.03em] text-[#141413]">
                 text a bot{" "}
-                <span aria-hidden="true" className="mx-1 inline-flex items-center gap-1 align-middle">
-                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#2563EB] text-[14px] text-white shadow-2xs">🤖</span>
-                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F97316] text-[14px] text-white shadow-2xs">⚡</span>
-                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#10B981] text-[14px] text-white shadow-2xs">★</span>
+                <span aria-hidden="true" className="mx-1 inline-flex items-center gap-1.5 align-middle">
+                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-sm">
+                    <Bot size={16} strokeWidth={2.1} className="grab-icon-bot" />
+                  </span>
+                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-white shadow-sm">
+                    <Zap size={15} strokeWidth={2.2} className="grab-icon-zap" />
+                  </span>
+                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#10B981] text-white shadow-sm">
+                    <Sparkles size={15} strokeWidth={2.1} className="grab-icon-sparkle" />
+                  </span>
                 </span>{" "}
                 what you need. it does the work on its own computer{" "}
-                <span aria-hidden="true" className="mx-1 inline-flex size-7 items-center justify-center rounded-lg bg-[#E0F2FE] align-middle text-[15px] shadow-2xs">
-                  🖥️
+                <span aria-hidden="true" className="mx-1 inline-flex size-8 items-center justify-center rounded-xl bg-[#0A0A0C] align-middle text-[#7DD3FC] shadow-sm">
+                  <Monitor size={16} strokeWidth={2.1} className="grab-icon-monitor" />
                 </span>{" "}
                 and remembers how you like things done{" "}
-                <span aria-hidden="true" className="mx-1 inline-flex size-7 items-center justify-center rounded-lg bg-[#FEF3C7] align-middle text-[15px] shadow-2xs">
-                  📝
+                <span aria-hidden="true" className="mx-1 inline-flex size-8 items-center justify-center rounded-xl bg-[#FEF3C7] align-middle text-[#B45309] shadow-sm">
+                  <FileText size={16} strokeWidth={2.1} className="grab-icon-note" />
                 </span>
                 .
               </p>
-            </motion.section>
+            </section>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CAPABILITY_CARDS.map((card, idx) => {
@@ -982,7 +1000,7 @@ export function DuskDownloadPage({
                 const rivetCls = card.screenDark ? "bg-white" : "bg-[#0A0A0C]";
 
                 return (
-                  <motion.article
+                  <article
                     key={card.title}
                     data-gsap-card=""
                     data-feature-stack-card=""
@@ -990,9 +1008,7 @@ export function DuskDownloadPage({
                       ["--stack-top" as string]: "76px",
                       ["--stack-z" as string]: idx + 1,
                     }}
-                    whileHover={{ y: -4, scale: 1.01 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="grab-stack-card flex h-full flex-col overflow-hidden rounded-[34px] bg-[#0A0A0C] p-3 pb-0 text-white opacity-100 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.45)] max-md:sticky max-md:top-[var(--stack-top)] max-md:z-[var(--stack-z)] max-md:mb-6 max-md:h-[328px]"
+                    className="grab-stack-card flex h-full flex-col overflow-hidden rounded-[34px] bg-[#0A0A0C] p-3 pb-0 text-white opacity-100 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.01] max-md:sticky max-md:top-[var(--stack-top)] max-md:z-[var(--stack-z)] max-md:mb-6 max-md:h-[328px]"
                   >
                     <div
                       className={`relative flex min-h-[246px] flex-1 flex-col items-center justify-center gap-3 rounded-[24px] px-6 py-7 text-center ${card.screenBg} ${screenInk}`}
@@ -1027,7 +1043,7 @@ export function DuskDownloadPage({
                         <span>{card.rightAction.label}</span>
                       </div>
                     </div>
-                  </motion.article>
+                  </article>
                 );
               })}
             </div>

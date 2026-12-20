@@ -1,0 +1,177 @@
+@import "tailwindcss" source(none);
+
+@source "../marketing.html";
+@source "./marketing-main.tsx";
+@source "./features/grabbots";
+@source "./components/EyeTracker.tsx";
+@source "./components/InteractiveBotAvatar.tsx";
+@source "./components/ui/LazyFuzzyCritterFooter.tsx";
+@source "./components/ui/fuzzy-critter-footer.tsx";
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #f0e7d5;
+  color: #141413;
+}
+
+#root {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* Scroll-triggered reveal matching Framer Motion's cubic-bezier(0.22, 1, 0.36, 1) */
+.grab-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.grab-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Animated inline icons replacing static emojis in the "text a bot" callout */
+@keyframes grabIconBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2.5px, 0); }
+}
+
+@keyframes grabIconZap {
+  0%, 82%, 100% { transform: scale(1) rotate(0deg); }
+  88% { transform: scale(1.16) rotate(-8deg); }
+  94% { transform: scale(1.08) rotate(6deg); }
+}
+
+@keyframes grabIconTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.15) rotate(12deg); opacity: 0.88; }
+}
+
+@keyframes grabIconPulse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -1.5px, 0) scale(1.05); }
+}
+
+@keyframes grabIconWrite {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.grab-icon-bot { animation: grabIconBob 2.8s ease-in-out infinite; }
+.grab-icon-zap { animation: grabIconZap 3.2s ease-in-out infinite; }
+.grab-icon-sparkle { animation: grabIconTwinkle 2.6s ease-in-out infinite; }
+.grab-icon-monitor { animation: grabIconPulse 3.4s ease-in-out infinite; }
+.grab-icon-note { animation: grabIconWrite 3.6s ease-in-out infinite; transform-origin: bottom center; }
+
+/* ══ Eye tracker (mirrored from styles.css so marketing.html stays isolated) ══ */
+.eyt {
+  --bg: var(--color-app, #121212);
+  --card: var(--color-card, #1f1f1f);
+  --fill-slab: #0a0a0c;
+  --fill-on: #ffffff;
+  --font-ui: "Poppins", "Poppins Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ink: var(--color-ink, #f5f5f5);
+
+  width: var(--eyt-size, 100px);
+  height: var(--eyt-size, 100px);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+}
+
+.eyt-ball {
+  width: var(--eyt-size, 100px);
+  height: var(--eyt-size, 100px);
+  overflow: visible;
+}
+
+.eyt-body { fill: var(--fill-slab, #0a0a0c); }
+.eyt-eye { fill: var(--fill-on, #ffffff); }
+
+.eyt-white .eyt {
+  --fill-slab: #ffffff;
+  --fill-on: #0b0b0d;
+}
+
+.eyt-ball[data-poke] {
+  cursor: pointer;
+  transform-origin: center;
+  transition: scale 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eyt-ball[data-poke]:active {
+  scale: 0.96;
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+}
+
+.eyt-say {
+  position: absolute;
+  left: calc(50% + var(--eyt-size, 100px) * 0.36);
+  top: calc(50% + var(--eyt-size, 100px) * 0.3);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: 6px 14px 14px 14px;
+  background: var(--tint, #3b5bff);
+  box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  transform-origin: top left;
+  opacity: 0;
+  scale: 0.85;
+  pointer-events: none;
+  transition: opacity 160ms ease, scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1), background-color 220ms ease;
+  letter-spacing: 0em;
+}
+
+.eyt-say[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.eyt-caret {
+  width: 1.5px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--fill-slab, var(--card));
+  animation: eyt-caret 1s steps(1) infinite;
+}
+
+@keyframes eyt-caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grab-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .grab-icon-bot,
+  .grab-icon-zap,
+  .grab-icon-sparkle,
+  .grab-icon-monitor,
+  .grab-icon-note,
+  .eyt-caret {
+    animation: none;
+  }
+}

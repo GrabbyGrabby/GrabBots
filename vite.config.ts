@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Connect, Plugin } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
@@ -44,11 +45,45 @@ const include = [
   "scripts/**/*.test.ts",
 ];
 
+/** Inlines the purged marketing stylesheet into marketing.html so grabots.fun renders with zero blocking CSS requests. */
+function inlineMarketingCss(): Plugin {
+  return {
+    name: "inline-marketing-css",
+    apply: "build",
+    closeBundle() {
+      const distDir = fileURLToPath(new URL("./dist", import.meta.url));
+      const htmlPath = join(distDir, "marketing.html");
+      let html: string;
+      try {
+        html = readFileSync(htmlPath, "utf8");
+      } catch {
+        return;
+      }
+      const next = html.replace(
+        /<link\s+[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*\/?>/gi,
+        (tag, href: string) => {
+          try {
+            const css = readFileSync(join(distDir, href.replace(/^\//, "")), "utf8");
+            return `<style>${css}</style>`;
+          } catch {
+            return tag;
+          }
+        },
+      );
+      if (next !== html) writeFileSync(htmlPath, next);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), railPage()],
+  plugins: [react(), tailwindcss(), railPage(), inlineMarketingCss()],
   build: {
     rollupOptions: {
-      input: { index: page("./index.html"), rail: page("./rail.html") },
+      input: {
+        index: page("./index.html"),
+        rail: page("./rail.html"),
+        marketing: page("./marketing.html"),
+      },
       output: {
         manualChunks(id) {
           if (id.includes("node_modules/.pnpm/react-dom@") || id.includes("node_modules/.pnpm/react@")) {

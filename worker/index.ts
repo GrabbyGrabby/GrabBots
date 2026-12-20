@@ -243,10 +243,30 @@ function withSecurityHeaders(res: Response, pathname: string): Response {
   headers.set("X-Frame-Options", "DENY");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.github.com https://github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  );
   if (pathname.startsWith("/assets/")) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+const MARKETING_PATHS = new Set([
+  "/",
+  "/download",
+  "/integrations",
+  "/whats-new",
+  "/contact",
+  "/terms",
+  "/privacy",
+  "/license",
+]);
+
+function normalizeMarketingPath(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 }
 
 export default {
@@ -550,6 +570,13 @@ export default {
 
     if (pathname.startsWith("/api/")) {
       return json({ ok: true });
+    }
+
+    if (request.method === "GET" && MARKETING_PATHS.has(normalizeMarketingPath(pathname))) {
+      return withSecurityHeaders(
+        await env.ASSETS.fetch(new Request(new URL("/marketing", request.url), request)),
+        "/marketing",
+      );
     }
 
     return withSecurityHeaders(await env.ASSETS.fetch(request), pathname);
