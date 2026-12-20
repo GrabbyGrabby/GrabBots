@@ -22,7 +22,7 @@ import {
   type BrainScope,
   type StarterPackId,
 } from "../shared-brain.ts";
-import { PASS, type RouteHandler } from "./table.ts";
+import { PASS, type RouteContext, type RouteHandler } from "./table.ts";
 
 const scopeSchema = z.union([
   z.literal("global"),
@@ -190,4 +190,10 @@ export function createSharedBrainRoutes(deps: SharedBrainRouteDeps = {}): RouteH
   };
 }
 
-export const sharedBrainRoutes: RouteHandler = createSharedBrainRoutes();
+let defaultHandler: RouteHandler | null = null;
+
+// Hoisted function avoids TDZ crashes if a caller imports this module before ./table.ts.
+export async function sharedBrainRoutes(ctx: RouteContext): Promise<typeof PASS | void> {
+  defaultHandler ??= createSharedBrainRoutes();
+  return defaultHandler(ctx);
+}
