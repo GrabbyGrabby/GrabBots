@@ -470,7 +470,7 @@ describe("cloudHomePrompt", () => {
     const mac = cloudHomePrompt(false, [], [{ name: "Ash’s MacBook", platform: "darwin" }, { name: "ASH-PC", platform: "win32" }]);
     expect(mac).toContain("You cannot see or use their Mac (Ash’s MacBook), its screen or its files from here.");
     for (const text of [pc, mac, cloudHomePrompt(true), cloudHomePrompt(true, [], [{ name: "box", platform: "linux" }])]) {
-      expect(text).not.toMatch(/this Mac|OMB Cloud|GrabBots Cloud|Mac or PC/u);
+      expect(text).not.toMatch(/this Mac|OMB Cloud|OpenMausBot Cloud|Mac or PC/u);
       if (text.includes("Settings →")) expect(text).toContain("Settings → GrabBots Cloud");
     }
     expect(cloudHomePrompt(true, [], [{ name: "box", platform: "linux" }])).toContain("Call it their computer: never assume it is a Mac.");
@@ -606,6 +606,7 @@ describe("how every bot replies", () => {
 
   it("at Full access still asks first when the person says to, all at once", () => {
     expect(JUST_DO_IT_PROMPT).toContain("do not stop to ask the person to confirm a step or choose between options");
+    expect(JUST_DO_IT_PROMPT).toContain("The exception is a step that cannot be undone, such as booking, buying, paying, sending, signing up, or cancelling: it waits until they pick an option or say go");
     expect(JUST_DO_IT_PROMPT).toContain("If they ask (here or in your instructions) that you check with them first, ask clarifying questions or not assume, do that instead: ask everything in one message and wait for their answers before starting.");
   });
 });

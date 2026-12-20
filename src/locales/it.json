@@ -10181,7 +10181,6 @@
   "serverError.secret.localService": "Un servizio locale non può entrare in un segreto. Inserire GrabBots.",
   "serverError.secret.cloudOwnerOnly": "Solo il proprietario di questa nuvola può entrare in questo segreto.",
   "serverError.card.cloudOwnerOnly": "Solo il proprietario di questa Cloud può rispondere a questa scheda. Le chat iniziate da altre persone chiedono sempre al proprietario prima, qualunque sia il livello di accesso del bot.",
-  "serverError.secret.conversationOwnerOnly": "Solo la persona che questa conversazione appartiene può entrare in questo segreto.",
   "serverError.secret.credentialSavingFromPhone": "questa credenziali è attualmente in fase di salvataggio da un telefono",
   "serverError.secret.credentialDismissed": "questa richiesta di credenziali è stato respinto",
   "serverError.secret.credentialSuperseded": "questa richiesta di credenziali è stata sostituita da una nuova",

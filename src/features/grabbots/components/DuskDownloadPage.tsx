@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { WebDirectoryFooter } from "./WebDirectoryFooter";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -30,8 +27,6 @@ import {
   Terminal,
   Users,
 } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 import { EyeTracker } from "@/components/EyeTracker";
 import LazyFuzzyCritterFooter from "@/components/ui/LazyFuzzyCritterFooter";
@@ -355,76 +350,123 @@ export function DuskDownloadPage({
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
-    const lenis = new Lenis({
-      wrapper: container,
-      content,
-      lerp: 0.08,
-      duration: 1.45,
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1.1,
-      smoothWheel: true,
-    });
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    let started = false;
+    let timerId: number | undefined;
+    let idleId: number | undefined;
 
-    lenis.on("scroll", ScrollTrigger.update);
+    const initScroll = () => {
+      if (started || disposed) return;
+      started = true;
+      window.removeEventListener("wheel", initScroll);
+      window.removeEventListener("touchstart", initScroll);
+      window.removeEventListener("pointerdown", initScroll);
+      window.removeEventListener("keydown", initScroll);
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
+      void Promise.all([
+        import("lenis"),
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]).then(([{ default: Lenis }, { default: gsap }, { ScrollTrigger }]) => {
+        if (disposed) return;
+        gsap.registerPlugin(ScrollTrigger);
 
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 768px)", () => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-gsap-card]", content);
-      cards.forEach((el, idx) => {
-        gsap.fromTo(
-          el,
-          { y: 26, opacity: 1, scale: 0.97 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.72,
-            delay: (idx % 3) * 0.06,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: el,
-              scroller: container,
-              start: "top 92%",
-              once: true,
-            },
-          },
-        );
-      });
-    });
-
-    mm.add("(max-width: 767px)", () => {
-      const stackCards = gsap.utils.toArray<HTMLElement>("[data-feature-stack-card]", content);
-      stackCards.forEach((el, idx) => {
-        const nextCard = stackCards[idx + 1];
-        if (!nextCard) return;
-        gsap.to(el, {
-          scale: 0.96,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: nextCard,
-            scroller: container,
-            start: "top 82%",
-            end: "top 24%",
-            scrub: true,
-          },
+        const lenis = new Lenis({
+          wrapper: container,
+          content,
+          lerp: 0.08,
+          duration: 1.45,
+          wheelMultiplier: 0.85,
+          touchMultiplier: 1.1,
+          smoothWheel: true,
         });
+
+        lenis.on("scroll", ScrollTrigger.update);
+
+        let rafId = 0;
+        const raf = (time: number) => {
+          lenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        };
+        rafId = requestAnimationFrame(raf);
+
+        const mm = gsap.matchMedia();
+
+        mm.add("(min-width: 768px)", () => {
+          const cards = gsap.utils.toArray<HTMLElement>("[data-gsap-card]", content);
+          cards.forEach((el, idx) => {
+            gsap.fromTo(
+              el,
+              { y: 26, opacity: 1, scale: 0.97 },
+              {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 0.72,
+                delay: (idx % 3) * 0.06,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: el,
+                  scroller: container,
+                  start: "top 92%",
+                  once: true,
+                },
+              },
+            );
+          });
+        });
+
+        mm.add("(max-width: 767px)", () => {
+          const stackCards = gsap.utils.toArray<HTMLElement>("[data-feature-stack-card]", content);
+          stackCards.forEach((el, idx) => {
+            const nextCard = stackCards[idx + 1];
+            if (!nextCard) return;
+            gsap.to(el, {
+              scale: 0.96,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: nextCard,
+                scroller: container,
+                start: "top 82%",
+                end: "top 24%",
+                scrub: true,
+              },
+            });
+          });
+        });
+
+        cleanup = () => {
+          mm.revert();
+          cancelAnimationFrame(rafId);
+          lenis.destroy();
+        };
       });
-    });
+    };
+
+    window.addEventListener("wheel", initScroll, { passive: true, once: true });
+    window.addEventListener("touchstart", initScroll, { passive: true, once: true });
+    window.addEventListener("pointerdown", initScroll, { passive: true, once: true });
+    window.addEventListener("keydown", initScroll, { once: true });
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(initScroll, { timeout: 2500 });
+    } else {
+      timerId = window.setTimeout(initScroll, 1500);
+    }
 
     return () => {
-      mm.revert();
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
+      disposed = true;
+      window.removeEventListener("wheel", initScroll);
+      window.removeEventListener("touchstart", initScroll);
+      window.removeEventListener("pointerdown", initScroll);
+      window.removeEventListener("keydown", initScroll);
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      cleanup?.();
     };
   }, []);
 
@@ -530,10 +572,10 @@ export function DuskDownloadPage({
         ["--color-foreground" as string]: "#141413",
         ["--color-ink-secondary" as string]: "#4A463F",
         ["--color-muted-foreground" as string]: "#4A463F",
-        ["--color-ink-tertiary" as string]: "#756F64",
+        ["--color-ink-tertiary" as string]: "#5E5950",
         ["--color-hairline" as string]: "rgba(20, 20, 19, 0.22)",
         ["--color-border" as string]: "rgba(20, 20, 19, 0.16)",
-        fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Poppins', 'Poppins Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
       className="relative h-full w-full overflow-y-auto overflow-x-clip bg-[#F0E7D5] text-[#141413]"
     >
@@ -763,7 +805,7 @@ export function DuskDownloadPage({
               </a>
             </div>
 
-            <p className="mt-4 text-[12px] font-light text-[#756F64]">
+            <p className="mt-4 text-[12px] font-light text-[#5E5950]">
               free for personal use · bring your own models · v{version}
             </p>
           </motion.section>

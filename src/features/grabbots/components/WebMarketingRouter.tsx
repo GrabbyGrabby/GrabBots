@@ -1,11 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { DuskDownloadPage } from "./DuskDownloadPage";
 import { MARKETING_PAGES, WebMarketingPage } from "./WebMarketingPage";
 
 const IntegrationsPage = lazy(() =>
   import("./IntegrationsPage").then((mod) => ({ default: mod.IntegrationsPage })),
-);
-const DuskDownloadPage = lazy(() =>
-  import("./DuskDownloadPage").then((mod) => ({ default: mod.DuskDownloadPage })),
 );
 
 function normalizePath(raw: string): string {
@@ -51,9 +49,5 @@ export function WebMarketingRouter() {
     return <WebMarketingPage path={path} onNavigate={navigate} />;
   }
 
-  return (
-    <Suspense fallback={null}>
-      <DuskDownloadPage onNavigate={navigate} returnToFooter={returnToFooter} />
-    </Suspense>
-  );
+  return <DuskDownloadPage onNavigate={navigate} returnToFooter={returnToFooter} />;
 }

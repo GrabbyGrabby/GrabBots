@@ -276,7 +276,7 @@ describe("launch bundle", () => {
   });
 
   it("the sign-in and home pages leave the app out", () => {
-    const page = launchModules("main.tsx");
+    const page = launchModules("app-bootstrap.tsx");
     expect(page.has("pair/PairPage.tsx")).toBe(true);
     expect(page.has("components/HomeScreen.tsx")).toBe(true);
     expect(["App.tsx", "state/store.tsx", "components/Sidebar.tsx", "components/ChatView.tsx"].filter((file) => page.has(file))).toEqual([]);

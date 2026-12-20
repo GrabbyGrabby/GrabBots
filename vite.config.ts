@@ -60,7 +60,7 @@ export default defineConfig({
           ) {
             return "vendor-markdown";
           }
-          if (id.includes("framer-motion") || id.includes("gsap") || id.includes("lenis")) {
+          if (id.includes("framer-motion")) {
             return "vendor-motion";
           }
           return undefined;

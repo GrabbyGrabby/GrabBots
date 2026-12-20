@@ -10,6 +10,7 @@ import type { RouteContext } from "./table.ts";
 const session = (scopes: Array<"admin" | "client">): RequestAuth => ({
   kind: "session", via: "bearer", scopes, session: { id: "s1", email: "ada@example.test" } as SessionRecord,
 });
+const OWNER_GUIDANCE = "This account can’t enter this secret. Sign in with the account the request is for. Never paste secrets into chat.";
 const ADMIN = session(["admin", "client"]);
 const MEMBER = session(["client"]);
 const team = (owner: string | null, person: string | null): SecretAnswerContext => ({ personalCloud: false, shared: true, owner, person });
@@ -30,8 +31,8 @@ describe("who may type a secret into a card", () => {
   // An admin who answers an ordinary card for a member never types a member's secret.
   it("on a team, is only the person the conversation belongs to, or an admin when it names no one", () => {
     expect(secretAnswerRefusal(MEMBER, team("p:ada", "p:ada"))).toBeNull();
-    expect(secretAnswerRefusal(MEMBER, team("p:ada", "p:bob"))).toBe("Only the person this conversation belongs to can enter this secret.");
-    expect(secretAnswerRefusal(ADMIN, team("p:ada", "p:boss"))).toBe("Only the person this conversation belongs to can enter this secret.");
+    expect(secretAnswerRefusal(MEMBER, team("p:ada", "p:bob"))).toBe(OWNER_GUIDANCE);
+    expect(secretAnswerRefusal(ADMIN, team("p:ada", "p:boss"))).toBe(OWNER_GUIDANCE);
     expect(secretAnswerRefusal(ADMIN, team(null, "p:boss"))).toBeNull();
     expect(secretAnswerRefusal(MEMBER, team(null, "p:bob"))).toBe("Only a workspace admin can enter this secret.");
   });
